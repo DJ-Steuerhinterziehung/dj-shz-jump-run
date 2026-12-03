@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vier Entscheidungen, ein Nachbarschaftsfest. Ein kostenloses Mini-Spiel über Datenschutz, ohne Anmeldung.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f2e7">
+<title>Nur das Nötigste · Datenschutz als Mini-Spiel</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2e7;--white:#fffdf6;--ink:#172b24;--muted:#4b5a4d;--line:#c9cdbf;--green:#204d3c;--lime:#d9ec9b;--red:#963c2b;--sand:#f5e1c8;--radius:1.6rem}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.53 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit}button,a,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #a93c19;outline-offset:4px}[tabindex="-1"]:focus{outline:none}[hidden]{display:none!important}.frame{width:min(100% - 2rem,61rem);margin-inline:auto}.top{min-height:4.7rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand,.eyebrow,.tag,.meter,.number{font-weight:800;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:.55rem}.mark{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:.37rem;background:var(--green);color:var(--lime);font-size:1rem;letter-spacing:0}.tag{color:var(--muted);text-align:right}main{padding-block:clamp(1.2rem,4vw,3rem) 2rem;min-height:62vh}.hero{display:grid;grid-template-columns:1.18fr .82fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white)}.intro{padding:clamp(1.35rem,5vw,3.8rem)}.eyebrow{color:var(--green);margin:0 0 .78rem}.hero h1{font-size:clamp(3.25rem,8vw,6.6rem);letter-spacing:-.088em;line-height:.89;margin:0 0 1.65rem;overflow-wrap:normal}.lede{max-width:37ch;font-size:clamp(1.02rem,2.4vw,1.22rem);margin:0 0 1.6rem;color:var(--muted)}.cta{cursor:pointer;min-height:3.1rem;padding:.74rem 1.18rem;background:var(--green);color:var(--white);border:2px solid var(--green);border-radius:.7rem;font-weight:800}.cta:hover{background:#163b2d}.next{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}.time{font-size:.82rem;color:var(--muted);font-weight:700}.art{background:var(--lime);display:grid;place-items:center;min-height:15rem;overflow:hidden}.art svg{width:min(100%,26rem);height:auto;padding:1rem}.side-note{margin:1rem .2rem 0;color:var(--muted);font-size:.89rem}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1.2rem}.steps span{height:.34rem;background:#d7d9ca;border-radius:1rem}.steps .done{background:#3d6c53}.steps .current{background:var(--green);outline:1px solid var(--green);outline-offset:2px}.stepbar{display:flex;justify-content:space-between;gap:.75rem;margin:.3rem 0 .55rem}.meter{color:var(--muted)}.card{padding:clamp(1.1rem,4vw,2.4rem);background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}.round h2,.end h2{font-size:clamp(1.95rem,5.7vw,3.7rem);line-height:1.04;letter-spacing:-.057em;margin:.2rem 0 .6rem}.context{color:var(--muted);margin:0 0 1.35rem;max-width:63ch}.choices{display:grid;gap:.6rem;margin-top:1rem}.choice{width:100%;text-align:left;display:grid;grid-template-columns:2rem 1fr;align-items:center;gap:.7rem;min-height:3.5rem;padding:.72rem .8rem;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:.72rem;cursor:pointer;font-weight:700}.choice:not(:disabled):hover{background:#edf4d8;border-color:var(--green)}.choice:disabled{cursor:default;opacity:1}.choice.picked{background:#edf4d8;border:2px solid var(--green);padding:calc(.72rem - 1px) calc(.8rem - 1px)}.letter{font-size:.8rem;background:#e8e9dc;display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.4rem;font-weight:850}.picked .letter{background:var(--green);color:var(--white)}.feedback{margin:1.1rem 0 0;padding:1rem 1.1rem;background:#e4eed0;border-left:.3rem solid var(--green);border-radius:.6rem}.feedback.medium{background:var(--sand);border-color:#936326}.feedback.bad{background:#f6e1d7;border-color:var(--red)}.feedback h3{margin:0 0 .22rem;font-size:1rem}.feedback p{margin:0;max-width:64ch}.after{margin-top:1rem;display:flex;justify-content:flex-end}.result-banner{margin-top:1rem;padding:.8rem 1rem;border-radius:.72rem;background:var(--lime);display:flex;gap:1rem;align-items:center}.score{font-size:2rem;line-height:1;font-weight:850;white-space:nowrap;letter-spacing:-.04em}.result-banner p{margin:0}.replay{margin-top:1rem;padding:1rem 1.15rem;border:1px dashed #65836b;border-radius:.72rem;background:#f0f3e7}.replay h3{margin:0 0 .35rem;font-size:1.04rem}.replay p{margin:.22rem 0}.replay .takeaway{font-weight:750;margin-top:.7rem}footer a{color:var(--green);text-underline-offset:.18em}.review{list-style:none;padding:0;margin:1.1rem 0}.review li{padding:.75rem 0;border-bottom:1px solid var(--line)}.review strong{display:block}.review p{margin:.16rem 0 0;color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.89rem;padding-block:1.1rem 1.8rem}summary{cursor:pointer;font-weight:800;min-height:2.6rem;align-content:center}footer p{max-width:68ch;margin:.2rem 0 .55rem}.noscript{padding:1rem;background:var(--sand);border-radius:.5rem}.question{font-weight:850;margin:0}@media(max-width:680px){.hero{grid-template-columns:1fr}.art{min-height:0}.art svg{width:min(55%,12rem);padding:.5rem}.hero h1{margin-bottom:1.1rem}.top{min-height:3.8rem}.stepbar{align-items:flex-end}.frame{width:min(100% - 1.25rem,61rem)}.brand,.tag{letter-spacing:.075em}.after .cta{width:100%}}@media(prefers-reduced-motion:no-preference){.cta,.choice{transition:background .14s,border-color .14s}}@media print{footer{display:block}.art{display:none}.hero{display:block}}
+</style>
+</head>
+<body>
+<header class="frame top"><div class="brand"><span class="mark" aria-hidden="true">✦</span> Das Datenbüro</div><div class="tag">Mini-Spiel · Datenschutz</div></header>
+<main class="frame">
+<section id="home" aria-labelledby="title">
+<div class="hero"><div class="intro">
+<p class="eyebrow">01 / Das Nachbarschaftsfest</p>
+<h1 id="title" tabindex="-1">Nur das<br>Nötigste<span aria-hidden="true">.</span></h1>
+<p class="lede">Das Hoffest steht an. Du organisierst die Anmeldung, das Helferteam und die Fotos. Was musst du dafür wirklich über die Leute wissen?</p>
+<div class="next"><button id="start" type="button" class="cta" disabled>Fest organisieren <span aria-hidden="true">↗</span></button><span class="time">4 Entscheidungen · ca. 3 Minuten</span></div>
+</div>
+<div class="art"><svg viewBox="0 0 420 340" role="img" aria-labelledby="art-title">
+<title id="art-title">Ein Festticket, eine geschützte Liste und Konfetti</title>
+<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#69834c" stroke-opacity=".23"/></pattern></defs>
+<rect x="7" y="7" width="406" height="326" rx="26" fill="url(#grid)"/>
+<g transform="rotate(-13 180 190)"><path d="M62 105h240v38a22 22 0 0 0 0 44v38H62v-38a22 22 0 0 0 0-44z" fill="#204d3c" stroke="#172b24" stroke-width="3"/><path d="M245 117v96" stroke="#d9ec9b" stroke-dasharray="5 6" stroke-width="2"/><text x="94" y="153" fill="#e1efa8" font-size="12" font-weight="800" letter-spacing="3">EINLASS</text><text x="94" y="187" fill="#fffdf6" font-size="33" font-weight="900" letter-spacing="-2">HOFFEST</text></g>
+<g transform="rotate(12 276 209)"><rect x="218" y="132" width="132" height="145" rx="13" fill="#fffdf6" stroke="#172b24" stroke-width="3"/><path d="M239 160h88m-88 18h38m-38 18h30" fill="none" stroke="#204d3c" stroke-width="3" stroke-linecap="round"/><rect x="268" y="210" width="54" height="39" rx="8" fill="#d9ec9b" stroke="#172b24" stroke-width="3"/><path d="M279 210v-8a16 16 0 0 1 32 0v8m-16 16v8" fill="none" stroke="#172b24" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M80 79l-9-13m48-5 8-14m220 36 16-8m19 107 12 4M61 253l-14 8m315 23 10 13m-255-39 9 10" fill="none" stroke="#204d3c" stroke-width="4" stroke-linecap="round"/><path d="M331 47v31m-15-16h30M92 271v28m-14-14h28" fill="none" stroke="#963c2b" stroke-width="3" stroke-linecap="round"/>
+</svg></div></div>
+<p class="side-note">Keine Anmeldung. Keine echten Daten eingeben. Deine Entscheidungen bleiben im Spiel.</p>
+<noscript><p class="noscript">Zum Spielen ist JavaScript nötig. Das Spiel funktioniert auch offline als heruntergeladene HTML-Datei.</p></noscript>
+</section>
+<section class="round" id="round" aria-labelledby="round-title" hidden>
+<div class="stepbar"><span class="number" id="step"></span><span class="meter" id="meter"></span></div>
+<div class="steps" id="steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="card">
+<p class="eyebrow" id="topic"></p><h2 id="round-title" tabindex="-1"></h2><p class="context" id="context"></p>
+<p class="question" id="question"></p><div id="choices" class="choices" role="group" aria-labelledby="question"></div>
+<div id="feedback" class="feedback" role="region" hidden tabindex="-1"><h3 id="feedback-title"></h3><p id="feedback-copy"></p></div>
+<div id="after" class="after" hidden><button type="button" class="cta" id="next"></button></div>
+</div></section>
+<section class="end" id="end" aria-labelledby="end-title" hidden><div class="card">
+<p class="eyebrow">Feierabend / Deine Auswertung</p><h2 id="end-title" tabindex="-1"></h2>
+<p id="summary" class="context"></p><div class="result-banner"><span id="score" class="score"></span><p>Datenschutzpunkte<br><small>Die Punkte sollen beim Lernen helfen, kein Rechtscheck.</small></p></div>
+<div class="replay"><p class="eyebrow">Was wäre, wenn?</p><h3 id="replay-title"></h3><p id="replay-copy"></p><p class="takeaway" id="replay-extra"></p></div><ul id="review" class="review"></ul>
+<button type="button" class="cta" id="restart">Nochmal spielen</button></div></section>
+</main>
+<footer class="frame"><details><summary>Datenschutz dieses Spiels</summary>
+<p>Das Spiel fragt keine personenbezogenen Daten ab. Antworten und Punkte liegen nur im Arbeitsspeicher dieser Seite und gehen beim Neuladen verloren. Kein Spiel-Tracking, keine Cookies, kein lokaler Speicher, keine eingebundenen Drittinhalte.</p>
+<p>Beim Aufruf über GitHub Pages speichert GitHub laut eigener Dokumentation die IP-Adresse zu Sicherheitszwecken. Eine lokal geöffnete Kopie der HTML-Datei benötigt keine Internetverbindung.</p><p>Zum Nachlesen: <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages und Zugriffsdaten</a> · <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de">DSGVO, Art. 5: Zweckbindung, Datenminimierung und Speicherbegrenzung</a>.</p>
+</details><p>Ein Lernspiel mit fiktiven Situationen. Es ersetzt keine Rechtsberatung.</p></footer>
+<script>
+'use strict';
+const cards = [
+  {topic:'Anmeldung · Datenminimierung',title:'Nur 60 Plätze', context:'Der Hof ist klein. Ihr müsst Plätze reservieren und bei Regen absagen können. Die Tickets sind gratis und nicht personengebunden.',q:'Welche Angaben fragst du ab?',choices:[
+    ['Vorname, Nachname, Kontakt, Adresse und Geburtstag',0,'Zu viel für diesen Anlass','Für eine Platzreservierung und eine Absage braucht ihr weder Geburtsdatum noch Anschrift. Je mehr ihr sammelt, desto mehr müsst ihr schützen.'],
+    ['E-Mail oder Telefonnummer – eine Kontaktmöglichkeit reicht',2,'Passt zum Zweck','Eine Kontaktmöglichkeit reicht. Gebt kurz an, wofür ihr sie nutzt und wann ihr sie löscht. Wer online keine Daten eingeben möchte, kann sich z. B. telefonisch anmelden.'],
+    ['Nur die Anzahl Personen, gar keinen Kontakt',1,'Datensparsam, aber hier unpraktisch','Ihr könnt Plätze zählen, aber bei Regen niemanden erreichen. Wenige Daten sind sinnvoll, wenn ihr damit den tatsächlichen Zweck noch erfüllen könnt.']]},
+  {topic:'Helferteam · Zugriff begrenzen',title:'Wer sieht die Gästeliste?',context:'Am Eingang müssen zwei Helfer:innen Tickets abhaken. Eine Person im Orga-Team verschickt bei Bedarf die Regenabsage.',q:'Wie teilst du die Informationen?',choices:[
+    ['Nur die Person für die Absage hat Kontakte; der Eingang bekommt Ticketcodes',2,'Zugriff nach Aufgabe','Zum Abhaken genügt eine Liste mit zufälligen Ticketcodes. Die Kontaktliste bleibt für die Person zugänglich, die bei Bedarf die Absage verschickt.'],
+    ['Die komplette Liste geht in die geschlossene Helfergruppe',1,'Nicht öffentlich, aber unnötig breit','Auch in einer privaten Gruppe sehen mehr Menschen die Kontaktdaten als nötig. Außerdem lassen sich weitergeschickte Kopien schwer wieder einsammeln.'],
+    ['Die Tabelle ist für alle mit Link verfügbar',0,'Der Link kann weiterwandern','Ein Link ohne Zugriffsbeschränkung ist keine verlässliche Zugangskontrolle. Die Kontakte sind für den Einlass ohnehin nicht nötig.']]},
+  {topic:'Fotos · Bewusst veröffentlichen',title:'Ein Bild fürs Netz?',context:'Nach dem Fest wollt ihr öffentlich zeigen, wie es war. Ein Foto ist besonders schön, aber darauf sind mehrere Gäste gut erkennbar.',q:'Was veröffentlichst du?',choices:[
+    ['Das Original, weil beim Eingang ein Foto-Hinweis hing',0,'Hinweis ist nicht gleich Zustimmung','Der Aushang allein ist keine pauschale Zustimmung zur Veröffentlichung. Bei erkennbaren Personen müsst ihr vorher prüfen, ob und wie ihr das Bild zeigen dürft.'],
+    ['Das Original ohne Rückfrage in einer geschlossenen Gruppe teilen',1,'Kleinerer Kreis, gleiche Grundfrage','Ein kleinerer Empfängerkreis kann das Risiko senken, beseitigt es aber nicht. Auch private Gruppen können Bilder weiterleiten.'],
+    ['Ein Motiv, auf dem niemand erkennbar ist',2,'Das Fest erzählen, ohne Gäste vorzuzeigen','Lichterketten, das Buffet oder Deko zeigen die Stimmung. Prüft auch Spiegelungen und lesbare Namensschilder. Wenn Personen im Bild wichtig sind, klärt die Veröffentlichung vorher.']]},
+  {topic:'Nach dem Fest · Speicherbegrenzung',title:'Das Fest ist vorbei',context:'Die Anmeldung lief nur für dieses Fest. Alle Anfragen sind erledigt. Für die nächste Planung wollt ihr wissen, wie viele Menschen gekommen sind.',q:'Was behältst du?',choices:[
+    ['Die Kontakte fürs nächste Jahr behalten',0,'Neuer Zweck, neue Entscheidung','Die Anmeldung fürs Hoffest ist nicht automatisch ein Abo für weitere Einladungen. Für einen Verteiler braucht ihr eine getrennte Grundlage.'],
+    ['Nur die Gesamtzahl behalten; Listen und eigene Exporte löschen',2,'Die Zahl reicht','Für die Planung genügt die Besucherzahl. Löscht die nicht mehr benötigten Kontaktdaten auch aus euren eigenen Exporten. Prüft separat, ob ihr bestimmte Unterlagen aufbewahren müsst.'],
+    ['Alles ins interne Archiv verschieben, falls jemand noch fragt',1,'Wegsortiert ist nicht gelöscht','Ein Archiv schränkt den Zugriff ein, ändert aber nichts daran, dass personenbezogene Daten weiter gespeichert sind. Bei einem tatsächlich offenen Vorgang könnt ihr die dafür nötigen Daten gezielt behalten.']]}
+];
+const $=id=>document.getElementById(id);
+let current=0, answers=[];
+function show(section){for(const id of ['home','round','end']) $(id).hidden=id!==section;}
+function points(){return answers.reduce((sum,v,i)=>sum+cards[i].choices[v][1],0);}
+function focus(target){$(target).focus();}
+function render(){
+  const c=cards[current];
+  show('round');
+  $('step').textContent='Entscheidung '+(current+1)+' / '+cards.length;
+  $('meter').textContent=points()+' / 8 Punkte';
+  [...$('steps').children].forEach((el,i)=>el.className=i<current?'done':i===current?'current':'');
+  $('topic').textContent=c.topic;
+  $('round-title').textContent=c.title;
+  $('context').textContent=c.context;
+  $('question').textContent=c.q;
+  $('choices').replaceChildren();
+  $('feedback').hidden=$('after').hidden=true;
+  c.choices.forEach(([label],i)=>{
+    const button=document.createElement('button');
+    const letter=document.createElement('span');
+    button.type='button';button.className='choice';letter.className='letter';letter.setAttribute('aria-hidden','true');
+    letter.textContent='ABC'[i];button.append(letter,document.createTextNode(label));
+    button.addEventListener('click',()=>select(i));$('choices').append(button);
+  });
+  focus('round-title');
+}
+function select(i){
+  if(answers.length!==current)return;
+  const [,value,title,copy]=cards[current].choices[i];
+  answers.push(i);
+  $('meter').textContent=points()+' / 8 Punkte';
+  [...$('choices').children].forEach((el,k)=>{el.disabled=true;el.classList.toggle('picked',i===k)});
+  $('choices').children[i].setAttribute('aria-label','Gewählt: '+cards[current].choices[i][0]);
+  $('feedback').className='feedback'+(value===0?' bad':value===1?' medium':'');
+  $('feedback-title').textContent=title+' · '+value+'/2 Punkte';
+  $('feedback-copy').textContent=copy;
+  $('feedback').setAttribute('aria-labelledby','feedback-title');
+  $('feedback').setAttribute('aria-describedby','feedback-copy');
+  $('next').textContent=current===cards.length-1?'Zur Auswertung →':'Weiter →';
+  $('feedback').hidden=$('after').hidden=false;
+  focus('feedback');
+}
+function replay(){
+  const [signup,sharing,photo,retention]=answers;
+  const exposed=sharing!==0 && signup!==2;
+  const fields=signup===0?'Name, Adresse und Geburtstag sowie der Kontakt für die Absage':'eine E-Mail-Adresse oder Telefonnummer';
+  $('replay-title').textContent='Der Link zur Einlassliste landet im falschen Chat.';
+  if(exposed){
+    $('replay-copy').textContent=sharing===2?'Gelangen Fremde an den offenen Link, können sie '+fields+' einsehen.':'Wird aus der Helfergruppe eine Kopie weitergeschickt, kann sie '+fields+' verraten. Ein Link allein hebt private Rechte aber nicht auf.';
+  }else if(sharing===0){
+    $('replay-copy').textContent='Der Link aus dem Einlass-Team verrät höchstens Ticketcodes. Die separate Kontaktliste steckt nicht in derselben Datei.';
+  }else{
+    $('replay-copy').textContent='Ihr habt bei der Anmeldung keine Kontakte erfasst. Eine geteilte Liste kann sie deshalb auch nicht preisgeben. Die Regenabsage bleibt dafür ein Problem.';
+  }
+  let lesson;
+  if(exposed&&photo<2&&signup===0){
+    lesson='Schon gewusst? Listendaten und erkennbare Fotos lassen sich unter Umständen verbinden, z. B. wenn auf einem Bild ein passendes Namensschild steht. Getrennt harmlose Details können zusammen mehr verraten.';
+  }else if(retention!==1 && signup!==2){
+    lesson='Auch nach dem Fest liegen noch Kontakte vor. Was ihr früh löscht, kann später nicht mehr aus eurem Archiv weiterwandern.';
+  }else{
+    lesson='Zum Mitnehmen: Frag für jeden Zweck getrennt, wer die Daten wirklich braucht und wann sie wegkönnen.';
+  }
+  $('replay-extra').textContent=lesson;
+}
+function result(){
+  show('end');
+  const n=points();
+  $('end-title').textContent=n===8?'Das Fest läuft. Die Daten bleiben klein.':n>=5?'Gutes Fest, mit Luft nach oben.':'Das nächste Fest kann sparsamer werden.';
+  $('score').textContent=n+' / 8';
+  $('summary').textContent='Eure Gäste konnten mitfeiern. Hier siehst du, was du für den nächsten Durchlauf mitnehmen kannst.';
+  replay();
+  $('review').replaceChildren();
+  cards.forEach((card,i)=>{
+    const selected=card.choices[answers[i]], best=card.choices.find(choice=>choice[1]===2);
+    const row=document.createElement('li'), title=document.createElement('strong'), copy=document.createElement('p');
+    title.textContent=card.topic.split(' · ')[0]+': '+selected[1]+'/2';
+    copy.textContent=selected[1]===2?selected[3]:'Bessere Wahl: '+best[0]+'. '+best[3];
+    row.append(title,copy);$('review').append(row);
+  });
+  focus('end-title');
+}
+function start(){current=0;answers=[];render();}
+$('start').addEventListener('click',start);
+$('next').addEventListener('click',()=>{if(answers.length!==current+1)return;current++;if(current===cards.length)result();else render();});
+$('restart').addEventListener('click',start);
+$('start').disabled=false;
+</script>
+</body>
+</html>
