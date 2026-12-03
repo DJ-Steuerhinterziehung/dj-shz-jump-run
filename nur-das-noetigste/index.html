@@ -1,230 +1,962 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-type="software" data-radius="soft" data-buttons="solid" data-motion="on">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#18192a">
-<meta name="description" content="Eine kurze Retro-Fantasy-Quest über den Schutz persönlicher Daten.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161c1a">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="description" content="Ein interaktives Datenschutz-Abenteuer über eine Festanmeldung, ein Foto und die Frage, was nach dem Fest gelöscht werden kann.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Der Datenmagier · Das Fest der tausend Lichter">
+<meta property="og:description" content="Drei Entscheidungen für ein Fest mit weniger Daten. Ein kostenloses Browser-Abenteuer.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Der Datenmagier | Die drei Siegel</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161c1a'/%3E%3Cpath d='M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z' fill='%23f6c877'/%3E%3C/svg%3E">
+<title>Der Datenmagier · Das Fest der tausend Lichter</title>
 <style>
-:root{color-scheme:dark;--ink:#18192a;--black:#100f1a;--paper:#f0d7a4;--dim:#d2c3b2;--edge:#968173;--gold:#ffda8b;--green:#acd6a2;--mauve:#493b59;--moon:#1f2332}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{width:min(780px,100% - 1.5rem);margin-inline:auto}
-a{color:var(--gold)}button{border:2px solid var(--paper);border-radius:0;color:var(--ink);background:var(--gold);font:800 .91rem/1.2 ui-monospace,Consolas,monospace;min-height:44px;padding:.56rem .8rem;cursor:pointer;box-shadow:3px 3px 0 var(--black);touch-action:manipulation}
-button:hover{filter:brightness(.91)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black)}button.secondary{color:var(--paper);background:var(--moon);border-color:#b9a596}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px}.mast,.sealbar,.eyebrow,.badge,.hint{font:800 .75rem/1.3 ui-monospace,Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
-.mast{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--edge);color:var(--dim)}.mast strong,.eyebrow{color:var(--gold)}
-h1{font-family:ui-monospace,Consolas,monospace;line-height:1;letter-spacing:-.08em;font-size:clamp(2rem,7.8vw,4.2rem);margin:.64rem 0 .24rem}h1 span{color:var(--green)}.lead{margin:0 0 .8rem;color:var(--dim);line-height:1.35}
-.shell{border:2px solid var(--paper);box-shadow:5px 5px 0 var(--black);background:var(--black)}.sealbar{display:flex;align-items:center;justify-content:space-between;gap:.45rem;background:var(--mauve);padding:.5rem .65rem;color:var(--paper)}.count{color:var(--gold);white-space:nowrap}.canvas-wrap{position:relative;background:var(--black)}canvas{display:block;width:min(100%,70vh,690px);height:auto;margin-inline:auto;aspect-ratio:3/2;image-rendering:pixelated;touch-action:manipulation}
-.board{padding:.69rem .88rem;background:var(--moon);border-top:1px solid var(--edge)}.board h2{font:800 clamp(1.05rem,3.8vw,1.42rem)/1.14 ui-monospace,Consolas,monospace;margin:.12rem 0 .34rem}.board p{margin:.35rem 0 .5rem;max-width:62ch}.board p:last-child{margin-bottom:0}.board .controls-hint{color:var(--dim);font-size:.84rem;margin-top:.7rem}.badge{color:var(--green)}.hint{color:var(--gold);margin-top:.55rem!important}.action-line{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-.controls{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:.5rem;align-items:center;background:var(--moon);border-top:1px solid var(--edge);padding:.48rem .7rem .62rem}
-.pad{display:grid;grid-template-columns:repeat(4,minmax(32px,1fr));gap:.34rem}.pad button{padding:.35rem .1rem;font-size:1.05rem}.cast{width:100%;padding:.4rem .24rem}.small{color:var(--dim);font-size:.82rem;padding:.8rem 0 1.6rem}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(min-width:700px){.controls{grid-template-columns:280px 1fr}.cast{max-width:245px}}@media(max-width:480px){.wrap{width:calc(100% - .8rem)}h1{margin-top:.42rem}.mast{padding:.46rem 0}.lead{font-size:.88rem;margin-bottom:.5rem}.sealbar{font-size:.68rem}.board{padding:.48rem .63rem}.controls{padding:.42rem .45rem .54rem}.board p{font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(max-height:600px) and (orientation:landscape){canvas{max-height:42vh}.lead{display:none}}
+:root {
+  color-scheme: dark;
+  --bg: #161c1a;
+  --surface: #1f2725;
+  --ink: #f5ecd9;
+  --soft: #c4cdc1;
+  --green: #b7dfca;
+  --gold: #f6c877;
+  --line: #56675e;
+  --dark: #101914;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, Consolas, monospace;
+  font: 16px/1.53 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--green); text-underline-offset: .22em; }
+a:hover { color: var(--gold); }
+button, summary, label { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 6.25vw, 6.5rem); line-height: .96; }
+.chapter-title { font-size: clamp(2.2rem, 4vw, 3.9rem); line-height: 1.02; }
+.wrap { width: min(1280px, calc(100% - clamp(2rem, 7vw, 9rem))); margin-inline: auto; }
+.skip { position: absolute; z-index: 3; left: 1rem; top: .7rem; transform: translateY(-180%); background: var(--dark); padding: .8rem 1rem; }
+.skip:focus { transform: none; }
+.masthead { display: flex; justify-content: space-between; align-items: center; min-height: 68px; border-bottom: 1px solid var(--line); gap: .75rem; }
+.brand { display: inline-flex; gap: .55rem; align-items: center; font-weight: 700; }
+.spark { color: var(--gold); font-size: 1.55rem; line-height: .85; }
+.mast-actions { display: flex; align-items: center; gap: clamp(.55rem, 2vw, 1.5rem); }
+.mast-actions a, .sound { min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; font-size: .88rem; }
+.sound { gap: .45rem; color: var(--ink); padding: 0 .65rem; background: transparent; border: 1px solid var(--line); border-radius: 6px; }
+.sound:hover { border-color: var(--green); }
+.sound i { width: .5rem; height: .5rem; border: 1px solid var(--green); border-radius: 50%; }
+.sound[aria-pressed="true"] i { background: var(--green); }
+.hero { min-height: max(580px, calc(100svh - 68px)); display: grid; align-content: center; padding-block: clamp(1.25rem, 5vh, 3.5rem); }
+.grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5.2rem); }
+.game-view { align-items: start; gap: clamp(1.2rem, 3vw, 3.1rem); }
+.game-view .stage { grid-column: 2; grid-row: 1; }
+.hero-copy { animation: enter .48s ease-out both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.eyebrow { font: 700 .76rem/1.55 var(--mono); letter-spacing: .11em; text-transform: uppercase; color: var(--gold); }
+.hero-copy .eyebrow { display: block; margin-bottom: .98rem; }
+.panel .eyebrow { margin-bottom: .85rem; }
+.subtitle { margin-top: .9rem; color: var(--gold); font: 400 clamp(1.25rem, 2.45vw, 2.13rem)/1.13 var(--serif); }
+.lead { margin-top: 1.25rem; max-width: 39ch; color: var(--soft); font-size: clamp(1rem, 1.35vw, 1.16rem); }
+.cta { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: .9rem; border: 1px solid transparent; border-radius: 6px; background: var(--gold); color: var(--dark); padding: .55rem .95rem; font-weight: 750; transition: background .16s, transform .16s; }
+.cta:hover { background: #ffe1a3; transform: translateY(-2px); }
+.cta:active { transform: none; }
+.cta.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+.cta.secondary:hover { border-color: var(--green); background: var(--surface); }
+.cta:disabled { opacity: .67; cursor: default; transform: none; }
+.start { margin-top: 1.45rem; }
+.meta { margin-top: .85rem; color: var(--soft); font-size: .9rem; }
+.stage { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #172620; box-shadow: 0 18px 44px #0e151255; }
+.game-view .stage { position: sticky; top: 1rem; }
+.scene-head, .manifest { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .65rem .85rem; background: #202c26; }
+.scene-head { color: var(--green); font: 700 .72rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--line); }
+.scene-head span:first-child { color: var(--ink); }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 38 / 29; }
+.manifest { margin-top: .55rem; min-height: 38px; justify-content: flex-start; font: 700 .76rem/1.45 var(--mono); color: var(--green); border-radius: 6px; }
+.trail { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.trail li { display: flex; align-items: center; justify-content: center; gap: .42rem; padding: .55rem .15rem; min-height: 41px; font-size: clamp(.74rem, 1.2vw, .89rem); color: var(--soft); }
+.trail li + li { border-left: 1px solid var(--line); }
+.trail li[aria-current] { color: var(--gold); background: #322c21; }
+.trail li[data-done] { color: var(--green); }
+.trail span { font: 700 .72rem var(--mono); }
+.panel { min-width: 0; padding-block: .45rem; }
+.story { margin: .85rem 0 1rem; max-width: 54ch; color: var(--soft); }
+.voice { margin: 0 0 1rem; padding: .62rem .8rem; border-left: 2px solid var(--gold); background: #252b25; color: var(--ink); font-size: .95rem; }
+.voice strong { color: var(--gold); }
+fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
+legend { padding: 0; font-weight: 750; margin-bottom: .48rem; }
+.choices { display: grid; gap: .4rem; }
+.choice { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .52rem .7rem; min-height: 48px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.choice:hover, .choice:focus-within { border-color: var(--green); }
+.choice:has(input:checked) { background: #283932; border-color: var(--green); }
+.choice input { margin: 0; width: 1.12rem; height: 1.12rem; accent-color: var(--green); }
+.choice b { font-size: .94rem; }
+.choice small { display: block; font-size: .82rem; color: var(--soft); line-height: 1.34; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
+.hint { color: var(--soft); margin-top: .75rem; }
+.hint summary { color: var(--green); width: fit-content; min-height: 44px; display: list-item; padding-block: .62rem; }
+.hint p { padding-bottom: .3rem; max-width: 51ch; }
+.result { margin-top: .9rem; padding: .85rem; background: #332c22; border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; }
+.result[data-ok="true"] { background: #22372e; border-color: var(--green); }
+.result h2 { font: 700 1rem/1.4 system-ui, sans-serif; letter-spacing: normal; }
+.result p { margin-top: .2rem; }
+.result p + p { margin-top: .48rem; color: var(--soft); font-size: .92rem; }
+.records { list-style: none; padding: 0; margin: .85rem 0; border-block: 1px solid var(--line); }
+.records li { padding: .55rem 0; color: var(--soft); }
+.records li + li { border-top: 1px solid var(--line); }
+.records strong { color: var(--green); }
+footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; }
+footer details + details { border-top: 1px solid var(--line); }
+footer summary { min-height: 46px; width: fit-content; padding: .65rem 0; color: var(--green); }
+footer p, footer li { max-width: 75ch; color: var(--soft); margin-bottom: .65rem; }
+footer h2 { margin: .9rem 0 .35rem; font: 750 1rem/1.45 system-ui, sans-serif; letter-spacing: normal; }
+footer ol, footer ul { padding-left: 1.4rem; }
+noscript p { margin-top: .75rem; color: var(--soft); }
+@media (max-width: 880px) {
+  .hero { min-height: 0; }
+  .grid { gap: 1.5rem; }
+}
+@media (max-width: 690px) {
+  .wrap { width: calc(100% - 2rem); }
+  .masthead { min-height: 60px; }
+  .mast-actions a, .sound, .brand { font-size: .83rem; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: calc(100svh - 60px); padding-block: 1.4rem; align-content: start; }
+  .game-view .stage { position: static; grid-column: auto; grid-row: auto; }
+  .hero-copy .lead { margin-top: .75rem; }
+  .start { margin-top: .95rem; }
+  .subtitle { margin-top: .55rem; }
+  .hero-copy h1 { font-size: clamp(2.8rem, 10.1vw, 4.2rem); }
+}
+@media (max-width: 355px) {
+  .mast-actions { gap: .48rem; }
+  .mast-actions a, .sound, .brand { font-size: .8rem; }
+  .sound { padding-inline: .42rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cta:hover { transform: none; }
+}
+@media print {
+  :root { color-scheme: light; --bg: white; --ink: black; --soft: #222; --green: #143520; --line: #888; }
+  .stage, .mast-actions, .skip, .cta, .hero { display: none !important; }
+  body { background: white; }
+  .wrap { width: 100%; }
+  footer { margin-block: 1rem; }
+}
 </style>
 </head>
 <body>
-<header class="wrap mast"><strong>Grimoire Nr. 03</strong><span>Datenschutz · Pixel-Quest</span></header>
-<main class="wrap"><h1>Der Daten<span>magier</span>.</h1><p class="lead">Drei Siegel sind gebrochen. Schütz die Daten des Dorfs, bevor das Archiv wieder öffnet.</p>
-<div class="shell">
-<div class="sealbar"><span id="place">Am Dorftor</span><span class="count" id="counter">Siegel · 0 / 3</span></div>
-<div class="canvas-wrap"><canvas id="world" width="288" height="192" aria-label="Karte der Fantasy-Quest. Die Ziele werden zusätzlich im Text beschrieben."></canvas></div>
-<section class="board" id="intro"><span class="badge">Ein Abenteuer in drei Räumen</span><h2>Willkommen, Magier.</h2><p>Geh an Gegenstände heran und wirke einen Zauber. Jede Rettung zeigt dir einen Trick, der auch ohne Magie funktioniert.</p><div class="action-line"><button id="start" type="button" disabled>Quest beginnen</button><button id="sound" class="secondary" type="button" aria-pressed="false">Ton: aus</button></div><p class="controls-hint">Pfeile oder WASD zum Gehen. E zum Zaubern. Am Handy: Pfeiltasten oder auf die Karte tippen.</p><noscript>Zum Spielen muss JavaScript aktiviert sein.</noscript></section>
-<section class="board" id="play" hidden><span class="badge" id="room-spell"></span><h2 id="room-title" tabindex="-1"></h2><p id="objective"></p><p id="notice" role="status" aria-live="polite"></p><p id="near" class="hint" aria-live="polite"></p></section>
-<nav class="controls" id="controls" aria-label="Steuerung" hidden><div class="pad">
-<button class="secondary" type="button" data-dir="left" aria-label="Nach links">←</button><button class="secondary" type="button" data-dir="up" aria-label="Nach oben">↑</button><button class="secondary" type="button" data-dir="down" aria-label="Nach unten">↓</button><button class="secondary" type="button" data-dir="right" aria-label="Nach rechts">→</button></div>
-<button class="cast" id="cast" type="button">Zauber wirken · E</button></nav>
-<section class="board" id="ending" hidden><span class="badge">Drei Siegel gerettet.</span><h2 id="final" tabindex="-1">Du musst kein Magier sein für Datenschutz.</h2><p>Frag nur nach dem Nötigen. Gib Zugriff nur den richtigen Leuten. Lösch Kopien, die du nicht mehr brauchst. Das kannst du auch ohne Zauberstab.</p><button id="again" type="button">Nochmal spielen</button></section>
-</div></main>
-<footer class="wrap small"><details><summary>Datenschutz und Quellen</summary><p>Alle Daten und Figuren sind fiktiv. Das Spiel speichert und überträgt keinen Spielstand und verwendet keine Tracking-Skripte. Beim Aufruf über <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> protokolliert der Anbieter IP-Adressen zu Sicherheitszwecken. Diese einzelne HTML-Datei läuft auch offline.</p><p>Vereinfachte Beispiele, keine Rechtsberatung. Hinter den Zaubern stecken Datenminimierung, Speicherbegrenzung und angemessene Zugriffssicherung. Nachlesen: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO Art. 5, 9 und 32</a>.</p></details></footer>
+<a class="skip" href="#intro-title" id="skip">Zum Spiel</a>
+<header class="wrap masthead">
+  <span class="brand"><span class="spark" aria-hidden="true">✦</span> Der Datenmagier</span>
+  <div class="mast-actions">
+    <a href="#begleitung">Für den Unterricht</a>
+    <button class="sound" id="sound" type="button" aria-label="Spielton" aria-pressed="false" disabled><i aria-hidden="true"></i><span>Ton aus</span></button>
+  </div>
+</header>
+<main id="spiel">
+  <section class="hero" data-enter aria-label="Der Datenmagier">
+    <div class="wrap grid" id="layout">
+      <div class="hero-copy" id="intro">
+        <h1 id="intro-title" tabindex="-1"><span class="eyebrow">Ein Datenschutz-Abenteuer</span>Der Datenmagier</h1>
+        <p class="subtitle">Das Fest der tausend Lichter</p>
+        <p class="lead">Nuri will beim Laternenfest mitmachen. Doch die Anmeldung sammelt zu viel und das Festfoto soll ins Netz. Hilf Nuri, selbst über die eigenen Daten zu bestimmen.</p>
+        <button class="cta start" id="start" type="button" disabled>Abenteuer starten <span aria-hidden="true">→</span></button>
+        <p class="meta">Drei Kapitel · ab 12 Jahren · im Browser spielbar</p>
+        <noscript><p>Das Spiel braucht JavaScript. Die Zusammenfassung steht unten unter „Für den Unterricht“.</p></noscript>
+      </div>
+      <div class="panel" id="panel" hidden>
+        <p class="eyebrow" id="chapter"></p>
+        <h1 class="chapter-title" tabindex="-1" id="chapter-title"></h1>
+        <p class="story" id="story"></p>
+        <p class="voice" id="voice"></p>
+        <div id="puzzle">
+          <fieldset id="fieldset">
+            <legend id="prompt"></legend>
+            <div class="choices" id="choices"></div>
+          </fieldset>
+          <p class="manifest" id="manifest" aria-live="polite"></p>
+          <details class="hint" id="hint"><summary>Rat von Mina holen</summary><p id="hint-text"></p></details>
+          <div class="actions" id="test-actions">
+            <button type="button" class="cta" id="test">Folgen ansehen <span aria-hidden="true">→</span></button>
+            <button type="button" class="cta secondary" id="restart">Neu starten</button>
+          </div>
+        </div>
+        <div class="result" id="result" hidden>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="result-text"></p>
+          <p id="result-real"></p>
+        </div>
+        <div class="actions" id="result-actions" hidden>
+          <button type="button" class="cta" id="proceed"></button>
+          <button type="button" class="cta secondary" id="revise">Auswahl ändern</button>
+        </div>
+        <div id="ending" hidden>
+          <ul class="records">
+            <li><strong>Sammeln.</strong> Für die Wetterwarnung reicht ein Kontaktweg.</li>
+            <li><strong>Teilen.</strong> Die Freigabe auf den vereinbarten Personenkreis begrenzen.</li>
+            <li><strong>Aufräumen.</strong> Arbeitskopien löschen, vorgeschriebene Belege geschützt aufbewahren.</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="cta" id="bonus">Alltagsfall spielen <span aria-hidden="true">→</span></button>
+            <button type="button" class="cta secondary" id="again">Abenteuer wiederholen</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage" data-visual>
+        <div class="scene-head"><span id="place">Laternenwacht</span><span id="time">Vor dem Fest</span></div>
+        <canvas id="scene" width="760" height="580" aria-hidden="true"></canvas>
+        <ol class="trail" aria-label="Kapitel">
+          <li><span aria-hidden="true">◇</span><span class="sr-only" hidden>Abgeschlossen:</span> Sammeln</li>
+          <li><span aria-hidden="true">◇</span><span class="sr-only" hidden>Abgeschlossen:</span> Teilen</li>
+          <li><span aria-hidden="true">◇</span><span class="sr-only" hidden>Abgeschlossen:</span> Aufräumen</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <details id="begleitung">
+    <summary>Für den Unterricht</summary>
+    <p>Für Jugendliche ab etwa 12 Jahren. Spielzeit etwa 5–8 Minuten. Lernziel: erklären, welche Daten für einen Zweck nötig sind, wie eine Freigabe auf bestimmte Personen begrenzt wird und wann Daten gelöscht werden sollten.</p>
+    <h2>Gespräch nach dem Spiel</h2>
+    <ol>
+      <li><b>Anmeldung:</b> Was würde das Formular zusätzlich brauchen, wenn Plätze nach Alter vergeben würden? Welche Angabe würde dann reichen?</li>
+      <li><b>Gruppenfoto:</b> Eine abgebildete Person sagt, dass sie das Foto gar nicht geteilt haben will. Welche anderen Möglichkeiten hat das Team?</li>
+      <li><b>Archiv:</b> Jemand hat die alte Liste heruntergeladen. Wer muss jetzt handeln und warum reicht es nicht, den Link zu schließen?</li>
+    </ol>
+    <p>Mina ist die Datenschutzbeauftragte des fiktiven Festvereins. Sie berät das Team und achtet darauf, dass es die Datenschutzregeln einhält. Der Verein bleibt für die Entscheidungen und deren Umsetzung verantwortlich.</p>
+  </details>
+  <details id="quellen">
+    <summary>Datenschutz und Quellen</summary>
+    <p>Die Figuren und Daten im Spiel sind erfunden. Du gibst keine eigenen Daten ein. Das Spiel lädt keine externen Inhalte, setzt keine Cookies und speichert keinen Spielstand. Deine Auswahl bleibt bis zum Neuladen oder Zurücksetzen im Arbeitsspeicher der Seite. Die HTML-Datei läuft offline. Beim Online-Aufruf kann der Hostinganbieter Verbindungsdaten verarbeiten. GitHub Pages protokolliert laut seiner Dokumentation IP-Adressen zu Sicherheitszwecken.</p>
+    <p>Die Beispiele vereinfachen die Praxis. Verantwortliche Organisationen brauchen eine passende Rechtsgrundlage und müssen unter anderem Zweck, Zugriff und Fristen prüfen.</p>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO im EU-Amtsblatt</a> (Art. 5, 6, 17, 25, 32, 38 und 39)</li>
+      <li><a href="https://www.klicksafe.de/materialien-fuer-jugendliche/unsere-regeln-fuer-den-klassenchat-din-a1">klicksafe · Regeln für den Klassenchat</a></li>
+      <li><a href="https://www.klicksafe.de/fileadmin/cms/download/Material/Zu-nackt-fuers-Internet_Tipps-Jugendliche_klicksafe.pdf">klicksafe · Tipps zu Fotos und Videos</a></li>
+      <li><a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Docs · GitHub Pages</a></li>
+    </ul>
+  </details>
+</footer>
 <script>
 'use strict';
-const W=12,H=8,T=24;
-const maps=[
- {name:'Der Markt der Formulare',spell:'Kürzungszauber',objective:'Die Heilerin soll bei einer Absage Bescheid sagen können. Lass einen Kontaktweg stehen und räum die überflüssigen Angaben weg.',
- grid:['############','#..........#','#..##......#','#..........#','#......#...#','#......#...#','#..........#','############'],
- spawn:[1,6],gate:[10,1],tiles:['#353e36','#3a473b','#52604b'],
- targets:[
- {id:'birth',x:3,y:3,name:'Geburtsdatum',sprite:'scroll',note:'Geburtsdatum weggekürzt. Für die Absage einer Veranstaltung braucht es das in diesem Beispiel nicht.'},
- {id:'address',x:8,y:5,name:'Wohnadresse',sprite:'scroll',note:'Wohnadresse weggekürzt. Die Absage geht über einen Kontaktweg; eine Anschrift ist dafür nicht nötig.'},
- {id:'contact',x:5,y:2,name:'Kontaktweg',sprite:'letter',note:'Den Kontaktweg lässt du stehen. Datensparsam heißt nicht, gar nichts zu erheben, sondern nur das, was für den Zweck nötig ist.'},
- {id:'npc',x:2,y:5,name:'Der Händler',sprite:'npc',note:'Händler: „Geburtstag? Wohnadresse? Mein Formular fragt das immer!“ Du: „Immer ist keine Begründung.“'}
- ],need:['birth','address']},
- {name:'Die Halle der offenen Truhe',spell:'Schlüsselzauber',objective:'Hier liegt ein fiktiver Arztbrief offen. Hol den Schlüssel, schließ die Truhe und übergib den Schlüssel der zuständigen Heilerin.',
- grid:['############','#..........#','#....##....#','#....#.....#','#..........#','#..##......#','#..........#','############'],
- spawn:[1,6],gate:[10,1],tiles:['#41374b','#443950','#68536e'],
- targets:[
- {id:'key',x:3,y:1,name:'Schlüssel',sprite:'key',note:'Schlüssel eingesammelt. Wer Zugang bekommt, entscheidet sich nach der Aufgabe, nicht danach, wer den Link kennt.'},
- {id:'chest',x:8,y:2,name:'Offene Truhe',sprite:'open',note:'Truhe verschlossen. Im Alltag: Freigabe auf bestimmte Personen beschränken, statt „alle mit Link“.'},
- {id:'healer',x:9,y:5,name:'Heilerin',sprite:'healer',note:'Die zuständige Heilerin hat den Schlüssel. Prüfe bei sensiblen Daten immer den Empfänger und begrenze den Zugriff.'},
- {id:'npc',x:2,y:3,name:'Der Bote',sprite:'npc',note:'Bote: „Die Truhe stand im Flur. Alle konnten reinschauen. Ein Schloss hilft nur, wenn der Schlüssel nicht daneben liegt.“'}
- ],need:['key','chest','healer']},
- {name:'Das Archiv der Schattenkopien',spell:'Vergessenszauber',objective:'Die Übergabe ist abgeschlossen. Vernichte die beiden unnötigen Arbeitskopien. Das Original bleibt wegen der Aufbewahrung im Archiv.',
- grid:['############','#..........#','#...#......#','#...#..##..#','#..........#','#..#.......#','#..........#','############'],
- spawn:[1,6],gate:[10,1],tiles:['#423b35','#4c4239','#6e5848'],
- targets:[
- {id:'original',x:3,y:2,name:'Originalakte',sprite:'book',note:'Original behalten. Vor dem Löschen immer prüfen, ob der Zweck noch besteht oder Aufbewahrungsvorgaben gelten.'},
- {id:'copy1',x:7,y:2,name:'Kopie im Exportregal',sprite:'copy',note:'Exportkopie gelöscht. Eine Datei verschieben ist nicht dasselbe wie sie zu löschen.'},
- {id:'copy2',x:9,y:5,name:'Kopie im Botenbeutel',sprite:'copy',note:'Arbeitskopie gelöscht. Bereits weitergegebene Kopien löschst du damit nicht aus der Ferne.'},
- {id:'npc',x:2,y:4,name:'Die Archivarin',sprite:'npc',note:'Archivarin: „Aufbewahren, was wir noch brauchen oder behalten müssen. Das ist etwas anderes als alles ewig zu horten.“'}
- ],need:['copy1','copy2']}
+
+const chapters = [
+  {
+    title: 'Der Stand im Regen',
+    place: 'Anmeldestand', time: 'Vor dem Fest',
+    story: 'Ein Unwetter zieht auf. Der Festverein will die angemeldeten Leute bei einer Absage per E-Mail erreichen. Das alte Formular fragt fünf Dinge ab.',
+    voice: 'Nuri: „Ich will doch nur Bescheid wissen, falls das Fest ausfällt.“',
+    prompt: 'Welche Felder bleiben im Formular?',
+    options: [
+      ['mail', 'E-Mail-Adresse', 'Für die Nachricht bei einer Absage'],
+      ['name', 'Vollständiger Name', 'Die Absage bekommt jeder mit demselben Text'],
+      ['birth', 'Geburtsdatum', 'Das Fest hat keine Altersgrenze'],
+      ['address', 'Wohnadresse', 'Es wird kein Brief verschickt'],
+      ['phone', 'Handynummer', 'Es sind keine Anrufe oder SMS geplant']
+    ],
+    initial: ['mail', 'name', 'birth', 'address', 'phone'],
+    correct: ['mail'],
+    hint: 'Mina, Datenschutzbeauftragte: Für genau diesen Zweck reicht die Adresse, an die die E-Mail geht. Braucht ihr die anderen Angaben wirklich?',
+    good: 'Die Warnung kommt an.',
+    outcome: 'Das Formular fragt nur nach einer E-Mail-Adresse. Eine Nachricht erreicht auch Nuri.',
+    real: 'Datenminimierung heißt: Lege erst den Zweck fest. Frage dann nur die Angaben ab, die dafür nötig sind.',
+    next: 'Zum Festfoto'
+  },
+  {
+    title: 'Das Foto am Turm',
+    place: 'Laternenturm', time: 'Beim Fest',
+    story: 'Das Unwetter ist vorbeigezogen. Nach dem Umzug möchte die Fotogruppe ihr Foto sehen. Alle Personen darauf erlauben dem Verein, es mit den vier Mitgliedern der Fotogruppe zu teilen.',
+    voice: 'Nuri: „Für die Gruppe ist es okay. Bitte stell mich nicht öffentlich ins Netz.“',
+    prompt: 'Wer soll auf das Foto zugreifen können?',
+    options: [
+      ['public', 'Alle im Internet', 'Das Foto steht auf der öffentlichen Festseite'],
+      ['link', 'Alle mit dem Link', 'Der Link lässt sich weiterleiten'],
+      ['group', 'Nur freigegebene Konten', 'Die vier Mitglieder melden sich mit ihrem eigenen Konto an'],
+      ['private', 'Nur das Festteam', 'Die Fotogruppe erhält keinen Zugang']
+    ],
+    initial: [],
+    correct: ['group'],
+    single: true,
+    hint: 'Mina: Die Zustimmung gilt für vier bestimmte Menschen. Prüfe bei jeder Option, ob eine weitere Person dazukommen kann.',
+    good: 'Das Foto bleibt im vereinbarten Kreis.',
+    outcome: 'Die vier freigegebenen Konten können das Foto sehen. Ein weitergeleiteter Link allein gewährt keinen Zugriff.',
+    real: 'Kläre vor dem Teilen, wer ein Bild sehen darf. Auch berechtigte Personen können Kopien anfertigen. Bitte sie, das Bild im vereinbarten Kreis zu lassen.',
+    next: 'Ins Archiv'
+  },
+  {
+    title: 'Das Archiv im Morgengrauen',
+    place: 'Festarchiv', time: 'Nach dem Fest',
+    story: 'Das Fest ist vorbei, die Abrechnung abgeschlossen. Die E-Mail-Liste und ihre Arbeitskopie werden für keinen Zweck mehr gebraucht. Für den Kassenbeleg gilt in diesem Beispiel eine gesetzliche Aufbewahrungspflicht.',
+    voice: 'Nuri: „Die Warnung brauche ich jetzt nicht mehr. Was passiert mit meiner Adresse?“',
+    prompt: 'Welche Dateien soll der Verein löschen?',
+    options: [
+      ['list', 'E-Mail-Liste', 'Die ursprüngliche Liste für Wetterwarnungen'],
+      ['copy', 'Arbeitskopie der E-Mail-Liste', 'Eine Kopie liegt im Downloadordner des Festteams'],
+      ['receipt', 'Kassenbeleg', 'Aufbewahrungspflichtig und nur für die Kasse zugänglich']
+    ],
+    initial: [],
+    correct: ['list', 'copy'],
+    hint: 'Mina: Geh Liste und Kopie einzeln durch. Für den Beleg gilt eine eigene Pflicht. Plane auch, wann diese Frist endet.',
+    good: 'Die letzte unnötige Kopie ist weg.',
+    outcome: 'Die Liste und ihre Arbeitskopie werden gelöscht. Den Beleg bewahrt die Kasse bis zum Ende der geltenden Frist geschützt auf.',
+    real: 'Plane Löschfristen von Anfang an. Eine Freigabe zu schließen löscht keine Datei, die schon jemand heruntergeladen hat.',
+    next: 'Abenteuer abschließen'
+  },
+  {
+    title: 'Die Liste im KI-Chat',
+    place: 'Der nächste Morgen', time: 'Alltagsfall',
+    story: 'Für das nächste Fest soll ein KI-Chat eine kurze Wetterwarnung formulieren. Jemand will die Liste mit echten Namen und E-Mail-Adressen mit in den Chat kopieren.',
+    voice: 'Nuri: „Muss der Chat wissen, wer die Warnung bekommt?“',
+    prompt: 'Was gibst du dem KI-Chat?',
+    options: [
+      ['full', 'Die ganze Kontaktliste', 'Mit Namen und E-Mail-Adressen'],
+      ['partial', 'Die Liste ohne Namen', 'Die echten E-Mail-Adressen bleiben drin'],
+      ['neutral', 'Nur die Angaben zur Absage', 'Anlass, Zeitpunkt und gewünschter Ton']
+    ],
+    initial: [],
+    correct: ['neutral'],
+    single: true,
+    hint: 'Mina: Eine Warnung zu schreiben und sie zu verschicken sind zwei Aufgaben. Welche davon übernimmt der KI-Chat?',
+    good: 'Der Text entsteht ohne Kontaktliste.',
+    outcome: 'Für den Entwurf genügen der Anlass, der Zeitpunkt und der gewünschte Ton.',
+    real: 'Für einen allgemeinen Textentwurf genügen Angaben zur Aufgabe. Prüfe den Entwurf, bevor du ihn verschickst.',
+    next: 'Zum Abschluss'
+  }
 ];
-const DIR={left:[-1,0],up:[0,-1],down:[0,1],right:[1,0]};
-const nowRoom=s=>maps[s.level];
-function fresh(){const [x,y]=maps[0].spawn;return {x,y,level:0,done:new Set(),seals:0,screen:'intro',facing:'right',note:''};}
-function gateOpen(s){return nowRoom(s).need.every(x=>s.done.has(x));}
-function targets(s){return nowRoom(s).targets.filter(o=>!s.done.has(o.id)||['chest','healer'].includes(o.id));}
-function nearList(s){return targets(s).filter(a=>Math.abs(a.x-s.x)+Math.abs(a.y-s.y)<=1);}
-function at(s,x,y){return targets(s).find(t=>t.x===x&&t.y===y);}
-function passable(s,x,y){
- const r=nowRoom(s);return x>=0&&y>=0&&x<W&&y<H&&r.grid[y][x]!=='#'&&!(x===r.gate[0]&&y===r.gate[1]&&!gateOpen(s))&&!at(s,x,y);
-}
-function move(s,d){
- const v=DIR[d];if(!v||s.screen!=='play')return false;
- s.facing=d;
- if(!passable(s,s.x+v[0],s.y+v[1]))return false;
- s.x+=v[0];s.y+=v[1];const r=nowRoom(s);
- if(s.x===r.gate[0]&&s.y===r.gate[1]&&gateOpen(s)){
-  s.seals++;
-  if(s.seals===maps.length){s.screen='ending';return 'end';}
-  s.level++;[s.x,s.y]=nowRoom(s).spawn;s.done=new Set();s.note='';return 'door';
- }
- return 'step';
-}
-function interact(s,target=null){
- if(s.screen!=='play')return {kind:'none'};
- const [dx,dy]=DIR[s.facing], available=nearList(s);
- const item=target?available.find(a=>a.id===target):available.find(a=>a.x===s.x+dx&&a.y===s.y+dy)||available[0];
- if(!item){s.note='Geh erst an einen Gegenstand heran. Je näher du bist, desto klarer wird, was der Zauber tun kann.';return {kind:'hint'};}
- if(item.id==='chest'&&!s.done.has('key')){s.note='Die Truhe braucht einen Schlüssel. Such ihn in dieser Halle.';return {kind:'hint'};}
- if(item.id==='healer'&&!s.done.has('chest')){s.note='Heilerin: „Sicher erst die offene Truhe. Dann nehme ich den Schlüssel.“';return {kind:'hint'};}
- const actionable=nowRoom(s).need.includes(item.id);
- const already=s.done.has(item.id);
- if(actionable)s.done.add(item.id);
- s.note=item.note;
- if(actionable&&!already&&gateOpen(s))s.note+=' Das Tor zum nächsten Raum ist offen.';
- return {kind:actionable&&!already?'cast':'hint',x:item.x,y:item.y};
-}
-function route(s, tx,ty, beside=false){
- const seen=new Set([s.x+','+s.y]), q=[[s.x,s.y,[]]];
- while(q.length){
-  const [x,y,p]=q.shift();
-  if(Math.abs(x-tx)+Math.abs(y-ty)<=(beside?1:0))return p;
-  for(const [d,[dx,dy]] of Object.entries(DIR)){
-   const a=x+dx,b=y+dy,k=a+','+b;
-   if(!seen.has(k)&&passable(s,a,b)){seen.add(k);q.push([a,b,[...p,d]]);}
+
+const byId = id => document.getElementById(id);
+const canvas = byId('scene');
+const ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const trail = [...document.querySelectorAll('.trail li')];
+let screen = 'intro';
+let chapterIndex = 0;
+let cleared = 0;
+let selection = new Set();
+let solved = false;
+let bonusPlayed = false;
+let animationId = 0;
+let audioContext;
+let soundOn = false;
+
+function focus(id) {
+  const target = byId(id);
+  target.focus({preventScroll: true});
+  if (target.getBoundingClientRect().top < 0 || target.getBoundingClientRect().bottom > innerHeight) {
+    target.scrollIntoView({block: 'center'});
   }
- }
- return null;
 }
-const $=id=>document.getElementById(id);
-const canvas=$('world'),c=canvas.getContext('2d',{alpha:false});
-let state=fresh(), track=[], goal=null, pulse=null,tickAt=0,snd=false,audio=null;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const PA={'.':null,X:'#201b31',P:'#f0d6a0',Y:'#ecb970',M:'#a671b4',A:'#71568e',G:'#a9cd95',V:'#5d795c',R:'#c76e68',W:'#f9edcf'};
-const S={
- mage:['...MM....','..MAMM...','.MMAAMM..','MMMMAMMM.','..XPXP.X.','.XPPPPXX.','.XAWWAX..','XAMMAAXY.','XAMMAAYX.','.XAAAAX..','.XX.XX...'],
- scroll:['.YYYYYY..','YPPPPPPY.','XPXPPPPX.','XPPXXPPX.','XPPPPPPX.','XPPXXPPX.','XPPPPPPX.','YYYYYYYY.'],
- letter:['XXXXXXXX.','XWWWWWWX.','XWPWWPWX.','XWWPPWWX.','XGWWWWGX.','XXXXXXXX.'],
- npc:['..XXXX...','.XYYYYX..','.XPXPXX..','..XPPX...','.XGWWGX..','.XGVVGX..','..XX.XX..'],
- healer:['..WWWW...','.WWPPWW..','.WPXPWX..','..XPPX...','.XWGGWX..','.XWGGWX..','..XX.XX..'],
- key:['.YYYY....','YY..YY...','Y....Y...','YY..YY...','.YYYY....','...YY.YY.','...YYYYY.','....YY...'],
- open:['XXXXXXXX.','XRRRRRRX.','XYYYYYYX.','XXXXXXXX.','.XWWWWX..','XYYYYYYX.','XYXXXXYX.','XXXXXXXX.'],
- chest:['XXXXXXXX.','XYYYYYYX.','XXXXXXXX.','XGGXXGGX.','XGXPXGGX.','XGGXXGGX.','XXXXXXXX.'],
- copy:['.XXXXXX..','.XPPPPXX.','XXPXXXPX.','XPXXPPPX.','XPPXXPPX.','XPPPPPPX.','XXXXXXXX.'],
- book:['XXXXXXXX.','XMAAAMVX.','XMAXAMVX.','XMAAAMVX.','XMAAAMVX.','XMMMMMVX.','XXXXXXXX.'],
- gate:['..YYYY...','.YYGGYY..','YYGGGGYY.','YGVVGVGY.','YGGGVGGY.','YGWGWGGY.','YGGGGGGY.'],
- lock:['..XXXX...','.XMMMMX..','XMMMMMMX.','XMXXXMMX.','XMXYXMMX.','XMMMMMMX.','XXXXXXXX.']
+
+function updateShell() {
+  const playing = screen === 'game';
+  byId('intro').hidden = screen !== 'intro';
+  byId('panel').hidden = screen === 'intro';
+  byId('layout').classList.toggle('game-view', screen !== 'intro');
+  byId('puzzle').hidden = !playing;
+  byId('ending').hidden = screen !== 'ending';
+  byId('skip').href = screen === 'intro' ? '#intro-title' : '#chapter-title';
+  trail.forEach((step, index) => {
+    step.toggleAttribute('data-done', cleared > index);
+    if (playing && chapterIndex === index) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+    const marker = step.firstElementChild;
+    marker.textContent = cleared > index ? '✓' : '◇';
+    marker.nextElementSibling.hidden = cleared <= index;
+  });
+}
+
+function setScene(place, time, animate = false) {
+  byId('place').textContent = place;
+  byId('time').textContent = time;
+  draw(animate);
+}
+
+function showChapter(index) {
+  chapterIndex = index;
+  screen = 'game';
+  solved = false;
+  const chapter = chapters[index];
+  selection = new Set(chapter.initial);
+  byId('chapter').textContent = index < 3 ? 'Kapitel ' + (index + 1) + ' von 3' : 'Nach dem Fest';
+  byId('chapter-title').textContent = chapter.title;
+  byId('story').textContent = chapter.story;
+  byId('voice').textContent = chapter.voice;
+  byId('prompt').textContent = chapter.prompt;
+  byId('hint-text').textContent = chapter.hint;
+  byId('hint').open = false;
+  byId('result').hidden = true;
+  byId('result-actions').hidden = true;
+  byId('test-actions').hidden = false;
+  byId('fieldset').disabled = false;
+  byId('choices').replaceChildren(...chapter.options.map(makeChoice));
+  updateShell();
+  updatePreview();
+  setScene(chapter.place, chapter.time);
+  focus('chapter-title');
+}
+
+function makeChoice([value, title, description]) {
+  const label = document.createElement('label');
+  label.className = 'choice';
+  const input = document.createElement('input');
+  input.type = chapters[chapterIndex].single ? 'radio' : 'checkbox';
+  input.name = 'decision';
+  input.value = value;
+  input.checked = selection.has(value);
+  const text = document.createElement('span');
+  const name = document.createElement('b');
+  name.textContent = title;
+  const note = document.createElement('small');
+  note.textContent = description;
+  text.append(name, note);
+  label.append(input, text);
+  return label;
+}
+
+function photoChoice() {
+  return selection.values().next().value;
+}
+
+function updatePreview() {
+  const preview = [
+    () => selection.size + ' von 5 Formularfeldern bleiben.',
+    () => ({public: 'Zugriff: öffentlich.', link: 'Zugriff: alle mit dem Link.', group: 'Zugriff: vier berechtigte Konten.', private: 'Zugriff: nur das Festteam.'})[photoChoice()] || 'Wähle aus, wer das Foto sehen darf.',
+    () => selection.size + ' von 3 Dateien zum Löschen markiert.',
+    () => ({full: 'Eingabe: Namen und echte E-Mail-Adressen.', partial: 'Eingabe: echte E-Mail-Adressen.', neutral: 'Eingabe: Angaben zur Absage.'})[photoChoice()] || 'Wähle aus, was in den KI-Chat kommt.'
+  ];
+  byId('manifest').textContent = preview[chapterIndex]();
+  draw();
+}
+
+function setback() {
+  if (chapterIndex === 0) {
+    const hasMail = selection.has('mail');
+    if (!hasMail) return ['Die Warnung erreicht Nuri nicht.', selection.size ? 'Das Formular sammelt Angaben, aber keine E-Mail-Adresse für die Absage.' : 'Ohne Kontaktweg kann der Verein keine Absage schicken.'];
+    return ['Das Formular sammelt zu viel.', 'Die E-Mail-Adresse genügt für die Wetterwarnung. Die übrigen ausgewählten Felder würden mehr über Nuri verraten, als der Verein dafür braucht.'];
+  }
+  if (chapterIndex === 1) {
+    const messages = {
+      public: ['Das Bild ist für Fremde sichtbar.', 'Die Zustimmung gilt nur für die Fotogruppe. Wer das Bild öffentlich sieht, kann es auch kopieren.'],
+      link: ['Ein weitergeleiteter Link öffnet das Foto.', 'In dieser Probe schickt jemand den Link weiter. Jetzt kommt eine Person ans Foto, die gar nicht zur Gruppe gehört.'],
+      private: ['Die Fotogruppe sieht das Foto nicht.', 'Alle Abgebildeten haben für die vier Mitglieder zugestimmt. Diese lassen sich gezielt freischalten.']
+    };
+    return messages[photoChoice()] || ['Es fehlt eine Freigabe.', 'Wähle einen Empfängerkreis.'];
+  }
+  if (chapterIndex === 2) {
+    const notes = [];
+    if (!selection.has('list')) notes.push('Die E-Mail-Liste liegt weiter im Archiv.');
+    if (!selection.has('copy')) notes.push('Die Arbeitskopie im Downloadordner bleibt abrufbar.');
+    if (selection.has('receipt')) notes.push('Der vorgeschriebene Kassenbeleg wäre weg.');
+    return ['Das Archiv braucht eine andere Auswahl.', notes.join(' ')];
+  }
+  return photoChoice()
+    ? ['Echte Adressen landen im Chat.', 'Eine E-Mail-Adresse kann auch ohne Namen eine Person erkennen lassen. Für den Entwurf ist sie überflüssig.']
+    : ['Es fehlt eine Eingabe.', 'Wähle aus, was der KI-Chat für den Entwurf erhalten soll.'];
+}
+
+function testSelection() {
+  const goal = chapters[chapterIndex];
+  solved = goal.correct.length === selection.size && goal.correct.every(value => selection.has(value));
+  const [title, text] = solved ? [goal.good, goal.outcome] : setback();
+  byId('result-title').textContent = title;
+  byId('result-text').textContent = text;
+  byId('result-real').textContent = solved ? goal.real : 'Die Probe ist fiktiv. Du kannst dieselbe Entscheidung noch einmal ausprobieren.';
+  byId('result').hidden = false;
+  byId('result').dataset.ok = String(solved);
+  byId('test-actions').hidden = true;
+  byId('result-actions').hidden = false;
+  byId('fieldset').disabled = true;
+  byId('proceed').hidden = !solved;
+  byId('revise').hidden = solved;
+  byId('proceed').textContent = goal.next + ' →';
+  if (solved && chapterIndex < 3) cleared = Math.max(cleared, chapterIndex + 1);
+  updateShell();
+  draw(solved);
+  if (solved) playNotes([392, 494, 587]);
+  focus('result-title');
+}
+
+function revise() {
+  byId('result').hidden = true;
+  byId('result-actions').hidden = true;
+  byId('test-actions').hidden = false;
+  byId('fieldset').disabled = false;
+  const inputs = byId('choices');
+  (inputs.querySelector('input:checked') || inputs.querySelector('input')).focus();
+}
+
+function showEnding() {
+  screen = 'ending';
+  byId('chapter').textContent = bonusPlayed ? 'Abenteuer und Alltagsfall abgeschlossen' : 'Abenteuer abgeschlossen';
+  byId('chapter-title').textContent = 'Nur das Nötigste bleibt.';
+  byId('story').textContent = 'Nuri hat die Wetterwarnung bekommen, das Foto mit der Gruppe geteilt und findet keine alte Adressliste mehr im Archiv.';
+  byId('voice').textContent = 'Nuri: „Ich war beim Fest dabei. Meine Daten müssen nicht überall dabei sein.“';
+  byId('result').hidden = true;
+  byId('result-actions').hidden = true;
+  byId('bonus').hidden = bonusPlayed;
+  updateShell();
+  setScene('Laternenwacht', 'Am nächsten Morgen', true);
+  playNotes([392, 494, 587, 784]);
+  focus('chapter-title');
+}
+
+function start() {
+  cleared = 0;
+  bonusPlayed = false;
+  showChapter(0);
+}
+
+byId('start').addEventListener('click', start);
+byId('choices').addEventListener('change', () => {
+  selection = new Set([...byId('choices').querySelectorAll('input:checked')].map(input => input.value));
+  updatePreview();
+});
+byId('test').addEventListener('click', testSelection);
+byId('revise').addEventListener('click', revise);
+byId('proceed').addEventListener('click', () => {
+  if (chapterIndex === 3) bonusPlayed = true;
+  if (chapterIndex < 2) showChapter(chapterIndex + 1);
+  else showEnding();
+});
+byId('restart').addEventListener('click', () => {
+  if (chapterIndex === 0) start();
+  else if (confirm('Deinen Fortschritt verwerfen und das Abenteuer neu starten?')) start();
+});
+byId('again').addEventListener('click', start);
+byId('bonus').addEventListener('click', () => showChapter(3));
+byId('skip').addEventListener('click', event => {
+  event.preventDefault();
+  focus(screen === 'intro' ? 'intro-title' : 'chapter-title');
+});
+document.querySelector('a[href="#begleitung"]').addEventListener('click', () => { byId('begleitung').open = true; });
+
+byId('sound').addEventListener('click', async () => {
+  const button = byId('sound');
+  button.disabled = true;
+  try {
+    if (!audioContext) audioContext = new AudioContext();
+    if (audioContext.state !== 'running') await audioContext.resume();
+    soundOn = !soundOn;
+    button.setAttribute('aria-pressed', String(soundOn));
+    button.lastElementChild.textContent = soundOn ? 'Ton an' : 'Ton aus';
+    if (soundOn) playNotes([440]);
+    button.disabled = false;
+  } catch {
+    button.setAttribute('aria-pressed', 'false');
+    button.lastElementChild.textContent = 'Ton nicht verfügbar';
+  }
+});
+
+function playNotes(notes) {
+  if (!soundOn || !audioContext || audioContext.state !== 'running') return;
+  notes.forEach((frequency, index) => {
+    const at = audioContext.currentTime + index * .095;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = 'triangle';
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(.001, at);
+    gain.gain.exponentialRampToValueAtTime(.07, at + .025);
+    gain.gain.exponentialRampToValueAtTime(.001, at + .34);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(at);
+    oscillator.stop(at + .35);
+  });
+}
+const palettes = {
+  dusk: ['#142c32', '#376361', '#253e3c', '#21413c', '#112824'],
+  rain: ['#13282f', '#395d63', '#283e43', '#254444', '#172b2e'],
+  night: ['#111e29', '#254049', '#22353c', '#213b39', '#142724'],
+  dawn: ['#27515a', '#b37b5e', '#665952', '#334d45', '#19322b']
 };
-function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x|0,y|0,w,h);}
-function spr(name,x,y,n=2){(S[name]||[]).forEach((row,j)=>{for(let i=0;i<row.length;i++){let p=PA[row[i]];if(p)rect(x+i*n,y+j*n,n,n,p);}});}
-function paint(t){
- if(!c)return;
- const r=nowRoom(state);
- c.imageSmoothingEnabled=false;
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const px=x*T,py=y*T,k=(x*37+y*23+state.level*7)%13;
-  if(r.grid[y][x]==='#'){
-   rect(px,py,T,T,'#262234');rect(px,py+1,T-1,16,r.tiles[2]);rect(px,py+1,T-1,2,'#947c74');
-   rect(px+(y%2?7:13),py+2,1,13,'#534655');rect(px,py+18,T,3,'#201e2c');
-  }else{
-   rect(px,py,T,T,r.tiles[k%4===0?1:0]);
-   if(k%3===0){rect(px+4+k,py+14,4,1,r.tiles[2]);rect(px+6+k,py+12,1,4,r.tiles[2]);}
-   if(k===1){rect(px+19,py+5,3,2,r.tiles[2]);rect(px+18,py+7,2,2,r.tiles[2]);}
+const gold = '#ffce80';
+const jade = '#b7dfca';
+const dark = '#142623';
+
+function box(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+function polygon(points, color) {
+  ctx.beginPath();
+  points.forEach(([x, y], index) => {
+    if (index === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function disk(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function glow(x, y, size, color = '#ffba6270') {
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, size);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(1, '#ffba6200');
+  box(x - size, y - size, size * 2, size * 2, gradient);
+}
+
+function spark(x, y, size, color = gold) {
+  box(x - size, y - 1, size * 2 + 1, 3, color);
+  box(x - 1, y - size, 3, size * 2 + 1, color);
+  box(x - 2, y - 2, 5, 5, color);
+}
+
+function lamp(x, y, scale = 1) {
+  glow(x, y + 6, 43 * scale);
+  box(x - 7 * scale, y - 6 * scale, 14 * scale, 4 * scale, '#572c23');
+  box(x - 10 * scale, y - 2 * scale, 20 * scale, 17 * scale, '#bb653e');
+  box(x - 7 * scale, y, 14 * scale, 13 * scale, gold);
+  box(x - 2 * scale, y, 5 * scale, 12 * scale, '#fff0bd');
+  box(x - 8 * scale, y + 13 * scale, 16 * scale, 3 * scale, '#713b2b');
+}
+
+function pine(x, y, size, color) {
+  box(x - 2, y - size * .25, 4, size * .28, color);
+  for (let tier = 0; tier < 3; tier++) {
+    const top = y - size + tier * size * .23;
+    const spread = size * (.19 + tier * .067);
+    polygon([[x, top], [x + spread, top + size * .45], [x - spread, top + size * .45]], color);
   }
- }
- const [gx,gy]=r.gate;
- spr(gateOpen(state)?'gate':'lock',gx*T+4,gy*T+6);
- if(gateOpen(state))rect(gx*T+10,gy*T+2,5,2,'#f8dd98');
- const near=state.screen==='play'?nearList(state).map(a=>a.id):[];
- for(const o of targets(state)){
-  const px=o.x*T,py=o.y*T;
-  rect(px+3,py+19,18,3,'#282434');
-  const name=o.id==='chest'&&state.done.has('chest')?'chest':o.sprite;
-  spr(name,px+4,py+6);
-  if(near.includes(o.id)){rect(px+9,py+1,7,2,'#ffdb8d');rect(px+11,py+3,3,2,'#ffdb8d');}
- }
- rect(state.x*T+4,state.y*T+21,17,3,'#282434');
- spr('mage',state.x*T+3,state.y*T+1);
- if(pulse&&t-pulse.at<440){
-  const age=t-pulse.at,d=reduced.matches?7:Math.round(4+age/34),x=pulse.x*T+12,y=pulse.y*T+11;
-  for(const [dx,dy] of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1]])rect(x+dx*d,y+dy*d,3,3,age<240?'#ffde82':'#a9cd95');
- }
 }
-function beep(win=false){if(!snd||!audio)return;const start=audio.currentTime;
- (win?[392,494,587,784]:[392,587]).forEach((f,i)=>{const o=audio.createOscillator(),v=audio.createGain();const t=start+i*.075;o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.034,t);v.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+.12);});
+
+function building(x, y, width, height, palette, lit = true) {
+  const [wall, side, roof] = palette;
+  box(x, y - height, width, height, wall);
+  box(x + width * .74, y - height, width * .26, height, side);
+  polygon([[x - 10, y - height + 5], [x + width * .51, y - height - width * .38], [x + width + 10, y - height + 5]], roof);
+  box(x - 10, y - height + 4, width + 20, 5, '#181e23');
+  for (let i = 0; i < 2; i++) {
+    const wx = x + width * (.2 + i * .29);
+    const wy = y - height * .63;
+    box(wx - 2, wy - 2, width * .13 + 4, width * .18 + 4, '#24312d');
+    box(wx, wy, width * .13, width * .18, lit ? '#d38d54' : '#283b37');
+    if (lit) box(wx + width * .055, wy, 2, width * .18, '#7b533e');
+  }
+  box(x + width * .57, y - height * .33, width * .16, height * .33, '#25332d');
 }
-function layout(){
- const r=nowRoom(state);
- $('place').textContent=state.screen==='intro'?'Am Dorftor':state.screen==='ending'?'Das Dorfarchiv':'Raum '+(state.level+1)+' / 3';
- $('counter').textContent='Siegel · '+state.seals+' / 3';
- for(const id of ['intro','play','ending'])$(id).hidden=id!==state.screen;
- $('controls').hidden=state.screen!=='play';
- const spell=state.level===0?'Kürzen':state.level===1?'Sichern':'Löschen';
- $('room-spell').textContent=r.spell;$('room-title').textContent=r.name;
- $('objective').textContent=r.objective;
- if($('notice').textContent!==state.note)$('notice').textContent=state.note;
- const n=nearList(state);const [dx,dy]=DIR[state.facing],o=n.find(a=>a.x===state.x+dx&&a.y===state.y+dy)||n[0];
- const hint=o?'In Reichweite: '+o.name+' · E / Zauber':gateOpen(state)?'Das Tor leuchtet oben rechts.':'Geh an einen Gegenstand heran.';if($('near').textContent!==hint)$('near').textContent=hint;
- $('cast').textContent=o&&['npc','healer'].includes(o.id)?'Ansprechen · E':spell+' · E';
+
+function tower(x, y, scale, lit) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  box(-37, -158, 74, 158, '#385149');
+  box(11, -158, 26, 158, '#263d39');
+  box(-38, -154, 76, 8, '#172b2b');
+  box(-38, -96, 76, 7, '#2b413b');
+  polygon([[-50, -158], [-28, -176], [-16, -196], [0, -235], [16, -196], [28, -176], [50, -158]], '#182f33');
+  polygon([[-43, -162], [-27, -178], [0, -230], [-13, -183], [-20, -162]], '#516860');
+  box(-45, -158, 90, 6, '#142729');
+  box(-5, -246, 10, 4, '#514f3c');
+  box(-2, -252, 4, 17, '#514f3c');
+  box(-12, -136, 24, 35, '#182b29');
+  box(-7, -131, 14, 25, lit ? gold : '#344c42');
+  box(-1, -131, 2, 25, '#795841');
+  if (lit) glow(0, -119, 62);
+  polygon([[-17, 0], [-17, -31], [-10, -43], [10, -43], [17, -31], [17, 0]], '#142724');
+  ctx.restore();
 }
-function doMove(d){const out=move(state,d);layout();if(out==='door'||out==='end'){beep(true);track=[];goal=null;$(out==='end'?'final':'room-title').focus();}return out;}
-function doCast(id=null){const out=interact(state,id);if(out.kind==='cast'){pulse={...out,at:performance.now()};beep(gateOpen(state));}layout();}
-function cancel(){track=[];goal=null;}
-function render(t){
- if(t-tickAt>=86&&state.screen==='play'&&(track.length||goal)){
-  tickAt=t;
-  if(track.length){if(!doMove(track.shift()))cancel();}
-  else if(goal){const x=goal;goal=null;doCast(x);}
- }
- paint(t);requestAnimationFrame(render);
+
+function grass(x, y, color, size) {
+  box(x + 2, y - size * .55, 2, size * .55, color);
+  box(x - 2, y - size * .34, 3, 2, color);
+  box(x + 5, y - size * .74, 2, 3, color);
 }
-function start(){state=fresh();state.screen='play';cancel();pulse=null;layout();$('room-title').focus();}
-$('start').addEventListener('click',start);
-$('again').addEventListener('click',()=>{state=fresh();cancel();layout();$('start').focus();});
-$('sound').addEventListener('click',async()=>{
- if(!window.AudioContext){$('sound').textContent='Ton nicht verfügbar';return;}
- try{if(!audio)audio=new AudioContext();if(audio.state==='suspended')await audio.resume();snd=!snd;$('sound').textContent=snd?'Ton: an':'Ton: aus';$('sound').setAttribute('aria-pressed',String(snd));if(snd)beep();}catch{$('sound').textContent='Ton nicht verfügbar';}
-});
-document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{cancel();doMove(b.dataset.dir);}));
-$('cast').addEventListener('click',()=>{cancel();doCast();});
-canvas.addEventListener('click',e=>{
- if(state.screen!=='play')return;
- const br=canvas.getBoundingClientRect();const tx=Math.floor((e.clientX-br.left)/br.width*W),ty=Math.floor((e.clientY-br.top)/br.height*H);
- const o=at(state,tx,ty),p=route(state,tx,ty,!!o);cancel();
- if(p===null){const r=nowRoom(state);state.note=tx===r.gate[0]&&ty===r.gate[1]?'Das Tor öffnet sich erst nach dem Rätsel.':'Da führt kein freier Weg hin.';layout();return;}
- track=p;goal=o?.id||null;
-});
-document.addEventListener('keydown',e=>{
- if(state.screen!=='play'||e.ctrlKey||e.altKey||e.metaKey||e.target?.tagName==='INPUT')return;
- const k=e.key.toLowerCase(),d={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowup:'up',w:'up',arrowdown:'down',s:'down'}[k];
- if(d){e.preventDefault();cancel();doMove(d);}
- else if(k==='e'||(k===' '&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();if(!e.repeat){cancel();doCast();}}
-});
-$('start').disabled=false;
-layout();paint(0);requestAnimationFrame(render);
+
+function landscape(mode) {
+  const colors = palettes[mode];
+  const sky = ctx.createLinearGradient(0, 0, 0, 438);
+  sky.addColorStop(0, colors[0]);
+  sky.addColorStop(1, colors[1]);
+  box(0, 0, 760, 580, sky);
+  if (mode === 'dawn') {
+    glow(529, 125, 172, '#ffbb7a82');
+    disk(529, 125, 55, '#f2b77e');
+    box(478, 145, 105, 4, '#edaa75');
+    box(486, 156, 87, 4, '#edaa75');
+  } else {
+    glow(544, 126, 117, '#e1de9d38');
+    disk(544, 126, 47, '#dedb9c');
+    disk(555, 116, 42, mode === 'rain' ? '#244049' : '#25454a');
+    for (let i = 0; i < 42; i++) {
+      const x = (19 + i * 139) % 739;
+      const y = (17 + i * 53) % 233;
+      if (x > 493 && x < 608 && y > 62 && y < 179) continue;
+      if (i % 7 === 0) spark(x, y, 3, '#d7e6a8cc');
+      else box(x, y, i % 4 === 0 ? 3 : 2, 2, i % 3 ? '#bed0ac8d' : '#dfe3b8');
+    }
+  }
+  for (let i = 0; i < 17; i++) {
+    const x = (i * 193) % 790 - 30;
+    const y = 110 + (i * 79) % 205;
+    box(x, y, 36 + i % 5 * 13, 3, '#b8ccaa1b');
+    box(x + 18, y + 5, 44 + i % 4 * 12, 2, '#c2d8af20');
+  }
+  polygon([[0, 309], [110, 233], [158, 257], [222, 186], [288, 238], [362, 209], [423, 248], [506, 226], [587, 268], [647, 204], [760, 269], [760, 580], [0, 580]], colors[2]);
+  polygon([[0, 317], [83, 293], [165, 316], [247, 264], [328, 313], [410, 281], [515, 331], [610, 278], [680, 291], [760, 262], [760, 580], [0, 580]], colors[3]);
+  for (let i = 0; i < 67; i++) {
+    const x = i * 12;
+    const y = 325 + (i * 19) % 45 + Math.sin(i * .15) * 11;
+    pine(x, y, 14 + (i * 13) % 43, i % 4 === 0 ? '#466357' : colors[4]);
+  }
+  polygon([[0, 355], [148, 340], [254, 367], [340, 349], [446, 362], [552, 347], [656, 369], [760, 347], [760, 580], [0, 580]], '#284640');
+  polygon([[0, 395], [108, 388], [197, 401], [310, 384], [379, 411], [492, 393], [611, 405], [760, 383], [760, 580], [0, 580]], '#203832');
+  for (let i = 0; i < 85; i++) {
+    const x = (15 + i * 93) % 758;
+    const y = 389 + (i * 67) % 188;
+    grass(x, y, i % 7 === 0 ? '#c29c58' : i % 3 === 0 ? '#4d6c57' : '#304e41', 4 + i % 5 * 2);
+  }
+  polygon([[167, 580], [256, 514], [390, 458], [456, 408], [438, 374], [459, 376], [481, 409], [420, 465], [332, 521], [301, 580]], '#596252');
+  polygon([[207, 580], [281, 518], [408, 458], [467, 410], [452, 381], [475, 409], [415, 463], [329, 521], [272, 580]], '#6d6c56');
+  for (let i = 0; i < 22; i++) {
+    const y = 415 + i * 7;
+    const x = 462 - i * 9 - i % 3 * (4 + i);
+    box(x, y, 3 + i % 4 * 3, 2, i % 2 ? '#a99973' : '#3d5148');
+  }
+}
+
+function mage(x, y, scale) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  box(-21, -2, 55, 5, '#10241e77');
+  polygon([[-21, -5], [-11, -35], [6, -40], [16, -21], [23, -4], [6, -1]], '#121f23');
+  polygon([[-17, -6], [-8, -34], [2, -37], [12, -20], [15, -5], [3, -9], [-4, -4]], '#34685e');
+  polygon([[-15, -8], [-9, -32], [-1, -34], [-4, -14], [-1, -8]], '#639183');
+  box(-9, -35, 18, 5, '#d89952');
+  box(-5, -30, 3, 6, '#d89952');
+  box(-3, -5, 8, 6, '#111e21');
+  box(11, -5, 7, 6, '#111e21');
+  box(-6, -51, 15, 15, '#cf9a67');
+  box(4, -43, 6, 4, '#e1ae77');
+  box(4, -47, 3, 3, '#28312b');
+  polygon([[-25, -51], [-17, -56], [-10, -58], [-3, -76], [3, -81], [8, -68], [14, -58], [25, -53], [22, -50], [-18, -48]], '#172927');
+  polygon([[-20, -52], [-7, -57], [1, -75], [6, -64], [12, -55], [19, -53]], '#4b8274');
+  box(-8, -56, 22, 4, '#c38a53');
+  box(24, -45, 3, 42, '#bc8753');
+  box(19, -23, 7, 4, '#e0ab72');
+  glow(25, -45, 29);
+  spark(25, -45, 7);
+  ctx.restore();
+}
+
+function paper(x, y, scale, active = true) {
+  const face = active ? '#f5d69c' : '#678078';
+  box(x - 11 * scale, y - 14 * scale, 22 * scale, 27 * scale, '#152822');
+  polygon([[x - 9 * scale, y - 12 * scale], [x + 4 * scale, y - 12 * scale], [x + 9 * scale, y - 7 * scale], [x + 9 * scale, y + 11 * scale], [x - 9 * scale, y + 11 * scale]], face);
+  box(x - 5 * scale, y - 4 * scale, 10 * scale, 2 * scale, '#6d624a');
+  box(x - 5 * scale, y + 2 * scale, 7 * scale, 2 * scale, '#6d624a');
+}
+
+function person(x, y, scale, color) {
+  box(x - 3 * scale, y - 18 * scale, 6 * scale, 6 * scale, color);
+  box(x - 5 * scale, y - 11 * scale, 10 * scale, 8 * scale, color);
+  box(x - 3 * scale, y - 4 * scale, 2 * scale, 5 * scale, color);
+  box(x + 1 * scale, y - 4 * scale, 2 * scale, 5 * scale, color);
+}
+
+function market() {
+  building(76, 400, 98, 102, ['#566558', '#364a41', '#233338']);
+  building(586, 381, 80, 83, ['#596250', '#414d40', '#283535']);
+  tower(572, 384, .79, true);
+  ctx.save();
+  ctx.translate(363, 442);
+  polygon([[-157, -115], [-112, -156], [118, -156], [156, -115]], '#a47550');
+  for (let i = 0; i < 7; i++) {
+    const x = -112 + i * 32;
+    const bottom = -155 + i * 44;
+    polygon([[x, -156], [x + 16, -156], [bottom + 24, -115], [bottom, -115]], '#d8a76a');
+  }
+  box(-156, -115, 313, 15, '#674637');
+  for (let i = 0; i < 13; i++) box(-154 + i * 24, -111, 12, 7, '#aa7954');
+  box(-137, -101, 9, 100, '#7c614a');
+  box(128, -101, 9, 100, '#7c614a');
+  box(-125, -27, 247, 22, '#545748');
+  box(-130, -30, 257, 6, '#a99572');
+  box(-111, -18, 223, 4, '#333d34');
+  lamp(-132, -76, .9);
+  lamp(132, -76, .9);
+  const fields = chapters[0].options.map(option => option[0]);
+  fields.forEach((value, index) => {
+    const active = selection.has(value);
+    paper(-88 + 44 * index, active ? -52 : -46, 1.4, active);
+    if (!active) box(-102 + 44 * index, -46, 26, 3, '#a7b6a3');
+  });
+  ctx.restore();
+  mage(207, 506, 1.29);
+}
+
+function festival() {
+  building(142, 390, 83, 90, ['#506556', '#374c43', '#233138']);
+  building(238, 393, 95, 106, ['#5b6353', '#3e5048', '#282f34']);
+  building(501, 390, 90, 97, ['#5f6051', '#424c43', '#222f34']);
+  building(610, 397, 79, 81, ['#4b6155', '#354a43', '#243439']);
+  tower(405, 395, 1.12, true);
+  ctx.strokeStyle = '#637765';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(122, 329);
+  ctx.quadraticCurveTo(382, 420, 638, 318);
+  ctx.stroke();
+  for (let i = 0; i < 8; i++) {
+    const t = i / 7;
+    lamp(122 + 516 * t, 329 * (1 - t) ** 2 + 840 * t * (1 - t) + 318 * t ** 2, .79);
+  }
+}
+
+function photoScene() {
+  festival();
+  ctx.save();
+  ctx.translate(382, 459);
+  box(-57, -75, 114, 81, '#101e1c');
+  box(-51, -69, 102, 69, '#cda77a');
+  box(-44, -62, 88, 52, '#4b6f65');
+  disk(23, -49, 8, '#e7ca8a');
+  for (let i = 0; i < 4; i++) person(-28 + i * 18, -21, 1.2, ['#eac88c', '#c89063', '#e3b87c', '#a8d1b3'][i]);
+  ctx.restore();
+  const choice = photoChoice();
+  const count = {private: 2, group: 4, link: 6, public: 10}[choice] || 0;
+  const colors = choice === 'public' || choice === 'link' ? gold : jade;
+  for (let i = 0; i < count; i++) {
+    const x = 216 + i * 32;
+    const y = 508 + Math.abs(i - 4.5) * 5;
+    disk(x, y - 10, 13, '#112622');
+    person(x, y - 3, .92, colors);
+  }
+  mage(117, 521, 1.24);
+}
+
+function archive() {
+  building(83, 401, 134, 101, ['#6b6d59', '#424f43', '#343b3c']);
+  tower(568, 387, .8, true);
+  ctx.save();
+  ctx.translate(397, 435);
+  box(-187, -168, 374, 179, '#42443a');
+  box(111, -168, 76, 179, '#333b35');
+  polygon([[-204, -167], [-128, -226], [125, -226], [203, -167]], '#2b3e40');
+  polygon([[-197, -171], [-127, -220], [123, -220], [195, -171]], '#586159');
+  box(-205, -170, 408, 8, '#273833');
+  box(-167, -145, 335, 130, '#192e29');
+  for (let i = 0; i < 4; i++) box(-169 + i * 110, -149, 7, 141, '#877657');
+  box(-168, -56, 337, 9, '#877657');
+  box(-168, -16, 337, 8, '#877657');
+  for (let i = 0; i < 3; i++) {
+    const value = chapters[2].options[i][0];
+    const deleting = selection.has(value);
+    const x = -110 + i * 110;
+    if (!deleting) {
+      glow(x, -96, 51, value === 'receipt' ? '#ffba625c' : '#ffd58746');
+      paper(x, -91, 2);
+      if (value === 'copy') paper(x + 9, -84, 1.5);
+      if (value === 'receipt') {
+        box(x + 9, -80, 14, 11, '#1e4d44');
+        box(x + 12, -85, 8, 5, jade);
+        box(x + 14, -83, 4, 3, '#1e4d44');
+      }
+    } else {
+      for (let j = 0; j < 5; j++) spark(x - 17 + (j * 17) % 40, -109 + (j * 13) % 36, j % 3 + 2, '#c2d9b8');
+    }
+  }
+  lamp(-165, -130, .67);
+  lamp(166, -130, .67);
+  ctx.restore();
+  mage(151, 509, 1.21);
+}
+
+function cover() {
+  festival();
+  pine(49, 486, 148, '#152e29');
+  pine(717, 494, 126, '#16302a');
+  pine(687, 516, 77, '#213e34');
+  mage(259, 514, 1.8);
+  lamp(487, 463, 1.07);
+  lamp(351, 490, .88);
+  lamp(544, 433, .63);
+  const fireflies = [[168, 473], [204, 417], [268, 343], [316, 411], [354, 442], [453, 451], [513, 400], [633, 454], [585, 512], [325, 544], [478, 523]];
+  fireflies.forEach(([x,y], index) => {
+    glow(x, y, 13, '#ffe3965b');
+    spark(x, y, index % 3 ? 2 : 4);
+  });
+}
+
+function transferScene() {
+  festival();
+  box(260, 302, 260, 148, '#172b29');
+  box(266, 308, 248, 136, '#386156');
+  box(275, 318, 230, 115, '#17352f');
+  for (let i = 0; i < 3; i++) {
+    const y = 342 + i * 22;
+    box(291, y, 115 - i * 19, 4, jade);
+    box(291, y + 7, 65 - i * 7, 3, '#82aa93');
+  }
+  const choice = photoChoice();
+  if (choice === 'full' || choice === 'partial') {
+    paper(457, 373, 1.65);
+    spark(481, 353, 6);
+  } else if (choice === 'neutral') {
+    spark(455, 364, 12, jade);
+    spark(479, 384, 6, jade);
+  }
+  mage(201, 485, 1.25);
+}
+
+function paint(age) {
+  if (!ctx) return;
+  const colors = screen === 'ending' || chapterIndex >= 2 ? 'dawn'
+    : screen === 'intro' ? 'dusk' : chapterIndex === 0 ? 'rain' : 'night';
+  landscape(colors);
+  if (screen !== 'game') cover();
+  else [market, photoScene, archive, transferScene][chapterIndex]();
+  if (age >= 0) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - age / 680);
+    for (let index = 0; index < 19; index++) {
+      const angle = index * 2.4;
+      const radius = 30 + age * (.19 + index % 5 * .05);
+      spark(390 + Math.cos(angle) * radius, 362 + Math.sin(angle) * radius * .6, 3 + index % 4, index % 3 ? gold : jade);
+    }
+    ctx.restore();
+  }
+}
+
+function draw(animate = false) {
+  cancelAnimationFrame(animationId);
+  if (!animate || reduced.matches || !ctx) {
+    paint(-1);
+    return;
+  }
+  const startTime = performance.now();
+  function frame(now) {
+    const elapsed = now - startTime;
+    if (elapsed < 680 && !reduced.matches) {
+      paint(elapsed);
+      animationId = requestAnimationFrame(frame);
+    } else paint(-1);
+  }
+  animationId = requestAnimationFrame(frame);
+}
+
+byId('start').disabled = false;
+if ('AudioContext' in window) byId('sound').disabled = false;
+draw();
 </script>
 </body>
 </html>
