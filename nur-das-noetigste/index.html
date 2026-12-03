@@ -109,6 +109,14 @@ legend { padding: 0; font-weight: 750; margin-bottom: .48rem; }
 .result h2 { font: 700 1rem/1.4 system-ui, sans-serif; letter-spacing: normal; }
 .result p { margin-top: .2rem; }
 .result p + p { margin-top: .48rem; color: var(--soft); font-size: .92rem; }
+.trial-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin: .75rem 0; }
+.trial-status div { border: 1px solid var(--line); background: var(--surface); padding: .5rem .62rem; border-radius: 6px; min-height: 67px; }
+.trial-status dt { font-size: .79rem; color: var(--soft); }
+.trial-status dd { margin: .15rem 0 0; font-size: .86rem; font-weight: 720; line-height: 1.27; }
+.trial-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.trial-controls button { justify-content: flex-start; text-align: left; font-size: .89rem; line-height: 1.3; }
+.trial-controls button[aria-disabled="true"] { opacity: .63; cursor: default; transform: none; background: transparent; border-color: var(--line); }
+.trial-report { padding: .68rem .8rem; margin-top: .65rem; border-left: 2px solid var(--gold); background: #222f29; min-height: 4.65rem; }
 .records { list-style: none; padding: 0; margin: .85rem 0; border-block: 1px solid var(--line); }
 .records li { padding: .55rem 0; color: var(--soft); }
 .records li + li { border-top: 1px solid var(--line); }
@@ -169,7 +177,7 @@ noscript p { margin-top: .75rem; color: var(--soft); }
       <div class="hero-copy" id="intro">
         <h1 id="intro-title" tabindex="-1"><span class="eyebrow">Ein Datenschutz-Abenteuer</span>Der Datenmagier</h1>
         <p class="subtitle">Das Fest der tausend Lichter</p>
-        <p class="lead">Nuri will beim Laternenfest mitmachen. Doch die Anmeldung sammelt zu viel und das Festfoto soll ins Netz. Hilf Nuri, selbst über die eigenen Daten zu bestimmen.</p>
+        <p class="lead">Ein Link lässt sich schließen. Was passiert mit dem Foto, das jemand schon kopiert hat? Finde es beim Laternenfest heraus und hilf Nuri, selbst über die eigenen Daten zu bestimmen.</p>
         <button class="cta start" id="start" type="button" disabled>Abenteuer starten <span aria-hidden="true">→</span></button>
         <p class="meta">Drei Kapitel · ab 12 Jahren · im Browser spielbar</p>
         <noscript><p>Das Spiel braucht JavaScript. Die Zusammenfassung steht unten unter „Für den Unterricht“.</p></noscript>
@@ -200,6 +208,24 @@ noscript p { margin-top: .75rem; color: var(--soft); }
           <button type="button" class="cta" id="proceed"></button>
           <button type="button" class="cta secondary" id="revise">Auswahl ändern</button>
         </div>
+        <div id="trial" hidden>
+          <dl class="trial-status" aria-label="Stand der Probe">
+            <div><dt>Originalfoto</dt><dd id="trial-source"></dd></div>
+            <div><dt>Link für Gäste</dt><dd id="trial-guest"></dd></div>
+            <div><dt>Screenshot</dt><dd id="trial-copy"></dd></div>
+          </dl>
+          <div class="trial-controls" role="group" aria-label="Aktionen für die Probe">
+            <button type="button" class="cta secondary" id="try-link">Link als Gast öffnen</button>
+            <button type="button" class="cta secondary" id="try-copy">Screenshot simulieren</button>
+            <button type="button" class="cta secondary" id="try-close">Freigabe schließen</button>
+            <button type="button" class="cta secondary" id="try-remove">Um Löschung bitten</button>
+          </div>
+          <p class="trial-report" role="status" id="trial-report"></p>
+          <div class="actions">
+            <button type="button" class="cta" id="trial-next">Ins Archiv <span aria-hidden="true">→</span></button>
+            <button type="button" class="cta secondary" id="trial-reset">Probe neu starten</button>
+          </div>
+        </div>
         <div id="ending" hidden>
           <ul class="records">
             <li><strong>Sammeln.</strong> Für die Wetterwarnung reicht ein Kontaktweg.</li>
@@ -227,23 +253,27 @@ noscript p { margin-top: .75rem; color: var(--soft); }
 <footer class="wrap">
   <details id="begleitung">
     <summary>Für den Unterricht</summary>
-    <p>Für Jugendliche ab etwa 12 Jahren. Spielzeit etwa 5–8 Minuten. Lernziel: erklären, welche Daten für einen Zweck nötig sind, wie eine Freigabe auf bestimmte Personen begrenzt wird und wann Daten gelöscht werden sollten.</p>
+    <p>Für Jugendliche ab etwa 12 Jahren. Spielzeit etwa 6–9 Minuten. Lernziel ist, anhand eines konkreten Falls zu erklären, welche Daten nötig sind, wie man Zugriff begrenzt und wie man mit Kopien umgeht.</p>
+    <p>Für eine kurze Partnerübung lässt eine Person im Spiel zuerst den Screenshot anfertigen und schließt dann die Freigabe. Die andere probiert dieselben Schritte in umgekehrter Reihenfolge. Vergleicht, welche Aktion am Original wirkt und welche am Screenshot. Verwendet dafür die Beispieldaten im Spiel.</p>
     <h2>Gespräch nach dem Spiel</h2>
     <ol>
       <li><b>Anmeldung:</b> Was würde das Formular zusätzlich brauchen, wenn Plätze nach Alter vergeben würden? Welche Angabe würde dann reichen?</li>
-      <li><b>Gruppenfoto:</b> Eine abgebildete Person sagt, dass sie das Foto gar nicht geteilt haben will. Welche anderen Möglichkeiten hat das Team?</li>
+      <li><b>Gruppenfoto:</b> Nuri möchte nicht mehr, dass das Foto geteilt wird. An wen kann sich Nuri wenden? Was kann der Verein selbst tun, was nur der Empfänger einer Kopie?</li>
       <li><b>Archiv:</b> Jemand hat die alte Liste heruntergeladen. Wer muss jetzt handeln und warum reicht es nicht, den Link zu schließen?</li>
     </ol>
+    <p>Weiterführend: <a href="https://www.datenschutz-geht-zur-schule.de/arbeitsblaetter/">Arbeitsblätter zu Selfies, eigenen Rechten und Schutzmaßnahmen</a> sowie <a href="https://www.datenschutz-geht-zur-schule.de/videos/">Erklärvideos zu Fotoaufnahmen und Datenschutz</a> der Initiative „Datenschutz geht zur Schule“.</p>
     <p>Mina ist die Datenschutzbeauftragte des fiktiven Festvereins. Sie berät das Team und achtet darauf, dass es die Datenschutzregeln einhält. Der Verein bleibt für die Entscheidungen und deren Umsetzung verantwortlich.</p>
   </details>
   <details id="quellen">
     <summary>Datenschutz und Quellen</summary>
     <p>Die Figuren und Daten im Spiel sind erfunden. Du gibst keine eigenen Daten ein. Das Spiel lädt keine externen Inhalte, setzt keine Cookies und speichert keinen Spielstand. Deine Auswahl bleibt bis zum Neuladen oder Zurücksetzen im Arbeitsspeicher der Seite. Die HTML-Datei läuft offline. Beim Online-Aufruf kann der Hostinganbieter Verbindungsdaten verarbeiten. GitHub Pages protokolliert laut seiner Dokumentation IP-Adressen zu Sicherheitszwecken.</p>
-    <p>Die Beispiele vereinfachen die Praxis. Verantwortliche Organisationen brauchen eine passende Rechtsgrundlage und müssen unter anderem Zweck, Zugriff und Fristen prüfen.</p>
+    <p>Die Beispiele vereinfachen die Praxis. Eine Organisation braucht eine passende Rechtsgrundlage. Im Foto-Kapitel beruht das Teilen auf der freiwilligen Zustimmung für genau diese Gruppe. Eine Einwilligung kann mit Wirkung für die Zukunft widerrufen werden. Bei einem Löschanliegen prüft der Verein, welche Daten er entfernen muss, welche Pflichten zur Aufbewahrung bestehen und ob weitere Stellen informiert werden müssen.</p>
     <ul>
-      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO im EU-Amtsblatt</a> (Art. 5, 6, 17, 25, 32, 38 und 39)</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO im EU-Amtsblatt</a> (Art. 5–7, 17, 19, 25, 32, 38 und 39)</li>
+      <li>Berliner Datenschutzaufsicht · <a href="https://www.datenschutz-berlin.de/themen/medien/foto-und-videoaufnahmen">Foto- und Videoaufnahmen</a> und <a href="https://www.datenschutz-berlin.de/buergerinnen-und-buerger/rechte/recht-auf-berichtigung-loeschung-und-widerspruch/">Recht auf Löschung</a></li>
       <li><a href="https://www.klicksafe.de/materialien-fuer-jugendliche/unsere-regeln-fuer-den-klassenchat-din-a1">klicksafe · Regeln für den Klassenchat</a></li>
       <li><a href="https://www.klicksafe.de/fileadmin/cms/download/Material/Zu-nackt-fuers-Internet_Tipps-Jugendliche_klicksafe.pdf">klicksafe · Tipps zu Fotos und Videos</a></li>
+      <li><a href="https://www.klicksafe.de/news/tipps-von-jugendlichen-zum-thema-online-sicherheit">klicksafe Youth Panel · Tipps zu KI und digitaler Selbstbestimmung</a></li>
       <li><a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Docs · GitHub Pages</a></li>
     </ul>
   </details>
@@ -255,7 +285,7 @@ const chapters = [
   {
     title: 'Der Stand im Regen',
     place: 'Anmeldestand', time: 'Vor dem Fest',
-    story: 'Ein Unwetter zieht auf. Der Festverein will die angemeldeten Leute bei einer Absage per E-Mail erreichen. Das alte Formular fragt fünf Dinge ab.',
+    story: 'Ein Unwetter zieht auf. Der Festverein bietet eine E-Mail-Benachrichtigung für eine mögliche Absage an. Das alte Formular fragt dafür fünf Dinge ab.',
     voice: 'Nuri: „Ich will doch nur Bescheid wissen, falls das Fest ausfällt.“',
     prompt: 'Welche Felder bleiben im Formular?',
     options: [
@@ -270,14 +300,14 @@ const chapters = [
     hint: 'Mina, Datenschutzbeauftragte: Für genau diesen Zweck reicht die Adresse, an die die E-Mail geht. Braucht ihr die anderen Angaben wirklich?',
     good: 'Die Warnung kommt an.',
     outcome: 'Das Formular fragt nur nach einer E-Mail-Adresse. Eine Nachricht erreicht auch Nuri.',
-    real: 'Datenminimierung heißt: Lege erst den Zweck fest. Frage dann nur die Angaben ab, die dafür nötig sind.',
+    real: 'Datenminimierung heißt: Lege erst den Zweck fest. Frage dann nur die Angaben ab, die dafür nötig sind. Die Adresse darf nur für den vereinbarten Zweck verwendet werden.',
     next: 'Zum Festfoto'
   },
   {
     title: 'Das Foto am Turm',
     place: 'Laternenturm', time: 'Beim Fest',
     story: 'Das Unwetter ist vorbeigezogen. Nach dem Umzug möchte die Fotogruppe ihr Foto sehen. Alle Personen darauf erlauben dem Verein, es mit den vier Mitgliedern der Fotogruppe zu teilen.',
-    voice: 'Nuri: „Für die Gruppe ist es okay. Bitte stell mich nicht öffentlich ins Netz.“',
+    voice: 'Nuri: „Für die Gruppe ist es okay. Wenn ich später anders entscheide, sage ich dem Verein Bescheid.“',
     prompt: 'Wer soll auf das Foto zugreifen können?',
     options: [
       ['public', 'Alle im Internet', 'Das Foto steht auf der öffentlichen Festseite'],
@@ -289,10 +319,10 @@ const chapters = [
     correct: ['group'],
     single: true,
     hint: 'Mina: Die Zustimmung gilt für vier bestimmte Menschen. Prüfe bei jeder Option, ob eine weitere Person dazukommen kann.',
-    good: 'Das Foto bleibt im vereinbarten Kreis.',
+    good: 'Der Zugriff passt zur Zustimmung.',
     outcome: 'Die vier freigegebenen Konten können das Foto sehen. Ein weitergeleiteter Link allein gewährt keinen Zugriff.',
-    real: 'Kläre vor dem Teilen, wer ein Bild sehen darf. Auch berechtigte Personen können Kopien anfertigen. Bitte sie, das Bild im vereinbarten Kreis zu lassen.',
-    next: 'Ins Archiv'
+    real: 'Die Freigabe regelt den Zugriff auf das Original. Prüfe als Nächstes, was passiert, wenn jemand eine eigene Kopie anlegt.',
+    next: 'Link und Kopie testen'
   },
   {
     title: 'Das Archiv im Morgengrauen',
@@ -310,7 +340,7 @@ const chapters = [
     hint: 'Mina: Geh Liste und Kopie einzeln durch. Für den Beleg gilt eine eigene Pflicht. Plane auch, wann diese Frist endet.',
     good: 'Die letzte unnötige Kopie ist weg.',
     outcome: 'Die Liste und ihre Arbeitskopie werden gelöscht. Den Beleg bewahrt die Kasse bis zum Ende der geltenden Frist geschützt auf.',
-    real: 'Plane Löschfristen von Anfang an. Eine Freigabe zu schließen löscht keine Datei, die schon jemand heruntergeladen hat.',
+    real: 'Plane Löschfristen von Anfang an und kümmere dich auch um Arbeitskopien. Wer gesetzlich aufbewahren muss, hält die Daten geschützt und prüft nach Ablauf der Frist, was gelöscht werden kann.',
     next: 'Abenteuer abschließen'
   },
   {
@@ -330,7 +360,7 @@ const chapters = [
     hint: 'Mina: Eine Warnung zu schreiben und sie zu verschicken sind zwei Aufgaben. Welche davon übernimmt der KI-Chat?',
     good: 'Der Text entsteht ohne Kontaktliste.',
     outcome: 'Für den Entwurf genügen der Anlass, der Zeitpunkt und der gewünschte Ton.',
-    real: 'Für einen allgemeinen Textentwurf genügen Angaben zur Aufgabe. Prüfe den Entwurf, bevor du ihn verschickst.',
+    real: 'KI-Dienste können Eingaben je nach Anbieter und Einstellungen speichern oder weiterverarbeiten. Für diesen Entwurf genügen Angaben zur Aufgabe. Prüfe den Entwurf vor dem Versand.',
     next: 'Zum Abschluss'
   }
 ];
@@ -349,6 +379,7 @@ let bonusPlayed = false;
 let animationId = 0;
 let audioContext;
 let soundOn = false;
+let trial;
 
 function focus(id) {
   const target = byId(id);
@@ -360,15 +391,17 @@ function focus(id) {
 
 function updateShell() {
   const playing = screen === 'game';
+  const trying = screen === 'trial';
   byId('intro').hidden = screen !== 'intro';
   byId('panel').hidden = screen === 'intro';
   byId('layout').classList.toggle('game-view', screen !== 'intro');
   byId('puzzle').hidden = !playing;
+  byId('trial').hidden = !trying;
   byId('ending').hidden = screen !== 'ending';
   byId('skip').href = screen === 'intro' ? '#intro-title' : '#chapter-title';
   trail.forEach((step, index) => {
     step.toggleAttribute('data-done', cleared > index);
-    if (playing && chapterIndex === index) step.setAttribute('aria-current', 'step');
+    if ((playing || trying) && chapterIndex === index) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
     const marker = step.firstElementChild;
     marker.textContent = cleared > index ? '✓' : '◇';
@@ -496,6 +529,66 @@ function revise() {
   (inputs.querySelector('input:checked') || inputs.querySelector('input')).focus();
 }
 
+function renderTrial(message, animate = false) {
+  byId('trial-source').textContent = trial.open ? 'Für vier Konten offen' : 'Freigabe geschlossen';
+  byId('trial-guest').textContent = trial.checked ? 'Zugriff verweigert' : 'Noch ungeprüft';
+  const copies = {none: 'Keine Kopie', saved: 'Bei Eli gespeichert', removed: 'Von Eli gelöscht'};
+  byId('trial-copy').textContent = copies[trial.copy];
+  byId('try-copy').setAttribute('aria-disabled', String(!trial.open || trial.copy === 'saved'));
+  byId('try-close').setAttribute('aria-disabled', String(!trial.open));
+  byId('try-remove').setAttribute('aria-disabled', String(trial.copy !== 'saved'));
+  byId('trial-report').textContent = message;
+  draw(animate);
+}
+
+function showTrial() {
+  screen = 'trial';
+  byId('chapter').textContent = 'Kapitel 2 von 3 · Kopienprobe';
+  byId('chapter-title').textContent = 'Was der Link nicht löscht';
+  byId('story').textContent = 'Vier Konten dürfen das Original sehen. Eli gehört zur Fotogruppe. Teste an einem Übungsfoto, was beim Schließen der Freigabe passiert.';
+  byId('voice').textContent = 'Mina: „Probier die Schritte in verschiedener Reihenfolge. Was ändert sich am Original und was auf Elis Gerät?“';
+  byId('result').hidden = true;
+  byId('result-actions').hidden = true;
+  updateShell();
+  resetTrial();
+  setScene('Laternenturm', 'Kopienprobe');
+  focus('chapter-title');
+}
+
+function resetTrial() {
+  trial = {open: true, checked: false, copy: 'none'};
+  renderTrial('Das Übungsfoto ist für vier Konten freigegeben. Du kannst einen weitergeleiteten Link als Gast testen oder einen Screenshot von Eli simulieren.');
+}
+
+function tryGuestLink() {
+  trial.checked = true;
+  const message = trial.open
+    ? 'Der weitergeleitete Link genügt dem Gast nicht. Nur die freigegebenen Konten kommen an das Original.'
+    : 'Die Freigabe ist geschlossen. Auch die vier Mitglieder können über diesen Link nicht mehr auf das Original zugreifen.';
+  renderTrial(message);
+}
+
+function simulateCopy() {
+  if (!trial.open || trial.copy === 'saved') return;
+  trial.copy = 'saved';
+  renderTrial('Eli kann das Foto sehen und speichert in der Probe einen Screenshot. Die Kopie liegt jetzt auf Elis Gerät.', true);
+}
+
+function closeTrialAccess() {
+  if (!trial.open) return;
+  trial.open = false;
+  const message = trial.copy === 'saved'
+    ? 'Der Zugriff auf das Original endet. Der Screenshot auf Elis Gerät bleibt sichtbar. Bitte Eli gesondert, ihn zu löschen und nicht weiterzugeben.'
+    : 'Der Zugriff auf das Original endet. Über die geschlossene Freigabe kann Eli keinen neuen Screenshot vom Original machen.';
+  renderTrial(message, true);
+}
+
+function requestTrialRemoval() {
+  if (trial.copy !== 'saved') return;
+  trial.copy = 'removed';
+  renderTrial('In dieser Probe bestätigt Eli, dass die eigene Kopie gelöscht wurde. Bei weiteren Kopien wäre auch dort eine Löschung nötig.', true);
+}
+
 function showEnding() {
   screen = 'ending';
   byId('chapter').textContent = bonusPlayed ? 'Abenteuer und Alltagsfall abgeschlossen' : 'Abenteuer abgeschlossen';
@@ -526,9 +619,17 @@ byId('test').addEventListener('click', testSelection);
 byId('revise').addEventListener('click', revise);
 byId('proceed').addEventListener('click', () => {
   if (chapterIndex === 3) bonusPlayed = true;
-  if (chapterIndex < 2) showChapter(chapterIndex + 1);
+  if (chapterIndex === 0) showChapter(1);
+  else if (chapterIndex === 1) showTrial();
   else showEnding();
 });
+byId('try-link').addEventListener('click', tryGuestLink);
+byId('try-copy').addEventListener('click', simulateCopy);
+byId('try-close').addEventListener('click', closeTrialAccess);
+byId('try-remove').addEventListener('click', requestTrialRemoval);
+byId('trial-reset').addEventListener('click', resetTrial);
+byId('trial-next').addEventListener('click', () => showChapter(2));
+
 byId('restart').addEventListener('click', () => {
   if (chapterIndex === 0) start();
   else if (confirm('Deinen Fortschritt verwerfen und das Abenteuer neu starten?')) start();
@@ -844,6 +945,65 @@ function photoScene() {
   mage(117, 521, 1.24);
 }
 
+function trialScene() {
+  festival();
+  ctx.save();
+  ctx.translate(0, 26);
+  box(124, 219, 512, 231, '#152925');
+  box(130, 225, 500, 219, '#2b4139');
+  box(135, 230, 490, 209, '#182e29');
+
+  const source = trial.open ? jade : '#75877e';
+  const copy = trial.copy === 'saved';
+  for (let x = 278; x < 475; x += 16) box(x, 324, 8, 3, trial.open ? '#7ea793' : '#596960');
+  if (trial.open) polygon([[476, 319], [485, 325], [476, 331]], jade);
+
+  box(158, 264, 116, 121, '#0f201d');
+  box(165, 271, 102, 107, '#c19e71');
+  box(172, 278, 88, 85, trial.open ? '#4b6f65' : '#42544d');
+  if (trial.open) {
+    disk(234, 295, 9, gold);
+    for (let i = 0; i < 4; i++) person(188 + i * 19, 332, 1.1, gold);
+  } else {
+    box(204, 306, 24, 21, source);
+    box(209, 297, 14, 11, source);
+    box(213, 302, 6, 9, '#42544d');
+    box(214, 313, 4, 8, '#42544d');
+  }
+
+  box(488, 254, 89, 143, '#0e211e');
+  box(493, 260, 79, 131, '#829b8c');
+  box(499, 267, 67, 117, '#274238');
+  box(520, 378, 25, 2, '#829b8c');
+  if (copy) {
+    glow(533, 322, 75, '#ffb96850');
+    box(505, 296, 55, 53, '#bca177');
+    box(509, 300, 47, 42, '#4b6f65');
+    disk(543, 309, 6, gold);
+    for (let i = 0; i < 4; i++) person(516 + i * 11, 330, .66, gold);
+  } else if (trial.copy === 'removed') {
+    polygon([[519, 324], [522, 320], [530, 328], [546, 312], [550, 316], [530, 335]], jade);
+  } else {
+    box(516, 313, 34, 24, '#627d6e');
+    box(519, 316, 28, 18, '#274238');
+  }
+
+  if (trial.checked) {
+    const x = 375;
+    disk(x, 325, 29, '#243a33');
+    person(x, 337, 1.2, '#b0bdb0');
+    box(x - 20, 323, 40, 4, '#eab779');
+  }
+
+  ctx.font = '700 18px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = source;
+  ctx.fillText('Original', 216, 420);
+  ctx.fillStyle = copy ? gold : jade;
+  ctx.fillText('Elis Gerät', 533, 420);
+  ctx.restore();
+}
+
 function archive() {
   building(83, 401, 134, 101, ['#6b6d59', '#424f43', '#343b3c']);
   tower(568, 387, .8, true);
@@ -923,8 +1083,9 @@ function paint(age) {
   const colors = screen === 'ending' || chapterIndex >= 2 ? 'dawn'
     : screen === 'intro' ? 'dusk' : chapterIndex === 0 ? 'rain' : 'night';
   landscape(colors);
-  if (screen !== 'game') cover();
-  else [market, photoScene, archive, transferScene][chapterIndex]();
+  if (screen === 'trial' && trial) trialScene();
+  else if (screen === 'game') [market, photoScene, archive, transferScene][chapterIndex]();
+  else cover();
   if (age >= 0) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, 1 - age / 680);
