@@ -1,207 +1,230 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f0e2bd">
-<meta name="description" content="Springen, ducken, Daten schützen: ein kurzes Datenschutz-Jump-'n'-Run ohne Anmeldung.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18192a">
+<meta name="description" content="Eine kurze Retro-Fantasy-Quest über den Schutz persönlicher Daten.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Datenflucht | Nur das Nötigste</title>
+<title>Der Datenmagier | Die drei Siegel</title>
 <style>
-:root{color-scheme:light;--paper:#f0e2bd;--plain:#f9edcf;--ink:#221e1b;--red:#9f2d2b;--redlight:#f6b68e;--olive:#334338;--teal:#b5dbb6;--rule:#655746;--muted:#554738}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.49 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:800 .91rem/1.25 ui-monospace,Consolas,monospace;cursor:pointer;border:2px solid var(--ink);border-radius:0;min-height:48px;padding:.64rem .88rem;color:var(--plain);background:var(--red);box-shadow:3px 3px 0 var(--ink);white-space:normal}button.secondary{color:var(--ink);background:var(--plain)}button:disabled{opacity:.54;cursor:default;box-shadow:none}button:hover:not(:disabled){filter:brightness(.91)}button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}:focus-visible{outline:3px solid #266744;outline-offset:4px}a{color:#742622}.wrap{width:min(920px,100% - 2.25rem);margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0 .58rem;border-bottom:2px solid var(--ink);gap:.6rem}.kicker,.pill,.hint b,.status,.label,.receipt{font:800 .75rem/1.25 ui-monospace,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}.kicker{color:var(--red)}.pill{padding:.1rem 0;color:var(--muted);text-align:right}.intro{padding:.9rem 0 .75rem}.intro h1{margin:0 0 .12rem;line-height:1}.intro h1 svg{display:block;width:min(100%,476px);height:auto;overflow:visible}.intro p{margin:.46rem 0 .08rem;color:var(--muted);max-width:65ch}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.shell{border:3px solid var(--ink);background:var(--plain);box-shadow:5px 5px 0 var(--ink);overflow:hidden}.hud{background:var(--ink);color:var(--plain);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.45rem 1rem;padding:.53rem .75rem;font:800 .86rem ui-monospace,Consolas,monospace}.label{color:#f2d5a6}.meter{height:5px;background:#645645;grid-column:1/-1}.meter span{display:block;background:var(--teal);height:100%;width:0}.stage{position:relative;background:#35473e}.stage canvas{display:block;width:100%;height:clamp(207px,35vw,326px);image-rendering:pixelated}.guide{position:absolute;inset:auto 0 0;background:#211e1a;color:var(--plain);padding:.38rem .7rem;display:flex;gap:.6rem;justify-content:space-between;align-items:center;font:700 .82rem/1.3 ui-monospace,Consolas,monospace}.guide b{color:#ffcb98}
-.card{padding:clamp(.85rem,2.4vw,1.3rem);border-top:2px solid var(--ink);background:var(--plain)}.card h2{margin:.25rem 0 .34rem;font-family:ui-monospace,Consolas,monospace;font-size:clamp(1.16rem,3.8vw,1.64rem);line-height:1.13;letter-spacing:-.035em}.card p{margin:.34rem 0 .68rem;max-width:64ch}.card .status{color:#27553e}.card .status[data-state=hit]{color:var(--red)}.row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:.64rem;padding:.6rem .7rem .75rem;border-top:2px solid var(--ink)}.controls button{min-width:0}.controls small{display:block;font-size:.66rem;font-weight:600;opacity:.85}.manual-help{color:var(--muted);font-size:.87rem;margin:.75rem 0 0!important}.recap{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.38rem .75rem;margin:.52rem 0 .9rem;max-width:650px}.recap li{border-left:3px solid #386349;padding:.14rem .5rem}.recap li.hit{border-color:var(--red)}footer{font-size:.87rem;color:var(--muted);padding:1rem 0 2rem}summary{cursor:pointer;color:var(--ink)}.compact{display:none}
-@media(max-width:620px){.wrap{width:calc(100% - 1rem)}.intro{padding:.62rem 0 .56rem}.intro h1 svg{width:min(88%,410px)}.intro p{font-size:.9rem;line-height:1.35}.top{padding:.48rem 0}.guide{font-size:.73rem;padding:.32rem .45rem;gap:.23rem}.hud{padding:.43rem .55rem}.label{letter-spacing:.045em}.controls{padding:.45rem .45rem .6rem;gap:.48rem}.controls button{padding:.44rem .25rem;font-size:.84rem}.recap{grid-template-columns:1fr}.full{display:none}.compact{display:inline}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(max-height:650px) and (orientation:landscape){.stage canvas{height:176px}.intro{padding:.45rem 0}}
+:root{color-scheme:dark;--ink:#18192a;--black:#100f1a;--paper:#f0d7a4;--dim:#d2c3b2;--edge:#968173;--gold:#ffda8b;--green:#acd6a2;--mauve:#493b59;--moon:#1f2332}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(780px,100% - 1.5rem);margin-inline:auto}
+a{color:var(--gold)}button{border:2px solid var(--paper);border-radius:0;color:var(--ink);background:var(--gold);font:800 .91rem/1.2 ui-monospace,Consolas,monospace;min-height:44px;padding:.56rem .8rem;cursor:pointer;box-shadow:3px 3px 0 var(--black);touch-action:manipulation}
+button:hover{filter:brightness(.91)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black)}button.secondary{color:var(--paper);background:var(--moon);border-color:#b9a596}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}.mast,.sealbar,.eyebrow,.badge,.hint{font:800 .75rem/1.3 ui-monospace,Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--edge);color:var(--dim)}.mast strong,.eyebrow{color:var(--gold)}
+h1{font-family:ui-monospace,Consolas,monospace;line-height:1;letter-spacing:-.08em;font-size:clamp(2rem,7.8vw,4.2rem);margin:.64rem 0 .24rem}h1 span{color:var(--green)}.lead{margin:0 0 .8rem;color:var(--dim);line-height:1.35}
+.shell{border:2px solid var(--paper);box-shadow:5px 5px 0 var(--black);background:var(--black)}.sealbar{display:flex;align-items:center;justify-content:space-between;gap:.45rem;background:var(--mauve);padding:.5rem .65rem;color:var(--paper)}.count{color:var(--gold);white-space:nowrap}.canvas-wrap{position:relative;background:var(--black)}canvas{display:block;width:min(100%,70vh,690px);height:auto;margin-inline:auto;aspect-ratio:3/2;image-rendering:pixelated;touch-action:manipulation}
+.board{padding:.69rem .88rem;background:var(--moon);border-top:1px solid var(--edge)}.board h2{font:800 clamp(1.05rem,3.8vw,1.42rem)/1.14 ui-monospace,Consolas,monospace;margin:.12rem 0 .34rem}.board p{margin:.35rem 0 .5rem;max-width:62ch}.board p:last-child{margin-bottom:0}.board .controls-hint{color:var(--dim);font-size:.84rem;margin-top:.7rem}.badge{color:var(--green)}.hint{color:var(--gold);margin-top:.55rem!important}.action-line{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.controls{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:.5rem;align-items:center;background:var(--moon);border-top:1px solid var(--edge);padding:.48rem .7rem .62rem}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(32px,1fr));gap:.34rem}.pad button{padding:.35rem .1rem;font-size:1.05rem}.cast{width:100%;padding:.4rem .24rem}.small{color:var(--dim);font-size:.82rem;padding:.8rem 0 1.6rem}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:700px){.controls{grid-template-columns:280px 1fr}.cast{max-width:245px}}@media(max-width:480px){.wrap{width:calc(100% - .8rem)}h1{margin-top:.42rem}.mast{padding:.46rem 0}.lead{font-size:.88rem;margin-bottom:.5rem}.sealbar{font-size:.68rem}.board{padding:.48rem .63rem}.controls{padding:.42rem .45rem .54rem}.board p{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(max-height:600px) and (orientation:landscape){canvas{max-height:42vh}.lead{display:none}}
 </style>
 </head>
 <body>
-<header class="wrap top"><span class="kicker">Rohrpost / Abt. 05</span><span class="pill">Spielautomat 01 · Datenschutz</span></header>
-<main class="wrap"><div class="intro"><h1><span class="sr">Datenflucht.</span><svg viewBox="0 0 68 7" aria-hidden="true" shape-rendering="crispEdges"><path fill="#221e1b" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1z"/><path fill="#9f2d2b" d="M30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM36 1h1v1h-1zM37 1h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM36 3h1v1h-1zM37 3h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM36 5h1v1h-1zM37 5h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM42 0h1v1h-1zM43 0h1v1h-1zM45 0h1v1h-1zM46 0h1v1h-1zM42 1h1v1h-1zM43 1h1v1h-1zM45 1h1v1h-1zM46 1h1v1h-1zM42 2h1v1h-1zM43 2h1v1h-1zM45 2h1v1h-1zM46 2h1v1h-1zM42 3h1v1h-1zM43 3h1v1h-1zM45 3h1v1h-1zM46 3h1v1h-1zM42 4h1v1h-1zM43 4h1v1h-1zM45 4h1v1h-1zM46 4h1v1h-1zM42 5h1v1h-1zM43 5h1v1h-1zM45 5h1v1h-1zM46 5h1v1h-1zM43 6h1v1h-1zM44 6h1v1h-1zM45 6h1v1h-1zM49 0h1v1h-1zM50 0h1v1h-1zM51 0h1v1h-1zM52 0h1v1h-1zM48 1h1v1h-1zM49 1h1v1h-1zM48 2h1v1h-1zM49 2h1v1h-1zM48 3h1v1h-1zM49 3h1v1h-1zM48 4h1v1h-1zM49 4h1v1h-1zM48 5h1v1h-1zM49 5h1v1h-1zM49 6h1v1h-1zM50 6h1v1h-1zM51 6h1v1h-1zM52 6h1v1h-1zM54 0h1v1h-1zM55 0h1v1h-1zM57 0h1v1h-1zM58 0h1v1h-1zM54 1h1v1h-1zM55 1h1v1h-1zM57 1h1v1h-1zM58 1h1v1h-1zM54 2h1v1h-1zM55 2h1v1h-1zM57 2h1v1h-1zM58 2h1v1h-1zM54 3h1v1h-1zM55 3h1v1h-1zM56 3h1v1h-1zM57 3h1v1h-1zM58 3h1v1h-1zM54 4h1v1h-1zM55 4h1v1h-1zM57 4h1v1h-1zM58 4h1v1h-1zM54 5h1v1h-1zM55 5h1v1h-1zM57 5h1v1h-1zM58 5h1v1h-1zM54 6h1v1h-1zM55 6h1v1h-1zM57 6h1v1h-1zM58 6h1v1h-1zM60 0h1v1h-1zM61 0h1v1h-1zM62 0h1v1h-1zM63 0h1v1h-1zM64 0h1v1h-1zM62 1h1v1h-1zM62 2h1v1h-1zM62 3h1v1h-1zM62 4h1v1h-1zM62 5h1v1h-1zM62 6h1v1h-1zM66 5h1v1h-1zM66 6h1v1h-1z"/></svg></h1><p>Du bist ein fiktiver Arztbrief. Bring dich durch fünf Fallen zum sicheren Postfach.</p></div>
-<section class="shell" aria-label="Spiel">
-<div class="hud"><span class="label" id="round">Strecke · 0 / 5</span><strong id="score">0 ausgewichen</strong><div class="meter" aria-hidden="true"><span id="bar"></span></div></div>
-<div class="stage"><canvas id="canvas" aria-hidden="true" width="900" height="320"></canvas><div class="guide"><span id="hint">Ausgang: Praxis</span><b id="track-action">Ziel: sicheres Postfach</b></div></div>
-<section class="card" id="menu"><span class="status">Versandauftrag 001</span><h2 tabindex="-1" id="menu-title">Nächster Halt: sicheres Postfach.</h2><p>Spring über Sperren, duck dich unter Scannern. Nach jeder Falle gibt es einen kurzen Versandvermerk.</p><div class="row"><button id="start" type="button" disabled>Losrennen</button><button id="assist" class="secondary" type="button" disabled>Ohne Zeitdruck</button></div><p class="manual-help">Tastatur: Leertaste oder ↑ zum Springen, ↓ zum Ducken. Auf dem Handy die beiden Tasten antippen.</p><noscript>Zum Spielen muss JavaScript aktiviert sein.</noscript></section>
-<section class="card" id="prompt" hidden><span class="status">Ohne Zeitdruck</span><h2 tabindex="-1" id="prompt-title"></h2><p>Das Spiel wartet auf dich. Wähle eine der beiden Tasten.</p></section>
-<div id="controls" class="controls" hidden><button id="jump" type="button">↑ Springen <small class="full">Leertaste</small></button><button id="duck" type="button" class="secondary">↓ Ducken <small class="full">Pfeil runter</small></button><button id="pause" class="secondary" type="button" aria-label="Spiel pausieren">Ⅱ <span class="full">Pause</span></button></div>
-<section class="card" id="feedback" aria-labelledby="feedback-title" hidden><span class="status" id="outcome"></span><h2 tabindex="-1" id="feedback-title"></h2><p id="lesson"></p><div class="row"><button id="next" type="button">Weiterlaufen →</button></div></section>
-<section class="card" id="paused" hidden><h2 tabindex="-1" id="paused-title">Pause</h2><button id="resume" type="button">Weiterlaufen →</button></section>
-<section class="card" id="finish" hidden><span class="status">Strecke abgeschlossen</span><h2 tabindex="-1" id="finish-title">Sicheres Postfach erreicht.</h2><p id="final-score"></p><ul class="recap" id="recap"></ul><div class="row"><button id="again" type="button">Nochmal spielen</button></div></section>
-</section>
-</main>
-<footer class="wrap"><details><summary>Datenschutz und Quellen</summary><p>Das Spiel fragt keine echten Daten ab, sendet keine Spielzüge und speichert keinen Spielstand. Alle Figuren und Situationen sind fiktiv. Beim Seitenaufruf protokolliert <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages die IP-Adresse für Sicherheitszwecke</a>. Die einzelne HTML-Datei läuft auch offline.</p><p>Die Beispiele vereinfachen die Praxis. Grundlagen: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO</a>, insbesondere Art. 5 (Grundsätze), Art. 6 und 9 (Rechtsgrundlagen und Gesundheitsdaten) und Art. 32 (Sicherheit).</p></details></footer>
+<header class="wrap mast"><strong>Grimoire Nr. 03</strong><span>Datenschutz · Pixel-Quest</span></header>
+<main class="wrap"><h1>Der Daten<span>magier</span>.</h1><p class="lead">Drei Siegel sind gebrochen. Schütz die Daten des Dorfs, bevor das Archiv wieder öffnet.</p>
+<div class="shell">
+<div class="sealbar"><span id="place">Am Dorftor</span><span class="count" id="counter">Siegel · 0 / 3</span></div>
+<div class="canvas-wrap"><canvas id="world" width="288" height="192" aria-label="Karte der Fantasy-Quest. Die Ziele werden zusätzlich im Text beschrieben."></canvas></div>
+<section class="board" id="intro"><span class="badge">Ein Abenteuer in drei Räumen</span><h2>Willkommen, Magier.</h2><p>Geh an Gegenstände heran und wirke einen Zauber. Jede Rettung zeigt dir einen Trick, der auch ohne Magie funktioniert.</p><div class="action-line"><button id="start" type="button" disabled>Quest beginnen</button><button id="sound" class="secondary" type="button" aria-pressed="false">Ton: aus</button></div><p class="controls-hint">Pfeile oder WASD zum Gehen. E zum Zaubern. Am Handy: Pfeiltasten oder auf die Karte tippen.</p><noscript>Zum Spielen muss JavaScript aktiviert sein.</noscript></section>
+<section class="board" id="play" hidden><span class="badge" id="room-spell"></span><h2 id="room-title" tabindex="-1"></h2><p id="objective"></p><p id="notice" role="status" aria-live="polite"></p><p id="near" class="hint" aria-live="polite"></p></section>
+<nav class="controls" id="controls" aria-label="Steuerung" hidden><div class="pad">
+<button class="secondary" type="button" data-dir="left" aria-label="Nach links">←</button><button class="secondary" type="button" data-dir="up" aria-label="Nach oben">↑</button><button class="secondary" type="button" data-dir="down" aria-label="Nach unten">↓</button><button class="secondary" type="button" data-dir="right" aria-label="Nach rechts">→</button></div>
+<button class="cast" id="cast" type="button">Zauber wirken · E</button></nav>
+<section class="board" id="ending" hidden><span class="badge">Drei Siegel gerettet.</span><h2 id="final" tabindex="-1">Du musst kein Magier sein für Datenschutz.</h2><p>Frag nur nach dem Nötigen. Gib Zugriff nur den richtigen Leuten. Lösch Kopien, die du nicht mehr brauchst. Das kannst du auch ohne Zauberstab.</p><button id="again" type="button">Nochmal spielen</button></section>
+</div></main>
+<footer class="wrap small"><details><summary>Datenschutz und Quellen</summary><p>Alle Daten und Figuren sind fiktiv. Das Spiel speichert und überträgt keinen Spielstand und verwendet keine Tracking-Skripte. Beim Aufruf über <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> protokolliert der Anbieter IP-Adressen zu Sicherheitszwecken. Diese einzelne HTML-Datei läuft auch offline.</p><p>Vereinfachte Beispiele, keine Rechtsberatung. Hinter den Zaubern stecken Datenminimierung, Speicherbegrenzung und angemessene Zugriffssicherung. Nachlesen: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO Art. 5, 9 und 32</a>.</p></details></footer>
 <script>
 'use strict';
-const TRACK=[
-  {x:425,w:38,kind:'jump',short:'Öffentlicher Link',name:'Der Link ist für alle offen',lesson:'Ein Arztbrief gehört nicht hinter eine Freigabe „Jede Person mit Link“. Wähle einen sicheren Kanal und lass nur die vorgesehenen Empfänger hinein.',ref:'LINK',color:'#ff9d80'},
-  {x:970,w:36,kind:'duck',short:'Werbe-Scanner',name:'Aus der Behandlung wird Werbung',lesson:'Weil Daten für die Behandlung vorliegen, darf man sie nicht einfach für Werbung verwenden. Ein neuer Zweck muss geprüft werden; bei Gesundheitsdaten gelten zusätzliche Voraussetzungen.',ref:'ADS',color:'#f9ba82'},
-  {x:1515,w:42,kind:'jump',short:'Sammelstation',name:'Zu viele Angaben für einen Termin',lesson:'Für eine Terminerinnerung genügt in diesem Beispiel ein Kontaktweg. Frag nur nach Angaben, die du für den konkreten Zweck wirklich brauchst.',ref:'MEHR',color:'#ff9d80'},
-  {x:2060,w:40,kind:'duck',short:'Falscher Empfänger',name:'Der Anhang landet im falschen Postfach',lesson:'Eine Autovervollständigung kann auf den falschen Namen zeigen. Prüfe Adresse und Anhang vor dem Versand. Ein sicherer Kanal hilft nur, wenn er zur richtigen Person führt.',ref:'CC?',color:'#f9ba82'},
-  {x:2605,w:38,kind:'jump',short:'Endlosarchiv',name:'Alles bleibt einfach liegen',lesson:'Behalte Daten nicht bloß „für alle Fälle“. Prüfe, wie lange du sie brauchst und ob gesetzliche Fristen gelten. Arztbriefe also nicht blind löschen, aber unnötige Kopien gezielt entfernen.',ref:'∞',color:'#ff9d80'}
+const W=12,H=8,T=24;
+const maps=[
+ {name:'Der Markt der Formulare',spell:'Kürzungszauber',objective:'Die Heilerin soll bei einer Absage Bescheid sagen können. Lass einen Kontaktweg stehen und räum die überflüssigen Angaben weg.',
+ grid:['############','#..........#','#..##......#','#..........#','#......#...#','#......#...#','#..........#','############'],
+ spawn:[1,6],gate:[10,1],tiles:['#353e36','#3a473b','#52604b'],
+ targets:[
+ {id:'birth',x:3,y:3,name:'Geburtsdatum',sprite:'scroll',note:'Geburtsdatum weggekürzt. Für die Absage einer Veranstaltung braucht es das in diesem Beispiel nicht.'},
+ {id:'address',x:8,y:5,name:'Wohnadresse',sprite:'scroll',note:'Wohnadresse weggekürzt. Die Absage geht über einen Kontaktweg; eine Anschrift ist dafür nicht nötig.'},
+ {id:'contact',x:5,y:2,name:'Kontaktweg',sprite:'letter',note:'Den Kontaktweg lässt du stehen. Datensparsam heißt nicht, gar nichts zu erheben, sondern nur das, was für den Zweck nötig ist.'},
+ {id:'npc',x:2,y:5,name:'Der Händler',sprite:'npc',note:'Händler: „Geburtstag? Wohnadresse? Mein Formular fragt das immer!“ Du: „Immer ist keine Begründung.“'}
+ ],need:['birth','address']},
+ {name:'Die Halle der offenen Truhe',spell:'Schlüsselzauber',objective:'Hier liegt ein fiktiver Arztbrief offen. Hol den Schlüssel, schließ die Truhe und übergib den Schlüssel der zuständigen Heilerin.',
+ grid:['############','#..........#','#....##....#','#....#.....#','#..........#','#..##......#','#..........#','############'],
+ spawn:[1,6],gate:[10,1],tiles:['#41374b','#443950','#68536e'],
+ targets:[
+ {id:'key',x:3,y:1,name:'Schlüssel',sprite:'key',note:'Schlüssel eingesammelt. Wer Zugang bekommt, entscheidet sich nach der Aufgabe, nicht danach, wer den Link kennt.'},
+ {id:'chest',x:8,y:2,name:'Offene Truhe',sprite:'open',note:'Truhe verschlossen. Im Alltag: Freigabe auf bestimmte Personen beschränken, statt „alle mit Link“.'},
+ {id:'healer',x:9,y:5,name:'Heilerin',sprite:'healer',note:'Die zuständige Heilerin hat den Schlüssel. Prüfe bei sensiblen Daten immer den Empfänger und begrenze den Zugriff.'},
+ {id:'npc',x:2,y:3,name:'Der Bote',sprite:'npc',note:'Bote: „Die Truhe stand im Flur. Alle konnten reinschauen. Ein Schloss hilft nur, wenn der Schlüssel nicht daneben liegt.“'}
+ ],need:['key','chest','healer']},
+ {name:'Das Archiv der Schattenkopien',spell:'Vergessenszauber',objective:'Die Übergabe ist abgeschlossen. Vernichte die beiden unnötigen Arbeitskopien. Das Original bleibt wegen der Aufbewahrung im Archiv.',
+ grid:['############','#..........#','#...#......#','#...#..##..#','#..........#','#..#.......#','#..........#','############'],
+ spawn:[1,6],gate:[10,1],tiles:['#423b35','#4c4239','#6e5848'],
+ targets:[
+ {id:'original',x:3,y:2,name:'Originalakte',sprite:'book',note:'Original behalten. Vor dem Löschen immer prüfen, ob der Zweck noch besteht oder Aufbewahrungsvorgaben gelten.'},
+ {id:'copy1',x:7,y:2,name:'Kopie im Exportregal',sprite:'copy',note:'Exportkopie gelöscht. Eine Datei verschieben ist nicht dasselbe wie sie zu löschen.'},
+ {id:'copy2',x:9,y:5,name:'Kopie im Botenbeutel',sprite:'copy',note:'Arbeitskopie gelöscht. Bereits weitergegebene Kopien löschst du damit nicht aus der Ferne.'},
+ {id:'npc',x:2,y:4,name:'Die Archivarin',sprite:'npc',note:'Archivarin: „Aufbewahren, was wir noch brauchen oder behalten müssen. Das ist etwas anderes als alles ewig zu horten.“'}
+ ],need:['copy1','copy2']}
 ];
-const FLOOR=243, PLAYER_W=25, BODY=36, CROUCH=17, SPEED=214, HELP_SPEED=178, JVEL=465, GRAV=1030, ACTION_HELP_DISTANCE=77;
-function newRun(assist){return {assist,x:76,y:0,vy:0,duck:0,index:0,mode:'run',answers:[],time:0,pausedFrom:'run',cue:false};}
-function playerBox(s){const h=s.duck>0&&s.y<=.01?CROUCH:BODY;return {l:s.x-PLAYER_W/2,r:s.x+PLAYER_W/2,t:FLOOR-s.y-h,b:FLOOR-s.y};}
-function trapBox(o){return o.kind==='jump'?{l:o.x,r:o.x+o.w,t:FLOOR-47,b:FLOOR}:{l:o.x,r:o.x+o.w,t:0,b:FLOOR-22};}
-function overlap(a,b){return a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;}
-function action(s,k){
-  if(s.mode==='ready')s.mode='run';
-  if(s.mode!=='run'||s.y>.01)return false;
-  if(k==='jump'){s.duck=0;s.vy=JVEL;}
-  else if(k==='duck'){s.duck=.92;}
-  return true;
+const DIR={left:[-1,0],up:[0,-1],down:[0,1],right:[1,0]};
+const nowRoom=s=>maps[s.level];
+function fresh(){const [x,y]=maps[0].spawn;return {x,y,level:0,done:new Set(),seals:0,screen:'intro',facing:'right',note:''};}
+function gateOpen(s){return nowRoom(s).need.every(x=>s.done.has(x));}
+function targets(s){return nowRoom(s).targets.filter(o=>!s.done.has(o.id)||['chest','healer'].includes(o.id));}
+function nearList(s){return targets(s).filter(a=>Math.abs(a.x-s.x)+Math.abs(a.y-s.y)<=1);}
+function at(s,x,y){return targets(s).find(t=>t.x===x&&t.y===y);}
+function passable(s,x,y){
+ const r=nowRoom(s);return x>=0&&y>=0&&x<W&&y<H&&r.grid[y][x]!=='#'&&!(x===r.gate[0]&&y===r.gate[1]&&!gateOpen(s))&&!at(s,x,y);
 }
-function observe(s,hit){s.answers.push({hit,index:s.index});s.mode='feedback';}
-function advance(s){
- const o=TRACK[s.index];s.x=Math.max(s.x,o.x+o.w+29);s.y=s.vy=s.duck=0;s.index++;s.cue=false;s.mode=s.index===TRACK.length?'finish':'run';
+function move(s,d){
+ const v=DIR[d];if(!v||s.screen!=='play')return false;
+ s.facing=d;
+ if(!passable(s,s.x+v[0],s.y+v[1]))return false;
+ s.x+=v[0];s.y+=v[1];const r=nowRoom(s);
+ if(s.x===r.gate[0]&&s.y===r.gate[1]&&gateOpen(s)){
+  s.seals++;
+  if(s.seals===maps.length){s.screen='ending';return 'end';}
+  s.level++;[s.x,s.y]=nowRoom(s).spawn;s.done=new Set();s.note='';return 'door';
+ }
+ return 'step';
 }
-function tick(s,dt){
- if(s.mode!=='run')return;
- const o=TRACK[s.index];
- if(s.assist&&!s.cue&&s.x>=o.x-ACTION_HELP_DISTANCE){s.cue=true;s.mode='ready';return;}
- s.x+=(s.assist?HELP_SPEED:SPEED)*dt;s.time+=dt;s.duck=Math.max(0,s.duck-dt);
- if(s.vy!==0||s.y>0){s.y+=s.vy*dt;s.vy-=GRAV*dt;if(s.y<=0){s.y=0;s.vy=0;}}
- const p=playerBox(s);
- if(overlap(p,trapBox(o)))observe(s,true);
- else if(p.l>o.x+o.w+2)observe(s,false);
+function interact(s,target=null){
+ if(s.screen!=='play')return {kind:'none'};
+ const [dx,dy]=DIR[s.facing], available=nearList(s);
+ const item=target?available.find(a=>a.id===target):available.find(a=>a.x===s.x+dx&&a.y===s.y+dy)||available[0];
+ if(!item){s.note='Geh erst an einen Gegenstand heran. Je näher du bist, desto klarer wird, was der Zauber tun kann.';return {kind:'hint'};}
+ if(item.id==='chest'&&!s.done.has('key')){s.note='Die Truhe braucht einen Schlüssel. Such ihn in dieser Halle.';return {kind:'hint'};}
+ if(item.id==='healer'&&!s.done.has('chest')){s.note='Heilerin: „Sicher erst die offene Truhe. Dann nehme ich den Schlüssel.“';return {kind:'hint'};}
+ const actionable=nowRoom(s).need.includes(item.id);
+ const already=s.done.has(item.id);
+ if(actionable)s.done.add(item.id);
+ s.note=item.note;
+ if(actionable&&!already&&gateOpen(s))s.note+=' Das Tor zum nächsten Raum ist offen.';
+ return {kind:actionable&&!already?'cast':'hint',x:item.x,y:item.y};
+}
+function route(s, tx,ty, beside=false){
+ const seen=new Set([s.x+','+s.y]), q=[[s.x,s.y,[]]];
+ while(q.length){
+  const [x,y,p]=q.shift();
+  if(Math.abs(x-tx)+Math.abs(y-ty)<=(beside?1:0))return p;
+  for(const [d,[dx,dy]] of Object.entries(DIR)){
+   const a=x+dx,b=y+dy,k=a+','+b;
+   if(!seen.has(k)&&passable(s,a,b)){seen.add(k);q.push([a,b,[...p,d]]);}
+  }
+ }
+ return null;
 }
 const $=id=>document.getElementById(id);
-const canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false});
-let state=newRun(false), screen='', width=900, height=320, lastTime=0;
-state.mode='menu';
+const canvas=$('world'),c=canvas.getContext('2d',{alpha:false});
+let state=fresh(), track=[], goal=null, pulse=null,tickAt=0,snd=false,audio=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);};
-const label=(t,x,y,c,size=11,align='left')=>{ctx.fillStyle=c;ctx.font='800 '+size+'px ui-monospace,monospace';ctx.textAlign=align;ctx.fillText(t,x,y);};
-const PAL={'.':'',X:'#211e1a',P:'#fff0c8',S:'#bbb08a',R:'#d55443',T:'#9bcaa7',G:'#3e594a',Y:'#f5c376'};
-const SPR={
- file:['XXXXX.....','XPSSXX....','XPPPSXX...','XPPPPSXX..','XPXPPXXX..','XPPPPPPX..','XPYYPXXTXX','XPPPPTYTYX','XSSSSTTYTX','XXXXXXXXXX','..XX..XX..','..XX..XX..'],
- duck:['XXXXXXX....','XPSSSSXXXXX','XPPPPTYYTTX','XPXPPPPPTTX','XSSSSSSSTTX','XXXXXXXXXXX'],
- link:['...XXXXX..','..XXYYYXX.','..XYXXXTX.','..XYX.XTX.','XXXXXXXXXX','XRRRRRRRRX','XRPXXPPRRX','XRPXPPPRRX','XRRRRRRRRX','XXXXXXXXXX'],
- ads:['XXXXXXXXXX','XYYYYYYYYX','XYXXXXXXYX','XYXTXXTXYX','XYXTXXTXYX','XYXXXXXXYX','XYYYYYYYYX','XYRYRYRYYX','XXXXXXXXXX'],
- form:['.XXXXXXXX.','XXPPPPPPXX','XPPXXPPPPX','XPPPPPPPPX','XPXXXXXXPX','XPPPPPPPPX','XXPXXXPPXX','XRRRRRRRRX','XRRYYRRRRX','XXXXXXXXXX'],
- mail:['..XXXXXX..','.XXYTTTXX.','XXXXXXXXXX','XYPPPPPPYX','XYXXPPXXYX','XYPXXXXPYX','XYPXPPXPYX','XYPPPPPPYX','XXXXXXXXXX'],
- ark:['XXXXXXXXXX','XRRRRRRRRX','XRYYYYYYRX','XRYXXXXYRX','XRYYYYYYRX','XRRRRRRRRX','XRYYYYYYRX','XRYXXXXYRX','XRYYYYYYRX','XRRRRRRRRX','XXXXXXXXXX']
+const PA={'.':null,X:'#201b31',P:'#f0d6a0',Y:'#ecb970',M:'#a671b4',A:'#71568e',G:'#a9cd95',V:'#5d795c',R:'#c76e68',W:'#f9edcf'};
+const S={
+ mage:['...MM....','..MAMM...','.MMAAMM..','MMMMAMMM.','..XPXP.X.','.XPPPPXX.','.XAWWAX..','XAMMAAXY.','XAMMAAYX.','.XAAAAX..','.XX.XX...'],
+ scroll:['.YYYYYY..','YPPPPPPY.','XPXPPPPX.','XPPXXPPX.','XPPPPPPX.','XPPXXPPX.','XPPPPPPX.','YYYYYYYY.'],
+ letter:['XXXXXXXX.','XWWWWWWX.','XWPWWPWX.','XWWPPWWX.','XGWWWWGX.','XXXXXXXX.'],
+ npc:['..XXXX...','.XYYYYX..','.XPXPXX..','..XPPX...','.XGWWGX..','.XGVVGX..','..XX.XX..'],
+ healer:['..WWWW...','.WWPPWW..','.WPXPWX..','..XPPX...','.XWGGWX..','.XWGGWX..','..XX.XX..'],
+ key:['.YYYY....','YY..YY...','Y....Y...','YY..YY...','.YYYY....','...YY.YY.','...YYYYY.','....YY...'],
+ open:['XXXXXXXX.','XRRRRRRX.','XYYYYYYX.','XXXXXXXX.','.XWWWWX..','XYYYYYYX.','XYXXXXYX.','XXXXXXXX.'],
+ chest:['XXXXXXXX.','XYYYYYYX.','XXXXXXXX.','XGGXXGGX.','XGXPXGGX.','XGGXXGGX.','XXXXXXXX.'],
+ copy:['.XXXXXX..','.XPPPPXX.','XXPXXXPX.','XPXXPPPX.','XPPXXPPX.','XPPPPPPX.','XXXXXXXX.'],
+ book:['XXXXXXXX.','XMAAAMVX.','XMAXAMVX.','XMAAAMVX.','XMAAAMVX.','XMMMMMVX.','XXXXXXXX.'],
+ gate:['..YYYY...','.YYGGYY..','YYGGGGYY.','YGVVGVGY.','YGGGVGGY.','YGWGWGGY.','YGGGGGGY.'],
+ lock:['..XXXX...','.XMMMMX..','XMMMMMMX.','XMXXXMMX.','XMXYXMMX.','XMMMMMMX.','XXXXXXXX.']
 };
-const prop=['link','ads','form','mail','ark'];
-const signs=['ARZT·PRAXIS','VERTEILER','WERBUNG','ANMELDUNG','POSTSTELLE','ABLAGE','POSTFACH'];
-function sprite(mask,x,y,sx,sy,flash=false){mask.forEach((row,j)=>{for(let i=0;i<row.length;i++){let c=PAL[row[i]];if(c)rect(x+i*sx,y+j*sy,sx,sy,flash&&row[i]==='P'?PAL.R:c);}});}
-function draw(){
- if(!ctx)return;
- const W=width;ctx.setTransform(canvas.width/W,0,0,canvas.height/320,0,0);
- const anchor=W*.23,cam=Math.max(0,state.x-anchor);
- rect(0,0,W,320,'#344b40');
- for(let i=0;i<W/46+2;i++){
-  const ox=i*46-(cam*.34%46), k=Math.floor(cam*.34/46)+i;
-  for(let j=0;j<7;j++){
-   const oy=36+j*28;
-   rect(ox+(j%2)*23,oy,44,26,(k+j)%7===0?'#364e42':'#3e5548');
+function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x|0,y|0,w,h);}
+function spr(name,x,y,n=2){(S[name]||[]).forEach((row,j)=>{for(let i=0;i<row.length;i++){let p=PA[row[i]];if(p)rect(x+i*n,y+j*n,n,n,p);}});}
+function paint(t){
+ if(!c)return;
+ const r=nowRoom(state);
+ c.imageSmoothingEnabled=false;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const px=x*T,py=y*T,k=(x*37+y*23+state.level*7)%13;
+  if(r.grid[y][x]==='#'){
+   rect(px,py,T,T,'#262234');rect(px,py+1,T-1,16,r.tiles[2]);rect(px,py+1,T-1,2,'#947c74');
+   rect(px+(y%2?7:13),py+2,1,13,'#534655');rect(px,py+18,T,3,'#201e2c');
+  }else{
+   rect(px,py,T,T,r.tiles[k%4===0?1:0]);
+   if(k%3===0){rect(px+4+k,py+14,4,1,r.tiles[2]);rect(px+6+k,py+12,1,4,r.tiles[2]);}
+   if(k===1){rect(px+19,py+5,3,2,r.tiles[2]);rect(px+18,py+7,2,2,r.tiles[2]);}
   }
  }
- rect(0,0,W,22,'#202a24');rect(0,22,W,6,'#a34532');rect(0,28,W,2,'#d7ad72');
- rect(0,154,W,10,'#25352c');rect(0,154,W,2,'#6e7860');
- for(let i=-1;i<Math.ceil(W/98)+1;i++){
-  const ox=i*98-cam*.52%98;
-  rect(ox,165,5,71,'#293a31');rect(ox-2,225,10,7,'#293a31');
-  if((i+Math.floor(cam*.52/98))%3===0){rect(ox+20,191,21,24,'#354638');rect(ox+23,197,15,2,'#536a54');rect(ox+23,204,11,2,'#536a54');}
+ const [gx,gy]=r.gate;
+ spr(gateOpen(state)?'gate':'lock',gx*T+4,gy*T+6);
+ if(gateOpen(state))rect(gx*T+10,gy*T+2,5,2,'#f8dd98');
+ const near=state.screen==='play'?nearList(state).map(a=>a.id):[];
+ for(const o of targets(state)){
+  const px=o.x*T,py=o.y*T;
+  rect(px+3,py+19,18,3,'#282434');
+  const name=o.id==='chest'&&state.done.has('chest')?'chest':o.sprite;
+  spr(name,px+4,py+6);
+  if(near.includes(o.id)){rect(px+9,py+1,7,2,'#ffdb8d');rect(px+11,py+3,3,2,'#ffdb8d');}
  }
- for(let i=0;i<signs.length;i++){
-  const x=i*505+54-cam;
-  if(x<-156||x>W)continue;
-  const w=signs[i].length*8+23;
-  rect(x+2,59,w,25,'#232a22');rect(x,56,w,24,'#efcf99');rect(x,56,w,3,'#994535');
-  label(signs[i],x+10,73,'#312920',12);
- }
- rect(0,FLOOR,W,80,'#242622');rect(0,FLOOR,W,5,'#ecc58b');rect(0,FLOOR+5,W,5,'#ac6549');
- for(let i=-1;i<W/36+2;i++){let x=i*36-cam%36;rect(x,FLOOR+15,19,3,'#7b6953');rect(x+13,FLOOR+38,19,2,'#5e5747');}
- for(let i=0;i<TRACK.length;i++){
-  const o=TRACK[i],x=o.x-cam,y=o.kind==='jump'?FLOOR-47:FLOOR-77;
-  if(x+o.w<0||x>W)continue;
-  const cleared=i<state.index||(i===state.index&&state.mode==='feedback');
-  if(o.kind==='duck'){
-   rect(x+5,0,o.w-10,y,'#2b362d');rect(x+o.w/2-3,0,6,y,'#8e7756');rect(x+3,y-9,o.w-6,9,'#292820');
-  }
-  ctx.globalAlpha=cleared?.53:1;
-  sprite(SPR[prop[i]],x,y,o.w/10,(o.kind==='jump'?47:55)/SPR[prop[i]].length);
-  ctx.globalAlpha=1;
-  if(!cleared){
-   const arrow=o.kind==='jump'?'↑':'↓';
-   rect(x+o.w/2-10,y-31,20,20,'#211e1a');label(arrow,x+o.w/2,y-15,'#fff0c8',19,'center');
-  }
- }
- const box=playerBox(state), x=state.x-cam-PLAYER_W/2,y=box.t,h=box.b-box.t;
- const hit=state.mode==='feedback'&&state.answers.at(-1)?.hit;
- if(!reduced.matches&&state.mode==='run'&&state.y<1&&state.duck===0){
-  const n=Math.floor(state.time*12)%2;
-  rect(x+3+n*5,FLOOR-2,6,6,'#f3d9aa');rect(x+15-n*4,FLOOR-2,5,6,'#342b23');
- }
- const shape=h===CROUCH?SPR.duck:SPR.file;
- sprite(shape,x-3,y,(PLAYER_W+6)/shape[0].length,h/shape.length,hit);
- if(state.mode==='menu'){
-   rect(x-10,y-28,135,18,'#211e1a');label('ARZTBRIEF · FIKTIV',x-5,y-15,'#fff0c8',11);
- }
- if(state.mode==='finish'){
-   const bx=Math.min(W-107,x+51);
-   rect(bx,FLOOR-54,96,53,'#242a23');rect(bx+4,FLOOR-50,88,45,'#9bcaa7');rect(bx+12,FLOOR-31,72,5,'#242a23');label('POSTFACH',bx+48,FLOOR-36,'#242a23',12,'center');
+ rect(state.x*T+4,state.y*T+21,17,3,'#282434');
+ spr('mage',state.x*T+3,state.y*T+1);
+ if(pulse&&t-pulse.at<440){
+  const age=t-pulse.at,d=reduced.matches?7:Math.round(4+age/34),x=pulse.x*T+12,y=pulse.y*T+11;
+  for(const [dx,dy] of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1]])rect(x+dx*d,y+dy*d,3,3,age<240?'#ffde82':'#a9cd95');
  }
 }
-function size(){
- const b=canvas.getBoundingClientRect(),d=.62;
- width=Math.max(325,Math.min(1040,b.width));height=b.height||260;
- canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);ctx.imageSmoothingEnabled=false;draw();
+function beep(win=false){if(!snd||!audio)return;const start=audio.currentTime;
+ (win?[392,494,587,784]:[392,587]).forEach((f,i)=>{const o=audio.createOscillator(),v=audio.createGain();const t=start+i*.075;o.type='square';o.frequency.value=f;v.gain.setValueAtTime(.034,t);v.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+.12);});
 }
-function update(force=false){
- const mode=state.mode;if(!force&&screen===mode)return;
- screen=mode;
- const playing=mode==='run'||mode==='ready';
- for(const id of ['menu','prompt','feedback','paused','finish'])$(id).hidden=(mode==='ready'?'prompt':mode)!==id;
- $('controls').hidden=!playing;$('pause').disabled=mode!=='run';
- const count=state.answers.length;
- $('round').textContent='Strecke · '+count+' / '+TRACK.length;
- $('score').textContent=state.answers.filter(a=>!a.hit).length+' ausgewichen';
- $('bar').style.width=(count/TRACK.length*100)+'%';
- const o=TRACK[state.index];
- $('hint').textContent=mode==='menu'?'Ausgang: Praxis':mode==='finish'?'Ziel erreicht':o.short;
- $('track-action').textContent=mode==='menu'?'Ziel: sicheres Postfach':mode==='finish'?'Sicheres Postfach':o.kind==='jump'?'↑ Bodenfalle':'↓ Hängende Falle';
- if(mode==='ready'){
-  $('prompt-title').textContent=o.short;$('prompt-title').focus();
- }else if(mode==='feedback'){
-  const hit=state.answers.at(-1).hit;
-  $('outcome').textContent=hit?'Getroffen · im Spiel':'Ausgewichen';$('outcome').dataset.state=hit?'hit':'safe';
-  $('feedback-title').textContent=o.name;$('lesson').textContent=o.lesson;
-  $('next').textContent=count===TRACK.length?'Zum Postfach →':'Weiterlaufen →';
-  $('feedback-title').focus();
- }else if(mode==='paused')$('paused-title').focus();
- else if(mode==='finish'){
-  const safe=state.answers.filter(a=>!a.hit).length;
-  $('final-score').textContent=safe+' von '+TRACK.length+' Fallen ausgewichen. Dein Merksatz: nur nötige Daten, an die richtigen Leute, nicht länger als nötig.';
-  $('recap').replaceChildren(...state.answers.map(a=>{const el=document.createElement('li');el.textContent=TRACK[a.index].short+': '+(a.hit?'getroffen':'ausgewichen');if(a.hit)el.className='hit';return el;}));
-  $('finish-title').focus();
- }else if(mode==='run'&&!force){$('jump').focus();}
+function layout(){
+ const r=nowRoom(state);
+ $('place').textContent=state.screen==='intro'?'Am Dorftor':state.screen==='ending'?'Das Dorfarchiv':'Raum '+(state.level+1)+' / 3';
+ $('counter').textContent='Siegel · '+state.seals+' / 3';
+ for(const id of ['intro','play','ending'])$(id).hidden=id!==state.screen;
+ $('controls').hidden=state.screen!=='play';
+ const spell=state.level===0?'Kürzen':state.level===1?'Sichern':'Löschen';
+ $('room-spell').textContent=r.spell;$('room-title').textContent=r.name;
+ $('objective').textContent=r.objective;
+ if($('notice').textContent!==state.note)$('notice').textContent=state.note;
+ const n=nearList(state);const [dx,dy]=DIR[state.facing],o=n.find(a=>a.x===state.x+dx&&a.y===state.y+dy)||n[0];
+ const hint=o?'In Reichweite: '+o.name+' · E / Zauber':gateOpen(state)?'Das Tor leuchtet oben rechts.':'Geh an einen Gegenstand heran.';if($('near').textContent!==hint)$('near').textContent=hint;
+ $('cast').textContent=o&&['npc','healer'].includes(o.id)?'Ansprechen · E':spell+' · E';
 }
-function frame(t){
- const dt=lastTime?Math.min(.035,(t-lastTime)/1000):0;lastTime=t;
- tick(state,dt);update();draw();requestAnimationFrame(frame);
+function doMove(d){const out=move(state,d);layout();if(out==='door'||out==='end'){beep(true);track=[];goal=null;$(out==='end'?'final':'room-title').focus();}return out;}
+function doCast(id=null){const out=interact(state,id);if(out.kind==='cast'){pulse={...out,at:performance.now()};beep(gateOpen(state));}layout();}
+function cancel(){track=[];goal=null;}
+function render(t){
+ if(t-tickAt>=86&&state.screen==='play'&&(track.length||goal)){
+  tickAt=t;
+  if(track.length){if(!doMove(track.shift()))cancel();}
+  else if(goal){const x=goal;goal=null;doCast(x);}
+ }
+ paint(t);requestAnimationFrame(render);
 }
-function begin(assist){state=newRun(assist);update();}
-function togglePause(){if(state.mode==='run'){state.mode='paused';update();}else if(state.mode==='paused'){state.mode='run';update();}}
-$('start').addEventListener('click',()=>begin(false));$('assist').addEventListener('click',()=>begin(true));
-$('jump').addEventListener('click',()=>action(state,'jump'));$('duck').addEventListener('click',()=>action(state,'duck'));
-$('pause').addEventListener('click',togglePause);$('resume').addEventListener('click',togglePause);
-$('next').addEventListener('click',()=>{if(state.mode==='feedback'){advance(state);update();}});
-$('again').addEventListener('click',()=>{state=newRun(false);state.mode='menu';update();$('menu-title').focus();});
-document.addEventListener('keydown',e=>{
- if(e.repeat)return;
- if(e.key==='Escape'){togglePause();return;}
- if(!['run','ready'].includes(state.mode))return;
- if(e.code==='Space'&&document.activeElement?.tagName==='BUTTON')return;
- if(e.code==='Space'||e.key==='ArrowUp'||e.key.toLowerCase()==='w'){e.preventDefault();action(state,'jump');}
- if(e.key==='ArrowDown'||e.key.toLowerCase()==='s'){e.preventDefault();action(state,'duck');}
+function start(){state=fresh();state.screen='play';cancel();pulse=null;layout();$('room-title').focus();}
+$('start').addEventListener('click',start);
+$('again').addEventListener('click',()=>{state=fresh();cancel();layout();$('start').focus();});
+$('sound').addEventListener('click',async()=>{
+ if(!window.AudioContext){$('sound').textContent='Ton nicht verfügbar';return;}
+ try{if(!audio)audio=new AudioContext();if(audio.state==='suspended')await audio.resume();snd=!snd;$('sound').textContent=snd?'Ton: an':'Ton: aus';$('sound').setAttribute('aria-pressed',String(snd));if(snd)beep();}catch{$('sound').textContent='Ton nicht verfügbar';}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.mode==='run')togglePause();});
-new ResizeObserver(size).observe(canvas);
-$('start').disabled=$('assist').disabled=false;
-update(true);size();requestAnimationFrame(frame);
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{cancel();doMove(b.dataset.dir);}));
+$('cast').addEventListener('click',()=>{cancel();doCast();});
+canvas.addEventListener('click',e=>{
+ if(state.screen!=='play')return;
+ const br=canvas.getBoundingClientRect();const tx=Math.floor((e.clientX-br.left)/br.width*W),ty=Math.floor((e.clientY-br.top)/br.height*H);
+ const o=at(state,tx,ty),p=route(state,tx,ty,!!o);cancel();
+ if(p===null){const r=nowRoom(state);state.note=tx===r.gate[0]&&ty===r.gate[1]?'Das Tor öffnet sich erst nach dem Rätsel.':'Da führt kein freier Weg hin.';layout();return;}
+ track=p;goal=o?.id||null;
+});
+document.addEventListener('keydown',e=>{
+ if(state.screen!=='play'||e.ctrlKey||e.altKey||e.metaKey||e.target?.tagName==='INPUT')return;
+ const k=e.key.toLowerCase(),d={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowup:'up',w:'up',arrowdown:'down',s:'down'}[k];
+ if(d){e.preventDefault();cancel();doMove(d);}
+ else if(k==='e'||(k===' '&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();if(!e.repeat){cancel();doCast();}}
+});
+$('start').disabled=false;
+layout();paint(0);requestAnimationFrame(render);
 </script>
 </body>
 </html>
