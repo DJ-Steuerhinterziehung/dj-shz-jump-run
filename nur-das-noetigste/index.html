@@ -3,36 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#161c1a">
+<meta name="theme-color" content="#111a36">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="gaming">
-<meta name="description" content="Ein interaktives Datenschutz-Abenteuer über eine Festanmeldung, ein Foto und die Frage, was nach dem Fest gelöscht werden kann.">
+<meta name="description" content="Ein spielbares Datenschutz-Abenteuer über eine Hausparty, eine Einladung und ein Foto, das sich nicht einfach zurückholen lässt.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Der Datenmagier · Das Fest der tausend Lichter">
-<meta property="og:description" content="Drei Entscheidungen für ein Fest mit weniger Daten. Ein kostenloses Browser-Abenteuer.">
+<meta property="og:title" content="Nur auf Einladung · Ein Datenschutz-Abenteuer">
+<meta property="og:description" content="Lauf durch drei Pixel-Schauplätze und entscheide, wer bei Nuris Hausparty welche Daten sehen darf.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161c1a'/%3E%3Cpath d='M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z' fill='%23f6c877'/%3E%3C/svg%3E">
-<title>Der Datenmagier · Das Fest der tausend Lichter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111a36'/%3E%3Cpath d='M5 10h22v14H5z' fill='%23dbfa82'/%3E%3Cpath d='m5 10 11 8 11-8' fill='none' stroke='%23111a36' stroke-width='2'/%3E%3C/svg%3E">
+<title>Nur auf Einladung · Ein Datenschutz-Abenteuer</title>
 <style>
 :root {
   color-scheme: dark;
-  --bg: #161c1a;
-  --surface: #1f2725;
-  --ink: #f5ecd9;
-  --soft: #c4cdc1;
-  --green: #b7dfca;
-  --gold: #f6c877;
-  --line: #56675e;
-  --dark: #101914;
-  --serif: Georgia, "Times New Roman", serif;
+  --bg: #111a36;
+  --surface: #1c294b;
+  --ink: #f0f6ff;
+  --soft: #c8d7f0;
+  --green: #a8e8ff;
+  --gold: #dbfa82;
+  --line: #657fa7;
+  --dark: #0c1932;
+  --display: "Arial Black", Arial, system-ui, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
   font: 16px/1.53 system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-body { margin: 0; background: var(--bg); color: var(--ink); }
+body { margin: 0; background: radial-gradient(ellipse at 86% 20%, #213765 0, transparent 56%), var(--bg); color: var(--ink); }
+.masthead .brand { white-space: nowrap; }
+.hero-copy h1 { max-width: 9ch; }
+.stage .scene-head { color: #17365e; background: linear-gradient(180deg, #f8fbff 0, #b7d1f4 49%, #95b7e5 52%, #d2e7fb 100%); }
+.stage .scene-head span:first-child { color: #112952; }
+#place { display: flex; align-items: center; gap: .55rem; }
+#place::before { content: ""; width: .56rem; height: .56rem; border: 1px solid #3475a1; background: #ddf88e; box-shadow: 1px 1px 0 #4082aa; }
 a { color: var(--green); text-underline-offset: .22em; }
 a:hover { color: var(--gold); }
 button, summary, label { -webkit-tap-highlight-color: transparent; }
@@ -40,7 +46,7 @@ button { font: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 h1, h2, h3, p { margin: 0; }
-h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
+h1, h2 { font-family: var(--display); font-weight: 850; letter-spacing: -.065em; }
 h1 { font-size: clamp(3rem, 6.25vw, 6.5rem); line-height: .96; }
 .chapter-title { font-size: clamp(2.2rem, 4vw, 3.9rem); line-height: 1.02; }
 .wrap { width: min(1280px, calc(100% - clamp(2rem, 7vw, 9rem))); margin-inline: auto; }
@@ -64,39 +70,61 @@ h1 { font-size: clamp(3rem, 6.25vw, 6.5rem); line-height: .96; }
 .eyebrow { font: 700 .76rem/1.55 var(--mono); letter-spacing: .11em; text-transform: uppercase; color: var(--gold); }
 .hero-copy .eyebrow { display: block; margin-bottom: .98rem; }
 .panel .eyebrow { margin-bottom: .85rem; }
-.subtitle { margin-top: .9rem; color: var(--gold); font: 400 clamp(1.25rem, 2.45vw, 2.13rem)/1.13 var(--serif); }
+.subtitle { margin-top: .9rem; color: var(--gold); font: 700 clamp(1rem, 2vw, 1.48rem)/1.25 var(--mono); letter-spacing: -.055em; }
 .lead { margin-top: 1.25rem; max-width: 39ch; color: var(--soft); font-size: clamp(1rem, 1.35vw, 1.16rem); }
 .cta { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: .9rem; border: 1px solid transparent; border-radius: 6px; background: var(--gold); color: var(--dark); padding: .55rem .95rem; font-weight: 750; transition: background .16s, transform .16s; }
-.cta:hover { background: #ffe1a3; transform: translateY(-2px); }
+.cta:hover { background: #ecffb5; transform: translateY(-2px); }
 .cta:active { transform: none; }
 .cta.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
 .cta.secondary:hover { border-color: var(--green); background: var(--surface); }
 .cta:disabled { opacity: .67; cursor: default; transform: none; }
 .start { margin-top: 1.45rem; }
 .meta { margin-top: .85rem; color: var(--soft); font-size: .9rem; }
-.stage { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #172620; box-shadow: 0 18px 44px #0e151255; }
+.stage { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #0b142b; box-shadow: 0 20px 52px #060e2c99; }
 .game-view .stage { position: sticky; top: 1rem; }
-.scene-head, .manifest { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .65rem .85rem; background: #202c26; }
+.scene-head, .manifest { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .65rem .85rem; background: #202e54; }
 .scene-head { color: var(--green); font: 700 .72rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--line); }
 .scene-head span:first-child { color: var(--ink); }
-canvas { display: block; width: 100%; height: auto; aspect-ratio: 38 / 29; }
+.scene-window { position: relative; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 38 / 29; image-rendering: pixelated; }
+.walk-view canvas { cursor: crosshair; touch-action: manipulation; }
+.speech-bubble { position: absolute; z-index: 1; bottom: var(--speech-bottom, 29%); inset-inline-start: var(--speech-left, 8%); width: min(76%, 23rem); padding: .5rem .65rem; border: 2px solid #97c2f0; border-radius: 5px; background: #eff7ff; color: #112144; box-shadow: 3px 4px 0 #0c1538b0; font-size: clamp(.85rem, 1.4vw, 1rem); line-height: 1.27; pointer-events: none; }
+.speech-bubble::after { content: ""; position: absolute; bottom: -7px; left: var(--speech-tail, 50%); width: 12px; height: 12px; transform: rotate(45deg); background: #eff7ff; border-right: 2px solid #97c2f0; border-bottom: 2px solid #97c2f0; }
+.speech-bubble strong { display: block; color: #1c4981; font: 800 .75rem/1.35 var(--mono); margin-bottom: .14rem; }
+.walk-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .52rem .6rem; background: #1e2d54; border-top: 1px solid var(--line); }
+.dpad { display: flex; flex-wrap: nowrap; gap: .22rem; }
+.dpad button { min-width: 44px; min-height: 44px; border: 1px solid #7894be; border-radius: 5px; background: #17274b; color: #eff7ff; font-weight: 780; padding: .1rem; touch-action: none; }
+.dpad button:active, .dpad button:hover { background: #345b8b; }
+#interact { min-height: 44px; text-align: left; padding: .4rem .62rem; font-size: .86rem; }
+.key-help { color: var(--soft); margin: .85rem 0 0; font-size: .9rem; }
+.key-help kbd { padding: .04rem .25rem; border: 1px solid var(--line); border-radius: 3px; font-family: var(--mono); white-space: nowrap; }
+@media (max-width: 560px) {
+  .walk-controls { align-items: stretch; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 44px); }
+  .dpad [data-dir="up"] { grid-column: 2; grid-row: 1; }
+  .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+  .dpad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+  .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+  #interact { align-self: center; flex: 1; justify-content: center; text-align: center; }
+}
 .manifest { margin-top: .55rem; min-height: 38px; justify-content: flex-start; font: 700 .76rem/1.45 var(--mono); color: var(--green); border-radius: 6px; }
 .trail { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .trail li { display: flex; align-items: center; justify-content: center; gap: .42rem; padding: .55rem .15rem; min-height: 41px; font-size: clamp(.74rem, 1.2vw, .89rem); color: var(--soft); }
 .trail li + li { border-left: 1px solid var(--line); }
-.trail li[aria-current] { color: var(--gold); background: #322c21; }
+.trail li[aria-current] { color: var(--gold); background: #283c58; }
 .trail li[data-done] { color: var(--green); }
 .trail span { font: 700 .72rem var(--mono); }
 .panel { min-width: 0; padding-block: .45rem; }
 .story { margin: .85rem 0 1rem; max-width: 54ch; color: var(--soft); }
-.voice { margin: 0 0 1rem; padding: .62rem .8rem; border-left: 2px solid var(--gold); background: #252b25; color: var(--ink); font-size: .95rem; }
+.voice { position: relative; margin: 0 0 1.15rem; padding: .62rem .8rem; border: 1px solid #6b8dbc; border-radius: 6px; background: #253359; color: var(--ink); font-size: .95rem; }
+.voice::after { content: ""; position: absolute; bottom: -5px; left: 1rem; width: 8px; height: 8px; background: #253359; border-right: 1px solid #6b8dbc; border-bottom: 1px solid #6b8dbc; transform: rotate(45deg); }
 .voice strong { color: var(--gold); }
 fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 legend { padding: 0; font-weight: 750; margin-bottom: .48rem; }
 .choices { display: grid; gap: .4rem; }
 .choice { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .52rem .7rem; min-height: 48px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; }
 .choice:hover, .choice:focus-within { border-color: var(--green); }
-.choice:has(input:checked) { background: #283932; border-color: var(--green); }
+.choice:has(input:checked) { background: #243f66; border-color: var(--green); }
 .choice input { margin: 0; width: 1.12rem; height: 1.12rem; accent-color: var(--green); }
 .choice b { font-size: .94rem; }
 .choice small { display: block; font-size: .82rem; color: var(--soft); line-height: 1.34; }
@@ -104,8 +132,8 @@ legend { padding: 0; font-weight: 750; margin-bottom: .48rem; }
 .hint { color: var(--soft); margin-top: .75rem; }
 .hint summary { color: var(--green); width: fit-content; min-height: 44px; display: list-item; padding-block: .62rem; }
 .hint p { padding-bottom: .3rem; max-width: 51ch; }
-.result { margin-top: .9rem; padding: .85rem; background: #332c22; border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; }
-.result[data-ok="true"] { background: #22372e; border-color: var(--green); }
+.result { margin-top: .9rem; padding: .85rem; background: #3a284f; border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; }
+.result[data-ok="true"] { background: #223b59; border-color: var(--green); }
 .result h2 { font: 700 1rem/1.4 system-ui, sans-serif; letter-spacing: normal; }
 .result p { margin-top: .2rem; }
 .result p + p { margin-top: .48rem; color: var(--soft); font-size: .92rem; }
@@ -116,7 +144,7 @@ legend { padding: 0; font-weight: 750; margin-bottom: .48rem; }
 .trial-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
 .trial-controls button { justify-content: flex-start; text-align: left; font-size: .89rem; line-height: 1.3; }
 .trial-controls button[aria-disabled="true"] { opacity: .63; cursor: default; transform: none; background: transparent; border-color: var(--line); }
-.trial-report { padding: .68rem .8rem; margin-top: .65rem; border-left: 2px solid var(--gold); background: #222f29; min-height: 4.65rem; }
+.trial-report { padding: .68rem .8rem; margin-top: .65rem; border-left: 2px solid var(--gold); background: #23395a; min-height: 4.65rem; }
 .records { list-style: none; padding: 0; margin: .85rem 0; border-block: 1px solid var(--line); }
 .records li { padding: .55rem 0; color: var(--soft); }
 .records li + li { border-top: 1px solid var(--line); }
@@ -139,6 +167,8 @@ noscript p { margin-top: .75rem; color: var(--soft); }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: calc(100svh - 60px); padding-block: 1.4rem; align-content: start; }
   .game-view .stage { position: static; grid-column: auto; grid-row: auto; }
+  .walk-view .stage { grid-row: 1; }
+  .hero-copy h1 { max-width: 10ch; }
   .hero-copy .lead { margin-top: .75rem; }
   .start { margin-top: .95rem; }
   .subtitle { margin-top: .55rem; }
@@ -146,6 +176,7 @@ noscript p { margin-top: .75rem; color: var(--soft); }
 }
 @media (max-width: 355px) {
   .mast-actions { gap: .48rem; }
+  .masthead .brand { white-space: normal; }
   .mast-actions a, .sound, .brand { font-size: .8rem; }
   .sound { padding-inline: .42rem; }
 }
@@ -165,21 +196,21 @@ noscript p { margin-top: .75rem; color: var(--soft); }
 <body>
 <a class="skip" href="#intro-title" id="skip">Zum Spiel</a>
 <header class="wrap masthead">
-  <span class="brand"><span class="spark" aria-hidden="true">✦</span> Der Datenmagier</span>
+  <span class="brand"><span class="spark" aria-hidden="true">✦</span> Nur auf Einladung</span>
   <div class="mast-actions">
     <a href="#begleitung">Für den Unterricht</a>
     <button class="sound" id="sound" type="button" aria-label="Spielton" aria-pressed="false" disabled><i aria-hidden="true"></i><span>Ton aus</span></button>
   </div>
 </header>
 <main id="spiel">
-  <section class="hero" data-enter aria-label="Der Datenmagier">
+  <section class="hero" data-enter aria-label="Nur auf Einladung">
     <div class="wrap grid" id="layout">
       <div class="hero-copy" id="intro">
-        <h1 id="intro-title" tabindex="-1"><span class="eyebrow">Ein Datenschutz-Abenteuer</span>Der Datenmagier</h1>
-        <p class="subtitle">Das Fest der tausend Lichter</p>
-        <p class="lead">Ein Link lässt sich schließen. Was passiert mit dem Foto, das jemand schon kopiert hat? Finde es beim Laternenfest heraus und hilf Nuri, selbst über die eigenen Daten zu bestimmen.</p>
-        <button class="cta start" id="start" type="button" disabled>Abenteuer starten <span aria-hidden="true">→</span></button>
-        <p class="meta">Drei Kapitel · ab 12 Jahren · im Browser spielbar</p>
+        <h1 id="intro-title" tabindex="-1"><span class="eyebrow">Ein Datenschutz-Abenteuer</span>Nur auf Einladung</h1>
+        <p class="subtitle">Hausparty im Jugendhaus</p>
+        <p class="lead">Nuri schmeißt eine Hausparty im Jugendhaus. Lauf durch die Räume, sprich mit der Crew und finde raus, welche Daten in der Einladung, auf dem Fotolink und nach der Party noch gebraucht werden.</p>
+        <button class="cta start" id="start" type="button" disabled>Einladung öffnen <span aria-hidden="true">→</span></button>
+        <p class="meta">Drei Räume zum Erkunden · ab 12 Jahren</p>
         <noscript><p>Das Spiel braucht JavaScript. Die Zusammenfassung steht unten unter „Für den Unterricht“.</p></noscript>
       </div>
       <div class="panel" id="panel" hidden>
@@ -187,6 +218,11 @@ noscript p { margin-top: .75rem; color: var(--soft); }
         <h1 class="chapter-title" tabindex="-1" id="chapter-title"></h1>
         <p class="story" id="story"></p>
         <p class="voice" id="voice"></p>
+        <div id="walk-help" hidden>
+          <p class="key-help" id="move-help">Laufen mit <kbd>↑ ← ↓ →</kbd> oder <kbd>W A S D</kbd>. Mit <kbd>E</kbd> sprichst du Figuren an oder untersuchst Gegenstände. Auf dem Handy kannst du auf die Karte tippen oder die Pfeile nutzen.</p>
+          <p class="manifest" id="walk-status" role="status"></p>
+          <div class="actions"><button type="button" class="cta secondary" id="guide-walk">Zu Mina gehen</button></div>
+        </div>
         <div id="puzzle">
           <fieldset id="fieldset">
             <legend id="prompt"></legend>
@@ -222,13 +258,13 @@ noscript p { margin-top: .75rem; color: var(--soft); }
           </div>
           <p class="trial-report" role="status" id="trial-report"></p>
           <div class="actions">
-            <button type="button" class="cta" id="trial-next">Ins Archiv <span aria-hidden="true">→</span></button>
+            <button type="button" class="cta" id="trial-next">In den Büroraum <span aria-hidden="true">→</span></button>
             <button type="button" class="cta secondary" id="trial-reset">Probe neu starten</button>
           </div>
         </div>
         <div id="ending" hidden>
           <ul class="records">
-            <li><strong>Sammeln.</strong> Für die Wetterwarnung reicht ein Kontaktweg.</li>
+            <li><strong>Sammeln.</strong> Für ein Party-Update reicht hier ein Kontaktweg.</li>
             <li><strong>Teilen.</strong> Die Freigabe auf den vereinbarten Personenkreis begrenzen.</li>
             <li><strong>Aufräumen.</strong> Arbeitskopien löschen, vorgeschriebene Belege geschützt aufbewahren.</li>
           </ul>
@@ -239,8 +275,20 @@ noscript p { margin-top: .75rem; color: var(--soft); }
         </div>
       </div>
       <div class="stage" data-visual>
-        <div class="scene-head"><span id="place">Laternenwacht</span><span id="time">Vor dem Fest</span></div>
-        <canvas id="scene" width="760" height="580" aria-hidden="true"></canvas>
+        <div class="scene-head"><span id="place">Einladung</span><span id="time">Samstag · Jugendhaus</span></div>
+        <div class="scene-window" id="scene-window">
+          <canvas id="scene" width="760" height="580" aria-hidden="true"></canvas>
+          <div class="speech-bubble" id="speech" role="status" hidden><strong id="speech-name"></strong><p id="speech-line"></p></div>
+        </div>
+        <div class="walk-controls" id="walk-controls" hidden>
+          <div class="dpad" role="group" aria-label="Laufsteuerung">
+            <button type="button" data-dir="left" aria-label="Nach links">←</button>
+            <button type="button" data-dir="up" aria-label="Nach oben">↑</button>
+            <button type="button" data-dir="down" aria-label="Nach unten">↓</button>
+            <button type="button" data-dir="right" aria-label="Nach rechts">→</button>
+          </div>
+          <button type="button" class="cta" id="interact" aria-keyshortcuts="E"></button>
+        </div>
         <ol class="trail" aria-label="Kapitel">
           <li><span aria-hidden="true">◇</span><span class="sr-only" hidden>Abgeschlossen:</span> Sammeln</li>
           <li><span aria-hidden="true">◇</span><span class="sr-only" hidden>Abgeschlossen:</span> Teilen</li>
@@ -259,10 +307,10 @@ noscript p { margin-top: .75rem; color: var(--soft); }
     <ol>
       <li><b>Anmeldung:</b> Was würde das Formular zusätzlich brauchen, wenn Plätze nach Alter vergeben würden? Welche Angabe würde dann reichen?</li>
       <li><b>Gruppenfoto:</b> Nuri möchte nicht mehr, dass das Foto geteilt wird. An wen kann sich Nuri wenden? Was kann der Verein selbst tun, was nur der Empfänger einer Kopie?</li>
-      <li><b>Archiv:</b> Jemand hat die alte Liste heruntergeladen. Wer muss jetzt handeln und warum reicht es nicht, den Link zu schließen?</li>
+      <li><b>Aufräumen:</b> Jemand hat die alte Liste heruntergeladen. Wer muss jetzt handeln und warum reicht es nicht, den Link zu schließen?</li>
     </ol>
     <p>Weiterführend: <a href="https://www.datenschutz-geht-zur-schule.de/arbeitsblaetter/">Arbeitsblätter zu Selfies, eigenen Rechten und Schutzmaßnahmen</a> sowie <a href="https://www.datenschutz-geht-zur-schule.de/videos/">Erklärvideos zu Fotoaufnahmen und Datenschutz</a> der Initiative „Datenschutz geht zur Schule“.</p>
-    <p>Mina ist die Datenschutzbeauftragte des fiktiven Festvereins. Sie berät das Team und achtet darauf, dass es die Datenschutzregeln einhält. Der Verein bleibt für die Entscheidungen und deren Umsetzung verantwortlich.</p>
+    <p>Mina ist die Datenschutzbeauftragte des fiktiven Jugendhaus-Vereins. Sie berät das Team und achtet darauf, dass es die Datenschutzregeln einhält. Der Verein bleibt für die Entscheidungen und deren Umsetzung verantwortlich.</p>
   </details>
   <details id="quellen">
     <summary>Datenschutz und Quellen</summary>
@@ -283,37 +331,37 @@ noscript p { margin-top: .75rem; color: var(--soft); }
 
 const chapters = [
   {
-    title: 'Der Stand im Regen',
-    place: 'Anmeldestand', time: 'Vor dem Fest',
-    story: 'Ein Unwetter zieht auf. Der Festverein bietet eine E-Mail-Benachrichtigung für eine mögliche Absage an. Das alte Formular fragt dafür fünf Dinge ab.',
-    voice: 'Nuri: „Ich will doch nur Bescheid wissen, falls das Fest ausfällt.“',
+    title: 'Die Einladung am Rechner',
+    place: 'Chillraum', time: 'Samstag · 17:40',
+    story: 'Der Jugendhaus-Verein bietet eine E-Mail an, falls sich die Startzeit der Party ändert. Nuri hat dafür ein altes Formular geöffnet. Es fragt fünf Dinge ab.',
+    voice: 'Nuri: „Die Startzeit steht noch nicht fest. Für das Update brauchen wir wirklich kein Geburtsdatum, oder?“',
     prompt: 'Welche Felder bleiben im Formular?',
     options: [
-      ['mail', 'E-Mail-Adresse', 'Für die Nachricht bei einer Absage'],
-      ['name', 'Vollständiger Name', 'Die Absage bekommt jeder mit demselben Text'],
-      ['birth', 'Geburtsdatum', 'Das Fest hat keine Altersgrenze'],
+      ['mail', 'E-Mail-Adresse', 'Für das Update zur Startzeit'],
+      ['name', 'Vollständiger Name', 'Alle bekommen denselben Text'],
+      ['birth', 'Geburtsdatum', 'Für das Update spielt das genaue Alter keine Rolle'],
       ['address', 'Wohnadresse', 'Es wird kein Brief verschickt'],
       ['phone', 'Handynummer', 'Es sind keine Anrufe oder SMS geplant']
     ],
     initial: ['mail', 'name', 'birth', 'address', 'phone'],
     correct: ['mail'],
     hint: 'Mina, Datenschutzbeauftragte: Für genau diesen Zweck reicht die Adresse, an die die E-Mail geht. Braucht ihr die anderen Angaben wirklich?',
-    good: 'Die Warnung kommt an.',
-    outcome: 'Das Formular fragt nur nach einer E-Mail-Adresse. Eine Nachricht erreicht auch Nuri.',
+    good: 'Das Update kommt an.',
+    outcome: 'Das Formular fragt nur nach einer E-Mail-Adresse. Das Team kann allen Angemeldeten die neue Startzeit schicken.',
     real: 'Datenminimierung heißt: Lege erst den Zweck fest. Frage dann nur die Angaben ab, die dafür nötig sind. Die Adresse darf nur für den vereinbarten Zweck verwendet werden.',
-    next: 'Zum Festfoto'
+    next: 'In den Partyraum'
   },
   {
-    title: 'Das Foto am Turm',
-    place: 'Laternenturm', time: 'Beim Fest',
-    story: 'Das Unwetter ist vorbeigezogen. Nach dem Umzug möchte die Fotogruppe ihr Foto sehen. Alle Personen darauf erlauben dem Verein, es mit den vier Mitgliedern der Fotogruppe zu teilen.',
+    title: 'Das Foto von der Tanzfläche',
+    place: 'Partyraum', time: 'Samstag · 20:18',
+    story: 'Die Party ist in vollem Gang. Eli hat ein Gruppenfoto gemacht. Alle erkennbaren Personen erlauben dem Verein freiwillig, das Bild mit den vier Leuten aus der Fotogruppe zu teilen.',
     voice: 'Nuri: „Für die Gruppe ist es okay. Wenn ich später anders entscheide, sage ich dem Verein Bescheid.“',
     prompt: 'Wer soll auf das Foto zugreifen können?',
     options: [
-      ['public', 'Alle im Internet', 'Das Foto steht auf der öffentlichen Festseite'],
+      ['public', 'Alle im Internet', 'Das Foto steht auf einer öffentlichen Seite'],
       ['link', 'Alle mit dem Link', 'Der Link lässt sich weiterleiten'],
       ['group', 'Nur freigegebene Konten', 'Die vier Mitglieder melden sich mit ihrem eigenen Konto an'],
-      ['private', 'Nur das Festteam', 'Die Fotogruppe erhält keinen Zugang']
+      ['private', 'Nur das Partyteam', 'Die Fotogruppe erhält keinen Zugang']
     ],
     initial: [],
     correct: ['group'],
@@ -325,14 +373,14 @@ const chapters = [
     next: 'Link und Kopie testen'
   },
   {
-    title: 'Das Archiv im Morgengrauen',
-    place: 'Festarchiv', time: 'Nach dem Fest',
-    story: 'Das Fest ist vorbei, die Abrechnung abgeschlossen. Die E-Mail-Liste und ihre Arbeitskopie werden für keinen Zweck mehr gebraucht. Für den Kassenbeleg gilt in diesem Beispiel eine gesetzliche Aufbewahrungspflicht.',
-    voice: 'Nuri: „Die Warnung brauche ich jetzt nicht mehr. Was passiert mit meiner Adresse?“',
+    title: 'Der Morgen danach',
+    place: 'Büroraum', time: 'Sonntag · 10:04',
+    story: 'Die Party ist vorbei, die Abrechnung abgeschlossen. Die E-Mail-Liste und ihre Arbeitskopie werden für keinen Zweck mehr gebraucht. Für den Kassenbeleg gilt in diesem Beispiel eine gesetzliche Aufbewahrungspflicht.',
+    voice: 'Nuri: „Das Update brauche ich jetzt nicht mehr. Was passiert mit meiner Adresse?“',
     prompt: 'Welche Dateien soll der Verein löschen?',
     options: [
-      ['list', 'E-Mail-Liste', 'Die ursprüngliche Liste für Wetterwarnungen'],
-      ['copy', 'Arbeitskopie der E-Mail-Liste', 'Eine Kopie liegt im Downloadordner des Festteams'],
+      ['list', 'E-Mail-Liste', 'Die ursprüngliche Liste für das Party-Update'],
+      ['copy', 'Arbeitskopie der E-Mail-Liste', 'Eine Kopie liegt im Downloadordner des Partyteams'],
       ['receipt', 'Kassenbeleg', 'Aufbewahrungspflichtig und nur für die Kasse zugänglich']
     ],
     initial: [],
@@ -345,19 +393,19 @@ const chapters = [
   },
   {
     title: 'Die Liste im KI-Chat',
-    place: 'Der nächste Morgen', time: 'Alltagsfall',
-    story: 'Für das nächste Fest soll ein KI-Chat eine kurze Wetterwarnung formulieren. Jemand will die Liste mit echten Namen und E-Mail-Adressen mit in den Chat kopieren.',
-    voice: 'Nuri: „Muss der Chat wissen, wer die Warnung bekommt?“',
+    place: 'Chillraum', time: 'Alltagsfall',
+    story: 'Für die nächste Party soll ein KI-Chat eine kurze Nachricht über die neue Startzeit entwerfen. Jemand will eine Kontaktliste mit echten Namen und E-Mail-Adressen mit in den Chat kopieren.',
+    voice: 'Nuri: „Muss der Chat wissen, wer die Nachricht bekommt?“',
     prompt: 'Was gibst du dem KI-Chat?',
     options: [
       ['full', 'Die ganze Kontaktliste', 'Mit Namen und E-Mail-Adressen'],
       ['partial', 'Die Liste ohne Namen', 'Die echten E-Mail-Adressen bleiben drin'],
-      ['neutral', 'Nur die Angaben zur Absage', 'Anlass, Zeitpunkt und gewünschter Ton']
+      ['neutral', 'Nur die Angaben zur neuen Startzeit', 'Anlass, Zeitpunkt und gewünschter Ton']
     ],
     initial: [],
     correct: ['neutral'],
     single: true,
-    hint: 'Mina: Eine Warnung zu schreiben und sie zu verschicken sind zwei Aufgaben. Welche davon übernimmt der KI-Chat?',
+    hint: 'Mina: Eine Nachricht zu schreiben und sie zu verschicken sind zwei Aufgaben. Welche davon übernimmt der KI-Chat?',
     good: 'Der Text entsteht ohne Kontaktliste.',
     outcome: 'Für den Entwurf genügen der Anlass, der Zeitpunkt und der gewünschte Ton.',
     real: 'KI-Dienste können Eingaben je nach Anbieter und Einstellungen speichern oder weiterverarbeiten. Für diesen Entwurf genügen Angaben zur Aufgabe. Prüfe den Entwurf vor dem Versand.',
@@ -367,7 +415,8 @@ const chapters = [
 
 const byId = id => document.getElementById(id);
 const canvas = byId('scene');
-const ctx = canvas.getContext('2d');
+let ctx = canvas.getContext('2d');
+const mainContext = ctx;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const trail = [...document.querySelectorAll('.trail li')];
 let screen = 'intro';
@@ -392,16 +441,22 @@ function focus(id) {
 function updateShell() {
   const playing = screen === 'game';
   const trying = screen === 'trial';
+  const walking = screen === 'walk';
   byId('intro').hidden = screen !== 'intro';
   byId('panel').hidden = screen === 'intro';
   byId('layout').classList.toggle('game-view', screen !== 'intro');
+  byId('layout').classList.toggle('walk-view', walking);
+  byId('walk-help').hidden = !walking;
+  byId('walk-controls').hidden = !walking;
+  byId('voice').hidden = walking;
+  byId('speech').hidden = true;
   byId('puzzle').hidden = !playing;
   byId('trial').hidden = !trying;
   byId('ending').hidden = screen !== 'ending';
   byId('skip').href = screen === 'intro' ? '#intro-title' : '#chapter-title';
   trail.forEach((step, index) => {
     step.toggleAttribute('data-done', cleared > index);
-    if ((playing || trying) && chapterIndex === index) step.setAttribute('aria-current', 'step');
+    if ((playing || trying || walking) && chapterIndex === index) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
     const marker = step.firstElementChild;
     marker.textContent = cleared > index ? '✓' : '◇';
@@ -416,12 +471,13 @@ function setScene(place, time, animate = false) {
 }
 
 function showChapter(index) {
+  stopWalking();
   chapterIndex = index;
   screen = 'game';
   solved = false;
   const chapter = chapters[index];
   selection = new Set(chapter.initial);
-  byId('chapter').textContent = index < 3 ? 'Kapitel ' + (index + 1) + ' von 3' : 'Nach dem Fest';
+  byId('chapter').textContent = index < 3 ? 'Kapitel ' + (index + 1) + ' von 3' : 'Nach der Party';
   byId('chapter-title').textContent = chapter.title;
   byId('story').textContent = chapter.story;
   byId('voice').textContent = chapter.voice;
@@ -436,6 +492,10 @@ function showChapter(index) {
   updateShell();
   updatePreview();
   setScene(chapter.place, chapter.time);
+  if (index < 3) {
+    const destination = rooms[index].goal;
+    showSpeech(destination, arrivalLines[index]);
+  }
   focus('chapter-title');
 }
 
@@ -464,9 +524,9 @@ function photoChoice() {
 function updatePreview() {
   const preview = [
     () => selection.size + ' von 5 Formularfeldern bleiben.',
-    () => ({public: 'Zugriff: öffentlich.', link: 'Zugriff: alle mit dem Link.', group: 'Zugriff: vier berechtigte Konten.', private: 'Zugriff: nur das Festteam.'})[photoChoice()] || 'Wähle aus, wer das Foto sehen darf.',
+    () => ({public: 'Zugriff: öffentlich.', link: 'Zugriff: alle mit dem Link.', group: 'Zugriff: vier berechtigte Konten.', private: 'Zugriff: nur das Partyteam.'})[photoChoice()] || 'Wähle aus, wer das Foto sehen darf.',
     () => selection.size + ' von 3 Dateien zum Löschen markiert.',
-    () => ({full: 'Eingabe: Namen und echte E-Mail-Adressen.', partial: 'Eingabe: echte E-Mail-Adressen.', neutral: 'Eingabe: Angaben zur Absage.'})[photoChoice()] || 'Wähle aus, was in den KI-Chat kommt.'
+    () => ({full: 'Eingabe: Namen und echte E-Mail-Adressen.', partial: 'Eingabe: echte E-Mail-Adressen.', neutral: 'Eingabe: Angaben zur neuen Startzeit.'})[photoChoice()] || 'Wähle aus, was in den KI-Chat kommt.'
   ];
   byId('manifest').textContent = preview[chapterIndex]();
   draw();
@@ -475,8 +535,8 @@ function updatePreview() {
 function setback() {
   if (chapterIndex === 0) {
     const hasMail = selection.has('mail');
-    if (!hasMail) return ['Die Warnung erreicht Nuri nicht.', selection.size ? 'Das Formular sammelt Angaben, aber keine E-Mail-Adresse für die Absage.' : 'Ohne Kontaktweg kann der Verein keine Absage schicken.'];
-    return ['Das Formular sammelt zu viel.', 'Die E-Mail-Adresse genügt für die Wetterwarnung. Die übrigen ausgewählten Felder würden mehr über Nuri verraten, als der Verein dafür braucht.'];
+    if (!hasMail) return ['Das Update erreicht die Gäste nicht.', selection.size ? 'Das Formular sammelt Angaben, aber keine E-Mail-Adresse für das Update.' : 'Ohne Kontaktweg kann der Verein kein Update schicken.'];
+    return ['Das Formular sammelt zu viel.', 'Die E-Mail-Adresse genügt für das Update. Die übrigen ausgewählten Felder würden mehr über Nuri verraten, als der Verein dafür braucht.'];
   }
   if (chapterIndex === 1) {
     const messages = {
@@ -488,10 +548,10 @@ function setback() {
   }
   if (chapterIndex === 2) {
     const notes = [];
-    if (!selection.has('list')) notes.push('Die E-Mail-Liste liegt weiter im Archiv.');
+    if (!selection.has('list')) notes.push('Die E-Mail-Liste liegt weiter im Büro.');
     if (!selection.has('copy')) notes.push('Die Arbeitskopie im Downloadordner bleibt abrufbar.');
     if (selection.has('receipt')) notes.push('Der vorgeschriebene Kassenbeleg wäre weg.');
-    return ['Das Archiv braucht eine andere Auswahl.', notes.join(' ')];
+    return ['Nach der Party bleibt zu viel liegen oder es geht etwas verloren.', notes.join(' ')];
   }
   return photoChoice()
     ? ['Echte Adressen landen im Chat.', 'Eine E-Mail-Adresse kann auch ohne Namen eine Person erkennen lassen. Für den Entwurf ist sie überflüssig.']
@@ -551,7 +611,7 @@ function showTrial() {
   byId('result-actions').hidden = true;
   updateShell();
   resetTrial();
-  setScene('Laternenturm', 'Kopienprobe');
+  setScene('Partyraum', 'Kopienprobe');
   focus('chapter-title');
 }
 
@@ -593,13 +653,13 @@ function showEnding() {
   screen = 'ending';
   byId('chapter').textContent = bonusPlayed ? 'Abenteuer und Alltagsfall abgeschlossen' : 'Abenteuer abgeschlossen';
   byId('chapter-title').textContent = 'Nur das Nötigste bleibt.';
-  byId('story').textContent = 'Nuri hat die Wetterwarnung bekommen, das Foto mit der Gruppe geteilt und findet keine alte Adressliste mehr im Archiv.';
-  byId('voice').textContent = 'Nuri: „Ich war beim Fest dabei. Meine Daten müssen nicht überall dabei sein.“';
+  byId('story').textContent = 'Das Party-Update kam an, die Fotogruppe bekam ihren eigenen Zugang und am Morgen hat die Crew ihre Arbeitskopien gelöscht.';
+  byId('voice').textContent = 'Nuri: „Die Party ist vorbei. Was bleibt, sind die Erinnerungen.“';
   byId('result').hidden = true;
   byId('result-actions').hidden = true;
   byId('bonus').hidden = bonusPlayed;
   updateShell();
-  setScene('Laternenwacht', 'Am nächsten Morgen', true);
+  setScene('Jugendhaus', 'Sonntag · 10:18', true);
   playNotes([392, 494, 587, 784]);
   focus('chapter-title');
 }
@@ -607,7 +667,7 @@ function showEnding() {
 function start() {
   cleared = 0;
   bonusPlayed = false;
-  showChapter(0);
+  walkChapter(0);
 }
 
 byId('start').addEventListener('click', start);
@@ -619,7 +679,7 @@ byId('test').addEventListener('click', testSelection);
 byId('revise').addEventListener('click', revise);
 byId('proceed').addEventListener('click', () => {
   if (chapterIndex === 3) bonusPlayed = true;
-  if (chapterIndex === 0) showChapter(1);
+  if (chapterIndex === 0) walkChapter(1);
   else if (chapterIndex === 1) showTrial();
   else showEnding();
 });
@@ -628,7 +688,7 @@ byId('try-copy').addEventListener('click', simulateCopy);
 byId('try-close').addEventListener('click', closeTrialAccess);
 byId('try-remove').addEventListener('click', requestTrialRemoval);
 byId('trial-reset').addEventListener('click', resetTrial);
-byId('trial-next').addEventListener('click', () => showChapter(2));
+byId('trial-next').addEventListener('click', () => walkChapter(2));
 
 byId('restart').addEventListener('click', () => {
   if (chapterIndex === 0) start();
@@ -675,25 +735,366 @@ function playNotes(notes) {
     oscillator.stop(at + .35);
   });
 }
-const palettes = {
-  dusk: ['#142c32', '#376361', '#253e3c', '#21413c', '#112824'],
-  rain: ['#13282f', '#395d63', '#283e43', '#254444', '#172b2e'],
-  night: ['#111e29', '#254049', '#22353c', '#213b39', '#142724'],
-  dawn: ['#27515a', '#b37b5e', '#665952', '#334d45', '#19322b']
+const rooms = [
+  {
+    title: 'Vor der Party',
+    story: 'Nuri ist am Einladungsrechner. Schau dir das Formular an, bevor die Einladungen rausgehen.',
+    spawn: {x: 118, y: 501},
+    goal: {x: 373, y: 368, name: 'Nuri', label: 'Einladung', action: 'Formular prüfen', route: 'Zum Rechner laufen', hit: [252, 208, 480, 390]},
+    guide: {x: 632, y: 418, name: 'Mina'},
+    obstacle: [210, 265, 513, 333],
+    clue: 'Ich helfe dem Verein beim Datenschutz. Frag zuerst: Wozu braucht ihr die Angaben?'
+  },
+  {
+    title: 'Die Party läuft',
+    story: 'Eli hat an der Fotostation ein Gruppenfoto gemacht. Mit wem will die Gruppe es teilen?',
+    spawn: {x: 100, y: 517},
+    goal: {x: 614, y: 379, name: 'Eli', label: 'Fotostation', action: 'Foto ansehen', route: 'Zur Fotostation laufen', hit: [542, 220, 699, 394]},
+    guide: {x: 192, y: 385, name: 'Mina'},
+    obstacle: [530, 267, 697, 338],
+    clue: 'Bei einem Fotolink zählt, wer ihn öffnen kann. Frag nach, bevor du den Kreis größer machst.'
+  },
+  {
+    title: 'Nach der Party',
+    story: 'Im Büro stehen noch der Rechner und die Kasse. Hilf Nuri, die Dateien der Party aufzuräumen.',
+    spawn: {x: 137, y: 506},
+    goal: {x: 390, y: 363, name: 'Nuri', label: 'Dateien', action: 'Dateien prüfen', route: 'Zum Bürotisch laufen', hit: [267, 203, 509, 387]},
+    guide: {x: 620, y: 469, name: 'Mina'},
+    obstacle: [240, 256, 545, 326],
+    clue: 'Schau nach, wo Kopien liegen. Prüfe bei jeder Datei, welche Aufgabe sie noch erfüllt.'
+  }
+];
+
+const arrivalLines = [
+  'Hi! Klick am Rechner an, was wir für das Party-Update wirklich brauchen.',
+  'Hier ist das Gruppenfoto. Nuri möchte, dass es in unserer Gruppe bleibt.',
+  'Danke fürs Mithelfen. Welche Dateien brauchen wir morgen noch?'
+];
+const directions = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
+const keyDirections = {
+  ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+  a: 'left', d: 'right', w: 'up', s: 'down'
 };
-const gold = '#ffce80';
-const jade = '#b7dfca';
-const dark = '#142623';
+const keys = new Map();
+const pointers = new Map();
+const walkBounds = {left: 55, right: 705, top: 303, bottom: 542};
+const walkBackground = document.createElement('canvas');
+walkBackground.width = canvas.width;
+walkBackground.height = canvas.height;
+const backgroundContext = walkBackground.getContext('2d');
+const walker = {x: 0, y: 0, direction: 1, stride: 0};
+let walkFrame = 0;
+let lastFrame = 0;
+let waypoints = [];
+let arriving = null;
+let spokenWith = null;
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function showSpeech(speaker, line) {
+  const bubble = byId('speech');
+  const left = speaker.x > 450 ? 21 : speaker.x < 200 ? 3 : 9;
+  bubble.style.setProperty('--speech-left', left + '%');
+  bubble.style.setProperty('--speech-bottom', Math.max(22, (canvas.height - speaker.y + 69) / canvas.height * 100) + '%');
+  bubble.style.setProperty('--speech-tail', (speaker.x > 450 ? 84 : speaker.x < 200 ? 20 : 54) + '%');
+  byId('speech-name').textContent = speaker.name;
+  byId('speech-line').textContent = line;
+  bubble.hidden = false;
+}
+
+function stopWalking() {
+  cancelAnimationFrame(walkFrame);
+  walkFrame = 0;
+  keys.clear();
+  pointers.clear();
+  waypoints = [];
+  arriving = null;
+  spokenWith = null;
+}
+
+function walkChapter(index) {
+  stopWalking();
+  cancelAnimationFrame(animationId);
+  screen = 'walk';
+  chapterIndex = index;
+  const room = rooms[index];
+  const chapter = chapters[index];
+  selection = new Set(chapter.initial);
+  Object.assign(walker, room.spawn, {direction: 1, stride: 0});
+  byId('chapter').textContent = 'Kapitel ' + (index + 1) + ' von 3';
+  byId('chapter-title').textContent = room.title;
+  byId('story').textContent = room.story;
+  byId('result').hidden = true;
+  byId('result-actions').hidden = true;
+  byId('place').textContent = chapter.place;
+  byId('time').textContent = chapter.time;
+  updateShell();
+  cacheWalkScene();
+  refreshNearby();
+  paint(-1);
+  focus('chapter-title');
+  if (innerWidth <= 690) byId('scene-window').scrollIntoView({block: 'nearest'});
+}
+
+function nearestSpeaker() {
+  const room = rooms[chapterIndex];
+  const closest = distance(walker, room.goal) <= distance(walker, room.guide) ? room.goal : room.guide;
+  return distance(walker, closest) <= 65 ? closest : null;
+}
+
+function refreshNearby() {
+  const room = rooms[chapterIndex];
+  const target = nearestSpeaker();
+  const status = target === room.guide ? 'In der Nähe: Mina.' :
+    target ? 'In der Nähe: ' + target.label + '.' : 'Ziel: ' + room.goal.label + '.';
+  if (byId('walk-status').textContent !== status) byId('walk-status').textContent = status;
+
+  const label = target === room.guide ? 'Mit Mina sprechen' : target ? target.action : room.goal.route;
+  if (byId('interact').textContent !== label) byId('interact').textContent = label;
+  if (spokenWith && distance(walker, spokenWith) > 85) {
+    spokenWith = null;
+    byId('speech').hidden = true;
+  }
+}
+
+function canStand({x, y}) {
+  const [left, top, right, bottom] = rooms[chapterIndex].obstacle;
+  return x >= walkBounds.left && x <= walkBounds.right && y >= walkBounds.top && y <= walkBounds.bottom &&
+    !(x > left - 12 && x < right + 12 && y > top - 4 && y < bottom + 12);
+}
+
+function canWalkStraight(a, b) {
+  const steps = Math.ceil(distance(a, b) / 8);
+  for (let step = 1; step <= steps; step++) {
+    const t = step / steps;
+    if (!canStand({x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t})) return false;
+  }
+  return true;
+}
+
+function findRoute(target) {
+  if (canWalkStraight(walker, target)) return [target];
+
+  // The furniture is against one wall, so the center aisle connects the walkable areas.
+  const [left, , right] = rooms[chapterIndex].obstacle;
+  const aisle = 489;
+  const alternatives = [
+    [{x: walker.x, y: aisle}, {x: target.x, y: aisle}, target],
+    [{x: left - 22, y: walker.y}, {x: left - 22, y: aisle}, {x: target.x, y: aisle}, target],
+    [{x: right + 22, y: walker.y}, {x: right + 22, y: aisle}, {x: target.x, y: aisle}, target],
+    [{x: walker.x, y: aisle}, {x: left - 22, y: aisle}, {x: left - 22, y: target.y}, target],
+    [{x: walker.x, y: aisle}, {x: right + 22, y: aisle}, {x: right + 22, y: target.y}, target]
+  ];
+  return alternatives.find(route =>
+    route.every((point, index) => canWalkStraight(index ? route[index - 1] : walker, point))
+  ) || [];
+}
+
+function moveTo(point, speaker = null) {
+  if (speaker === rooms[chapterIndex].guide) {
+    point = {x: speaker.x - 45, y: speaker.y + 12};
+  }
+  keys.clear();
+  pointers.clear();
+  waypoints = findRoute(point);
+  arriving = waypoints.length ? speaker : null;
+  if (!waypoints.length) return;
+  if (reduced.matches && speaker) {
+    walker.x = point.x;
+    walker.y = point.y;
+    waypoints = [];
+    arriving = null;
+    refreshNearby();
+    paint(-1);
+    meet(speaker);
+    return;
+  }
+  beginWalkFrame();
+}
+
+function meet(target) {
+  if (screen !== 'walk') return;
+  const room = rooms[chapterIndex];
+  if (target === room.goal) showChapter(chapterIndex);
+  else {
+    spokenWith = target;
+    showSpeech(target, room.clue);
+    playNotes([392, 523]);
+  }
+}
+
+function interact() {
+  if (screen !== 'walk') return;
+  const target = nearestSpeaker();
+  if (target) {
+    stopWalking();
+    meet(target);
+  } else {
+    const goal = rooms[chapterIndex].goal;
+    moveTo(goal, goal);
+  }
+}
+
+function walkBy(dx, dy) {
+  if (!dx && !dy) return;
+  const x = walker.x;
+  const y = walker.y;
+  if (canStand({x: x + dx, y})) walker.x += dx;
+  if (canStand({x: walker.x, y: y + dy})) walker.y += dy;
+  if (dx) walker.direction = Math.sign(dx);
+  walker.stride += distance(walker, {x, y}) * .14;
+}
+
+function directVector() {
+  const held = new Set([...keys.values(), ...pointers.values()]);
+  let dx = 0;
+  let dy = 0;
+  for (const direction of held) {
+    dx += directions[direction][0];
+    dy += directions[direction][1];
+  }
+  const length = Math.hypot(dx, dy) || 1;
+  return [dx / length, dy / length];
+}
+
+function beginWalkFrame() {
+  if (walkFrame || screen !== 'walk') return;
+  lastFrame = performance.now();
+  walkFrame = requestAnimationFrame(walkTick);
+}
+
+function walkTick(now) {
+  walkFrame = 0;
+  if (screen !== 'walk') return;
+  const speed = 208 * Math.min(.035, (now - lastFrame) / 1000);
+  lastFrame = now;
+  const vector = directVector();
+  if (keys.size || pointers.size) {
+    walkBy(vector[0] * speed, vector[1] * speed);
+  } else if (waypoints.length) {
+    const point = waypoints[0];
+    const remaining = distance(walker, point);
+    if (remaining <= speed + .1) {
+      waypoints.shift();
+      if (remaining) {
+        walker.stride += remaining * .14;
+        walker.direction = Math.sign(point.x - walker.x) || walker.direction;
+      }
+      walker.x = point.x;
+      walker.y = point.y;
+    } else {
+      walkBy((point.x - walker.x) * speed / remaining, (point.y - walker.y) * speed / remaining);
+    }
+    if (!waypoints.length && arriving) {
+      const target = arriving;
+      arriving = null;
+      meet(target);
+      if (screen !== 'walk') return;
+    }
+  }
+  refreshNearby();
+  paint(-1);
+  if (keys.size || pointers.size || waypoints.length) walkFrame = requestAnimationFrame(walkTick);
+}
+
+function nudge(direction) {
+  waypoints = [];
+  arriving = null;
+  const [dx, dy] = directions[direction];
+  walkBy(dx * 11, dy * 11);
+  refreshNearby();
+  paint(-1);
+  beginWalkFrame();
+}
+
+document.addEventListener('keydown', event => {
+  if (screen !== 'walk' || event.altKey || event.ctrlKey || event.metaKey ||
+      (event.target instanceof Element && event.target.closest('header, footer, input, textarea, select, [contenteditable]'))) return;
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  const direction = keyDirections[key];
+  if (direction) {
+    event.preventDefault();
+    if (!keys.has(key)) {
+      keys.set(key, direction);
+      nudge(direction);
+    }
+  } else if (key === 'e') {
+    event.preventDefault();
+    if (!event.repeat) interact();
+  } else if (key === 'Escape' && spokenWith) {
+    spokenWith = null;
+    byId('speech').hidden = true;
+  }
+});
+document.addEventListener('keyup', event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+window.addEventListener('blur', () => { keys.clear(); pointers.clear(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    keys.clear();
+    pointers.clear();
+  }
+});
+
+document.querySelectorAll('[data-dir]').forEach(button => {
+  const direction = button.dataset.dir;
+  button.addEventListener('pointerdown', event => {
+    if (screen !== 'walk' || event.button !== 0) return;
+    button.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, direction);
+    nudge(direction);
+  });
+  const release = event => pointers.delete(event.pointerId);
+  button.addEventListener('pointerup', release);
+  button.addEventListener('pointercancel', release);
+  button.addEventListener('lostpointercapture', release);
+  button.addEventListener('click', event => {
+    if (screen === 'walk' && event.detail === 0) nudge(direction);
+  });
+});
+
+byId('interact').addEventListener('click', interact);
+byId('guide-walk').addEventListener('click', () => {
+  if (screen !== 'walk') return;
+  const guide = rooms[chapterIndex].guide;
+  byId('scene-window').scrollIntoView({block: 'nearest'});
+  if (distance(walker, guide) <= 65) meet(guide);
+  else moveTo(guide, guide);
+});
+
+canvas.addEventListener('click', event => {
+  if (screen !== 'walk') return;
+  const bounds = canvas.getBoundingClientRect();
+  const point = {
+    x: (event.clientX - bounds.left) * canvas.width / bounds.width,
+    y: (event.clientY - bounds.top) * canvas.height / bounds.height
+  };
+  const {goal, guide} = rooms[chapterIndex];
+  const [left, top, right, bottom] = goal.hit;
+  if (distance(point, {x: guide.x, y: guide.y - 20}) < 46) moveTo(guide, guide);
+  else if (point.x >= left && point.x <= right && point.y >= top && point.y <= bottom ||
+      distance(point, {x: goal.x, y: goal.y - 27}) < 56) moveTo(goal, goal);
+  else {
+    point.x = Math.min(walkBounds.right, Math.max(walkBounds.left, point.x));
+    point.y = Math.min(walkBounds.bottom, Math.max(walkBounds.top, point.y));
+    if (canStand(point)) moveTo(point);
+  }
+});
+
+const neon = '#ddfa8a';
+const cyan = '#a8e8ff';
+const edge = '#112440';
 
 function box(x, y, width, height, color) {
   ctx.fillStyle = color;
-  ctx.fillRect(x, y, width, height);
+  ctx.fillRect(Math.round(x), Math.round(y), width, height);
 }
 
 function polygon(points, color) {
   ctx.beginPath();
-  points.forEach(([x, y], index) => {
-    if (index === 0) ctx.moveTo(x, y);
+  points.forEach(([x, y], i) => {
+    if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   });
   ctx.closePath();
@@ -708,391 +1109,454 @@ function disk(x, y, radius, color) {
   ctx.fill();
 }
 
-function glow(x, y, size, color = '#ffba6270') {
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, size);
+function glow(x, y, radius, color) {
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
   gradient.addColorStop(0, color);
-  gradient.addColorStop(1, '#ffba6200');
-  box(x - size, y - size, size * 2, size * 2, gradient);
+  gradient.addColorStop(1, '#81adff00');
+  box(x - radius, y - radius, radius * 2, radius * 2, gradient);
 }
 
-function spark(x, y, size, color = gold) {
-  box(x - size, y - 1, size * 2 + 1, 3, color);
-  box(x - 1, y - size, 3, size * 2 + 1, color);
-  box(x - 2, y - 2, 5, 5, color);
+function textAt(value, x, y, size, color, align = 'left') {
+  ctx.font = '800 ' + size + 'px Consolas, monospace';
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(value, x, y);
 }
 
-function lamp(x, y, scale = 1) {
-  glow(x, y + 6, 43 * scale);
-  box(x - 7 * scale, y - 6 * scale, 14 * scale, 4 * scale, '#572c23');
-  box(x - 10 * scale, y - 2 * scale, 20 * scale, 17 * scale, '#bb653e');
-  box(x - 7 * scale, y, 14 * scale, 13 * scale, gold);
-  box(x - 2 * scale, y, 5 * scale, 12 * scale, '#fff0bd');
-  box(x - 8 * scale, y + 13 * scale, 16 * scale, 3 * scale, '#713b2b');
+function pixelStar(x, y, color, size = 8) {
+  box(x - size, y - 2, size * 2, 4, color);
+  box(x - 2, y - size, 4, size * 2, color);
+  box(x - 3, y - 3, 6, 6, color);
 }
 
-function pine(x, y, size, color) {
-  box(x - 2, y - size * .25, 4, size * .28, color);
-  for (let tier = 0; tier < 3; tier++) {
-    const top = y - size + tier * size * .23;
-    const spread = size * (.19 + tier * .067);
-    polygon([[x, top], [x + spread, top + size * .45], [x - spread, top + size * .45]], color);
-  }
+function panel(x, y, w, h, face, rim = '#819abe') {
+  box(x + 6, y + 8, w, h, '#101f3e99');
+  box(x, y, w, h, edge);
+  box(x + 3, y + 3, w - 6, h - 6, rim);
+  box(x + 6, y + 6, w - 12, h - 12, face);
 }
 
-function building(x, y, width, height, palette, lit = true) {
-  const [wall, side, roof] = palette;
-  box(x, y - height, width, height, wall);
-  box(x + width * .74, y - height, width * .26, height, side);
-  polygon([[x - 10, y - height + 5], [x + width * .51, y - height - width * .38], [x + width + 10, y - height + 5]], roof);
-  box(x - 10, y - height + 4, width + 20, 5, '#181e23');
-  for (let i = 0; i < 2; i++) {
-    const wx = x + width * (.2 + i * .29);
-    const wy = y - height * .63;
-    box(wx - 2, wy - 2, width * .13 + 4, width * .18 + 4, '#24312d');
-    box(wx, wy, width * .13, width * .18, lit ? '#d38d54' : '#283b37');
-    if (lit) box(wx + width * .055, wy, 2, width * .18, '#7b533e');
-  }
-  box(x + width * .57, y - height * .33, width * .16, height * .33, '#25332d');
-}
-
-function tower(x, y, scale, lit) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  box(-37, -158, 74, 158, '#385149');
-  box(11, -158, 26, 158, '#263d39');
-  box(-38, -154, 76, 8, '#172b2b');
-  box(-38, -96, 76, 7, '#2b413b');
-  polygon([[-50, -158], [-28, -176], [-16, -196], [0, -235], [16, -196], [28, -176], [50, -158]], '#182f33');
-  polygon([[-43, -162], [-27, -178], [0, -230], [-13, -183], [-20, -162]], '#516860');
-  box(-45, -158, 90, 6, '#142729');
-  box(-5, -246, 10, 4, '#514f3c');
-  box(-2, -252, 4, 17, '#514f3c');
-  box(-12, -136, 24, 35, '#182b29');
-  box(-7, -131, 14, 25, lit ? gold : '#344c42');
-  box(-1, -131, 2, 25, '#795841');
-  if (lit) glow(0, -119, 62);
-  polygon([[-17, 0], [-17, -31], [-10, -43], [10, -43], [17, -31], [17, 0]], '#142724');
-  ctx.restore();
-}
-
-function grass(x, y, color, size) {
-  box(x + 2, y - size * .55, 2, size * .55, color);
-  box(x - 2, y - size * .34, 3, 2, color);
-  box(x + 5, y - size * .74, 2, 3, color);
-}
-
-function landscape(mode) {
-  const colors = palettes[mode];
-  const sky = ctx.createLinearGradient(0, 0, 0, 438);
-  sky.addColorStop(0, colors[0]);
-  sky.addColorStop(1, colors[1]);
-  box(0, 0, 760, 580, sky);
-  if (mode === 'dawn') {
-    glow(529, 125, 172, '#ffbb7a82');
-    disk(529, 125, 55, '#f2b77e');
-    box(478, 145, 105, 4, '#edaa75');
-    box(486, 156, 87, 4, '#edaa75');
-  } else {
-    glow(544, 126, 117, '#e1de9d38');
-    disk(544, 126, 47, '#dedb9c');
-    disk(555, 116, 42, mode === 'rain' ? '#244049' : '#25454a');
-    for (let i = 0; i < 42; i++) {
-      const x = (19 + i * 139) % 739;
-      const y = (17 + i * 53) % 233;
-      if (x > 493 && x < 608 && y > 62 && y < 179) continue;
-      if (i % 7 === 0) spark(x, y, 3, '#d7e6a8cc');
-      else box(x, y, i % 4 === 0 ? 3 : 2, 2, i % 3 ? '#bed0ac8d' : '#dfe3b8');
+function roomBase(style) {
+  const palette = [
+    ['#6488b1', '#375f88', '#3d587d', '#2d476d', '#274265'],
+    ['#324888', '#20366b', '#273055', '#242b51', '#1d274b'],
+    ['#90aab9', '#54788d', '#51697a', '#465f71', '#3b5366']
+  ][style];
+  const [wall, shadow, floor, floorAlt, groove] = palette;
+  box(0, 0, 760, 580, shadow);
+  box(28, 16, 704, 241, wall);
+  box(28, 16, 704, 12, '#a3c4d48f');
+  for (let x = 33; x < 722; x += 53) box(x, 30, 2, 216, '#192c5133');
+  box(28, 242, 704, 19, '#122849');
+  box(28, 242, 704, 4, '#a8c9ef9c');
+  box(28, 261, 704, 285, floor);
+  for (let row = 0; row < 7; row++) {
+    for (let col = 0; col < 15; col++) {
+      const x = 28 + col * 47;
+      const y = 262 + row * 40;
+      box(x, y, 46, 39, (col + row) % 4 === 0 ? floorAlt : floor);
+      box(x, y + 38, 47, 2, groove);
+      box(x + 45, y, 2, 39, groove);
     }
   }
-  for (let i = 0; i < 17; i++) {
-    const x = (i * 193) % 790 - 30;
-    const y = 110 + (i * 79) % 205;
-    box(x, y, 36 + i % 5 * 13, 3, '#b8ccaa1b');
-    box(x + 18, y + 5, 44 + i % 4 * 12, 2, '#c2d8af20');
-  }
-  polygon([[0, 309], [110, 233], [158, 257], [222, 186], [288, 238], [362, 209], [423, 248], [506, 226], [587, 268], [647, 204], [760, 269], [760, 580], [0, 580]], colors[2]);
-  polygon([[0, 317], [83, 293], [165, 316], [247, 264], [328, 313], [410, 281], [515, 331], [610, 278], [680, 291], [760, 262], [760, 580], [0, 580]], colors[3]);
-  for (let i = 0; i < 67; i++) {
-    const x = i * 12;
-    const y = 325 + (i * 19) % 45 + Math.sin(i * .15) * 11;
-    pine(x, y, 14 + (i * 13) % 43, i % 4 === 0 ? '#466357' : colors[4]);
-  }
-  polygon([[0, 355], [148, 340], [254, 367], [340, 349], [446, 362], [552, 347], [656, 369], [760, 347], [760, 580], [0, 580]], '#284640');
-  polygon([[0, 395], [108, 388], [197, 401], [310, 384], [379, 411], [492, 393], [611, 405], [760, 383], [760, 580], [0, 580]], '#203832');
-  for (let i = 0; i < 85; i++) {
-    const x = (15 + i * 93) % 758;
-    const y = 389 + (i * 67) % 188;
-    grass(x, y, i % 7 === 0 ? '#c29c58' : i % 3 === 0 ? '#4d6c57' : '#304e41', 4 + i % 5 * 2);
-  }
-  polygon([[167, 580], [256, 514], [390, 458], [456, 408], [438, 374], [459, 376], [481, 409], [420, 465], [332, 521], [301, 580]], '#596252');
-  polygon([[207, 580], [281, 518], [408, 458], [467, 410], [452, 381], [475, 409], [415, 463], [329, 521], [272, 580]], '#6d6c56');
-  for (let i = 0; i < 22; i++) {
-    const y = 415 + i * 7;
-    const x = 462 - i * 9 - i % 3 * (4 + i);
-    box(x, y, 3 + i % 4 * 3, 2, i % 2 ? '#a99973' : '#3d5148');
-  }
+  box(16, 260, 12, 290, '#142849');
+  box(732, 260, 12, 290, '#142849');
+  box(28, 546, 704, 10, '#a4bfda');
+  box(28, 555, 704, 12, '#234477');
+  box(0, 570, 760, 10, '#0f2542');
 }
 
-function mage(x, y, scale) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  box(-21, -2, 55, 5, '#10241e77');
-  polygon([[-21, -5], [-11, -35], [6, -40], [16, -21], [23, -4], [6, -1]], '#121f23');
-  polygon([[-17, -6], [-8, -34], [2, -37], [12, -20], [15, -5], [3, -9], [-4, -4]], '#34685e');
-  polygon([[-15, -8], [-9, -32], [-1, -34], [-4, -14], [-1, -8]], '#639183');
-  box(-9, -35, 18, 5, '#d89952');
-  box(-5, -30, 3, 6, '#d89952');
-  box(-3, -5, 8, 6, '#111e21');
-  box(11, -5, 7, 6, '#111e21');
-  box(-6, -51, 15, 15, '#cf9a67');
-  box(4, -43, 6, 4, '#e1ae77');
-  box(4, -47, 3, 3, '#28312b');
-  polygon([[-25, -51], [-17, -56], [-10, -58], [-3, -76], [3, -81], [8, -68], [14, -58], [25, -53], [22, -50], [-18, -48]], '#172927');
-  polygon([[-20, -52], [-7, -57], [1, -75], [6, -64], [12, -55], [19, -53]], '#4b8274');
-  box(-8, -56, 22, 4, '#c38a53');
-  box(24, -45, 3, 42, '#bc8753');
-  box(19, -23, 7, 4, '#e0ab72');
-  glow(25, -45, 29);
-  spark(25, -45, 7);
-  ctx.restore();
-}
-
-function paper(x, y, scale, active = true) {
-  const face = active ? '#f5d69c' : '#678078';
-  box(x - 11 * scale, y - 14 * scale, 22 * scale, 27 * scale, '#152822');
-  polygon([[x - 9 * scale, y - 12 * scale], [x + 4 * scale, y - 12 * scale], [x + 9 * scale, y - 7 * scale], [x + 9 * scale, y + 11 * scale], [x - 9 * scale, y + 11 * scale]], face);
-  box(x - 5 * scale, y - 4 * scale, 10 * scale, 2 * scale, '#6d624a');
-  box(x - 5 * scale, y + 2 * scale, 7 * scale, 2 * scale, '#6d624a');
-}
-
-function person(x, y, scale, color) {
-  box(x - 3 * scale, y - 18 * scale, 6 * scale, 6 * scale, color);
-  box(x - 5 * scale, y - 11 * scale, 10 * scale, 8 * scale, color);
-  box(x - 3 * scale, y - 4 * scale, 2 * scale, 5 * scale, color);
-  box(x + 1 * scale, y - 4 * scale, 2 * scale, 5 * scale, color);
-}
-
-function market() {
-  building(76, 400, 98, 102, ['#566558', '#364a41', '#233338']);
-  building(586, 381, 80, 83, ['#596250', '#414d40', '#283535']);
-  tower(572, 384, .79, true);
-  ctx.save();
-  ctx.translate(363, 442);
-  polygon([[-157, -115], [-112, -156], [118, -156], [156, -115]], '#a47550');
-  for (let i = 0; i < 7; i++) {
-    const x = -112 + i * 32;
-    const bottom = -155 + i * 44;
-    polygon([[x, -156], [x + 16, -156], [bottom + 24, -115], [bottom, -115]], '#d8a76a');
-  }
-  box(-156, -115, 313, 15, '#674637');
-  for (let i = 0; i < 13; i++) box(-154 + i * 24, -111, 12, 7, '#aa7954');
-  box(-137, -101, 9, 100, '#7c614a');
-  box(128, -101, 9, 100, '#7c614a');
-  box(-125, -27, 247, 22, '#545748');
-  box(-130, -30, 257, 6, '#a99572');
-  box(-111, -18, 223, 4, '#333d34');
-  lamp(-132, -76, .9);
-  lamp(132, -76, .9);
-  const fields = chapters[0].options.map(option => option[0]);
-  fields.forEach((value, index) => {
-    const active = selection.has(value);
-    paper(-88 + 44 * index, active ? -52 : -46, 1.4, active);
-    if (!active) box(-102 + 44 * index, -46, 26, 3, '#a7b6a3');
-  });
-  ctx.restore();
-  mage(207, 506, 1.29);
-}
-
-function festival() {
-  building(142, 390, 83, 90, ['#506556', '#374c43', '#233138']);
-  building(238, 393, 95, 106, ['#5b6353', '#3e5048', '#282f34']);
-  building(501, 390, 90, 97, ['#5f6051', '#424c43', '#222f34']);
-  building(610, 397, 79, 81, ['#4b6155', '#354a43', '#243439']);
-  tower(405, 395, 1.12, true);
-  ctx.strokeStyle = '#637765';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(122, 329);
-  ctx.quadraticCurveTo(382, 420, 638, 318);
-  ctx.stroke();
-  for (let i = 0; i < 8; i++) {
-    const t = i / 7;
-    lamp(122 + 516 * t, 329 * (1 - t) ** 2 + 840 * t * (1 - t) + 318 * t ** 2, .79);
-  }
-}
-
-function photoScene() {
-  festival();
-  ctx.save();
-  ctx.translate(382, 459);
-  box(-57, -75, 114, 81, '#101e1c');
-  box(-51, -69, 102, 69, '#cda77a');
-  box(-44, -62, 88, 52, '#4b6f65');
-  disk(23, -49, 8, '#e7ca8a');
-  for (let i = 0; i < 4; i++) person(-28 + i * 18, -21, 1.2, ['#eac88c', '#c89063', '#e3b87c', '#a8d1b3'][i]);
-  ctx.restore();
-  const choice = photoChoice();
-  const count = {private: 2, group: 4, link: 6, public: 10}[choice] || 0;
-  const colors = choice === 'public' || choice === 'link' ? gold : jade;
-  for (let i = 0; i < count; i++) {
-    const x = 216 + i * 32;
-    const y = 508 + Math.abs(i - 4.5) * 5;
-    disk(x, y - 10, 13, '#112622');
-    person(x, y - 3, .92, colors);
-  }
-  mage(117, 521, 1.24);
-}
-
-function trialScene() {
-  festival();
-  ctx.save();
-  ctx.translate(0, 26);
-  box(124, 219, 512, 231, '#152925');
-  box(130, 225, 500, 219, '#2b4139');
-  box(135, 230, 490, 209, '#182e29');
-
-  const source = trial.open ? jade : '#75877e';
-  const copy = trial.copy === 'saved';
-  for (let x = 278; x < 475; x += 16) box(x, 324, 8, 3, trial.open ? '#7ea793' : '#596960');
-  if (trial.open) polygon([[476, 319], [485, 325], [476, 331]], jade);
-
-  box(158, 264, 116, 121, '#0f201d');
-  box(165, 271, 102, 107, '#c19e71');
-  box(172, 278, 88, 85, trial.open ? '#4b6f65' : '#42544d');
-  if (trial.open) {
-    disk(234, 295, 9, gold);
-    for (let i = 0; i < 4; i++) person(188 + i * 19, 332, 1.1, gold);
+function windowView(x, y, w, h, morning) {
+  panel(x, y, w, h, morning ? '#a2cde1' : '#1c3e70');
+  const sky = morning ? '#79a7c3' : '#2a5a92';
+  box(x + 9, y + 8, w - 18, h / 2, sky);
+  if (morning) {
+    disk(x + w * .67, y + 45, 28, '#ffe0a2');
   } else {
-    box(204, 306, 24, 21, source);
-    box(209, 297, 14, 11, source);
-    box(213, 302, 6, 9, '#42544d');
-    box(214, 313, 4, 8, '#42544d');
+    disk(x + w * .73, y + 36, 16, '#ffd9a2');
+    disk(x + w * .77, y + 33, 14, sky);
+    for (let i = 0; i < 13; i++) box(x + 14 + i * (w - 30) / 13, y + 12 + i * 19 % 51, 2, 2, cyan);
   }
+  for (let i = 0; i < 9; i++) {
+    const bx = x + 7 + i * (w - 14) / 9;
+    const bh = 16 + i * 23 % 48;
+    const bw = (w - 15) / 9;
+    box(bx, y + h - bh - 8, bw, bh, morning ? '#597d9e' : '#132c52');
+    if (!morning) box(bx + bw * .5, y + h - bh + 1, 4, 6, i % 2 ? '#f5cb91' : '#91c5e1');
+  }
+  box(x + w / 2 - 3, y + 4, 6, h - 8, '#b7c9df');
+  box(x + 4, y + h * .55, w - 8, 5, '#a1b6d2');
+  box(x - 4, y + h, w + 8, 8, '#b7cbe3');
+}
 
-  box(488, 254, 89, 143, '#0e211e');
-  box(493, 260, 79, 131, '#829b8c');
-  box(499, 267, 67, 117, '#274238');
-  box(520, 378, 25, 2, '#829b8c');
-  if (copy) {
-    glow(533, 322, 75, '#ffb96850');
-    box(505, 296, 55, 53, '#bca177');
-    box(509, 300, 47, 42, '#4b6f65');
-    disk(543, 309, 6, gold);
-    for (let i = 0; i < 4; i++) person(516 + i * 11, 330, .66, gold);
-  } else if (trial.copy === 'removed') {
-    polygon([[519, 324], [522, 320], [530, 328], [546, 312], [550, 316], [530, 335]], jade);
+function sticker(x, y, label, fill) {
+  box(x + 2, y + 3, 94, 30, '#1b2b4c88');
+  box(x, y, 94, 30, fill);
+  box(x, y, 94, 3, '#eef7ff7c');
+  textAt(label, x + 47, y + 21, 14, '#193256', 'center');
+}
+
+function fern(x, y) {
+  box(x - 16, y, 31, 23, '#263a60');
+  box(x - 12, y + 3, 24, 18, '#6884a2');
+  for (let i = 0; i < 4; i++) {
+    const spread = 12 + i * 4;
+    polygon([[x, y + 5], [x - spread, y - 13 - i * 8], [x - spread + 10, y - 17 - i * 8],
+      [x + 2, y - 8]], i % 2 ? '#9aeb9d' : '#5fbd99');
+    polygon([[x, y + 5], [x + spread, y - 21 - i * 9], [x + spread - 9, y - 24 - i * 9],
+      [x - 3, y - 8]], i % 2 ? '#77d79e' : '#429c86');
+  }
+}
+
+function couch(x, y, color, seat) {
+  box(x + 5, y + 10, 168, 72, '#162d4d8c');
+  panel(x, y, 163, 72, color, '#536d96');
+  box(x + 12, y + 30, 138, 29, seat);
+  box(x + 11, y + 28, 140, 3, '#a5bceb80');
+  box(x + 80, y + 30, 3, 29, '#18375a89');
+  box(x + 4, y + 28, 12, 31, color);
+  box(x + 147, y + 28, 12, 31, color);
+}
+
+function speakers(x, y, h = 146) {
+  panel(x, y, 82, h, '#16284b', '#6882a9');
+  for (const center of [y + h * .3, y + h * .73]) {
+    const radius = h / 6;
+    disk(x + 41, center, radius, '#090f23');
+    disk(x + 41, center, radius - 5, '#4d79a2');
+    disk(x + 41, center, radius - 10, '#233c62');
+    disk(x + 42, center - 3, 5, '#82abd2');
+  }
+  box(x + 35, y + h - 12, 12, 3, neon);
+}
+
+function paper(x, y, active, color = '#d7eafb') {
+  box(x - 14, y - 17, 28, 34, '#152945');
+  box(x - 11, y - 14, 22, 28, active ? color : '#68809b');
+  box(x - 7, y - 6, 14, 2, '#4a6584');
+  box(x - 7, y, 11, 2, '#4a6584');
+  box(x - 7, y + 6, 14, 2, '#4a6584');
+}
+
+function crt(x, y, w, h, label, accent = cyan) {
+  panel(x, y, w, h, '#bfd3e6', '#7895b6');
+  box(x + 13, y + 12, w - 26, h - 26, '#132949');
+  box(x + 17, y + 16, w - 34, h - 33, '#225681');
+  box(x + 17, y + 16, w - 34, 11, '#92b8e3');
+  box(x + w - 26, y + h - 12, 7, 3, neon);
+  if (label) textAt(label, x + w / 2, y + h * .63, Math.min(20, w / 8), accent, 'center');
+}
+
+function desk(x, y, w, h) {
+  panel(x, y, w, h, '#b5cbe0', '#748fb1');
+  box(x + 6, y + h - 14, w - 12, 11, '#586f95');
+  box(x + 12, y + h - 2, 12, 13, '#234064');
+  box(x + w - 25, y + h - 2, 12, 13, '#234064');
+}
+
+function personIcon(x, y, scale, color) {
+  box(x - 4 * scale, y - 17 * scale, 8 * scale, 7 * scale, color);
+  box(x - 6 * scale, y - 9 * scale, 12 * scale, 8 * scale, color);
+  box(x - 4 * scale, y, 3 * scale, 4 * scale, color);
+  box(x + 1 * scale, y, 3 * scale, 4 * scale, color);
+}
+
+function photo(x, y, w, h, visible = true) {
+  panel(x, y, w, h, '#e1eaef', '#709abf');
+  box(x + 9, y + 9, w - 18, h - 25, visible ? '#456c92' : '#294960');
+  if (visible) {
+    disk(x + w * .76, y + h * .30, Math.max(4, w / 14), '#fdd18c');
+    for (let i = 0; i < 4; i++) personIcon(x + w * (.20 + i * .19), y + h * .65, w / 88, ['#ebdbb0', '#ddfa8a', '#ec9fc5', '#ace1ff'][i]);
   } else {
-    box(516, 313, 34, 24, '#627d6e');
-    box(519, 316, 28, 18, '#274238');
+    const cx = x + w / 2;
+    const cy = y + h / 2 - 3;
+    box(cx - 10, cy - 5, 20, 17, '#a3c3db');
+    box(cx - 5, cy - 12, 10, 9, '#a3c3db');
+    box(cx - 2, cy - 8, 4, 7, '#294960');
   }
+}
 
-  if (trial.checked) {
-    const x = 375;
-    disk(x, 325, 29, '#243a33');
-    person(x, 337, 1.2, '#b0bdb0');
-    box(x - 20, 323, 40, 4, '#eab779');
-  }
-
-  ctx.font = '700 18px system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = source;
-  ctx.fillText('Original', 216, 420);
-  ctx.fillStyle = copy ? gold : jade;
-  ctx.fillText('Elis Gerät', 533, 420);
+function avatar(x, y, {shirt, hair, skin, direction = 1, stride = 0, scale = 1.22}) {
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  ctx.scale(scale * direction, scale);
+  const step = reduced.matches ? 0 : Math.round(Math.sin(stride) * 3);
+  const bob = Math.abs(step) > 1 ? -1 : 0;
+  box(-13, 0, 26, 4, '#0d213f88');
+  box(-10, -13 + step, 8, 14, '#172746');
+  box(3, -13 - step, 8, 14, '#192d54');
+  box(-12, -3 + step, 10, 4, '#d7e9ef');
+  box(3, -3 - step, 10, 4, '#d7e9ef');
+  box(-12, -35 + bob, 24, 23, '#172d50');
+  box(-10, -34 + bob, 20, 20, shirt);
+  box(-6, -33 + bob, 3, 14, '#f4f9ff8a');
+  box(9, -28 + bob, 5, 12, skin);
+  box(-13, -29 + bob, 4, 11, skin);
+  box(-11, -56 + bob, 22, 20, edge);
+  box(-9, -54 + bob, 18, 19, skin);
+  box(-10, -57 + bob, 22, 9, hair);
+  box(-11, -52 + bob, 6, 9, hair);
+  box(5, -46 + bob, 3, 4, '#1c2a43');
+  box(11, -46 + bob, 3, 4, skin);
   ctx.restore();
 }
 
-function archive() {
-  building(83, 401, 134, 101, ['#6b6d59', '#424f43', '#343b3c']);
-  tower(568, 387, .8, true);
-  ctx.save();
-  ctx.translate(397, 435);
-  box(-187, -168, 374, 179, '#42443a');
-  box(111, -168, 76, 179, '#333b35');
-  polygon([[-204, -167], [-128, -226], [125, -226], [203, -167]], '#2b3e40');
-  polygon([[-197, -171], [-127, -220], [123, -220], [195, -171]], '#586159');
-  box(-205, -170, 408, 8, '#273833');
-  box(-167, -145, 335, 130, '#192e29');
-  for (let i = 0; i < 4; i++) box(-169 + i * 110, -149, 7, 141, '#877657');
-  box(-168, -56, 337, 9, '#877657');
-  box(-168, -16, 337, 8, '#877657');
-  for (let i = 0; i < 3; i++) {
-    const value = chapters[2].options[i][0];
-    const deleting = selection.has(value);
-    const x = -110 + i * 110;
-    if (!deleting) {
-      glow(x, -96, 51, value === 'receipt' ? '#ffba625c' : '#ffd58746');
-      paper(x, -91, 2);
-      if (value === 'copy') paper(x + 9, -84, 1.5);
-      if (value === 'receipt') {
-        box(x + 9, -80, 14, 11, '#1e4d44');
-        box(x + 12, -85, 8, 5, jade);
-        box(x + 14, -83, 4, 3, '#1e4d44');
+const crew = {
+  Nuri: {shirt: '#f294b4', hair: '#273458', skin: '#bd805e'},
+  Eli: {shirt: '#98e4c5', hair: '#926044', skin: '#e4ac83'},
+  Mina: {shirt: '#7fa7ec', hair: '#32294c', skin: '#dca877', direction: -1},
+  Du: {shirt: '#d9f58a', hair: '#775646', skin: '#f0be94'}
+};
+
+function bannerFlag(x, y, words, color = cyan) {
+  box(x, y, 148, 29, '#213e6f');
+  box(x, y, 148, 2, '#afccec');
+  textAt(words, x + 74, y + 19, 15, color, 'center');
+}
+
+function chillScene(showOptions) {
+  roomBase(0);
+  windowView(60, 43, 185, 143, false);
+  windowView(544, 43, 156, 142, false);
+  panel(280, 43, 220, 93, '#36557d');
+  sticker(297, 59, 'SAMSTAG', '#d2f47d');
+  sticker(388, 92, '19:00', '#f9a4c4');
+  for (let i = 0; i < 5; i++) box(290 + i * 39, 151 + i % 2 * 11, 14, 3, '#b6d2ee');
+  couch(59, 203, '#7477a9', '#8ba5c5');
+  fern(680, 284);
+  desk(210, 264, 303, 65);
+  crt(272, 198, 185, 100, showOptions ? 'EINLADUNG' : '');
+  box(319, 304, 92, 12, '#7599bc');
+  box(324, 302, 81, 10, '#e0edfa');
+  box(476, 294, 16, 19, '#294567');
+  box(480, 298, 8, 4, neon);
+  box(82, 426, 123, 61, '#2a486b');
+  for (let i = 0; i < 7; i++) box(88 + i * 16, 427, 9, 3, '#94bde5');
+  if (showOptions) {
+    ['mail', 'name', 'birth', 'address', 'phone'].forEach((value, i) => {
+      paper(273 + i * 42, 396, selection.has(value), selection.has(value) ? '#dafa88' : '#68809b');
+    });
+  }
+}
+
+function partyScene(showOptions) {
+  roomBase(1);
+  panel(84, 48, 448, 96, '#233a6f', '#648bb4');
+  textAt('HAUSPARTY', 308, 110, 39, '#d9ff91', 'center');
+  speakers(62, 149, 138);
+  speakers(459, 149, 139);
+  panel(191, 157, 224, 103, '#b1c5df');
+  panel(203, 164, 87, 67, '#516c93');
+  panel(315, 164, 87, 67, '#516c93');
+  disk(247, 195, 23, '#233c65');
+  disk(357, 195, 23, '#233c65');
+  disk(247, 195, 7, '#f3a5c4');
+  disk(357, 195, 7, '#dbfa82');
+  for (let i = 0; i < 7; i++) box(225 + i * 24, 242, 10, 4, i % 2 ? neon : cyan);
+  const dance = ['#48669b', '#395485', '#794f88', '#46688c', '#446d86'];
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 8; col++) {
+      const x = 111 + col * 49;
+      const y = 337 + row * 42;
+      box(x, y, 46, 39, dance[(col * 2 + row * 3) % dance.length]);
+      box(x + 2, y + 2, 42, 2, '#a7c5e567');
+    }
+  }
+  for (const [x, c] of [[137,'#87aaff'],[255,'#f993c4'],[420,'#a4e0ff']]) {
+    polygon([[x, 18], [x + 14, 18], [x + 118, 421], [x - 62, 421]], c + '13');
+    pixelStar(x + 7, 35, c, 8);
+  }
+  for (let i = 0; i < 4; i++) personIcon(259 + (i % 2) * 149 + i * 6, 363 + Math.floor(i / 2) * 115, 1.25, ['#eea1ce','#b4c3f1','#9ee3c9','#fbcc9b'][i]);
+  bannerFlag(555, 70, 'FOTOSTATION');
+  desk(530, 267, 168, 61);
+  photo(559, 185, 113, 111);
+  if (showOptions) {
+    const sharing = photoChoice();
+    const count = {private: 2, group: 4, link: 6, public: 10}[sharing] || 0;
+    for (let i = 0; i < count; i++) {
+      personIcon(546 + i % 5 * 36, 418 + Math.floor(i / 5) * 31, .82,
+        sharing === 'public' || sharing === 'link' ? '#fbb0d0' : cyan);
+    }
+  }
+}
+
+function officeScene(showOptions) {
+  roomBase(2);
+  windowView(251, 39, 247, 129, true);
+  panel(61, 58, 117, 204, '#769caf');
+  for (let y = 73; y < 244; y += 42) {
+    box(73, y, 92, 34, '#c2d7e0');
+    box(107, y + 14, 21, 4, '#3c6179');
+  }
+  panel(592, 59, 96, 188, '#7594a6');
+  for (let y = 72; y < 238; y += 32) {
+    box(606, y, 67, 25, '#a8c3d2');
+    box(628, y + 10, 21, 3, '#4c6c88');
+  }
+  box(181, 286, 21, 23, '#233e58');
+  paper(190, 273, true, '#f1ccac');
+  desk(240, 256, 305, 62);
+  crt(332, 185, 141, 93, 'DATEIEN');
+  box(279, 276, 43, 14, '#7794b3');
+  box(490, 269, 31, 20, '#587b94');
+  box(495, 271, 20, 5, '#d6e5ec');
+  if (showOptions) {
+    ['list', 'copy', 'receipt'].forEach((value, i) => {
+      const x = 326 + i * 68;
+      if (selection.has(value)) {
+        box(x - 13, 377, 26, 3, '#eeb5bb');
+        box(x - 2, 366, 3, 25, '#eeb5bb');
+      } else {
+        paper(x, 377, true, i === 2 ? neon : cyan);
       }
-    } else {
-      for (let j = 0; j < 5; j++) spark(x - 17 + (j * 17) % 40, -109 + (j * 13) % 36, j % 3 + 2, '#c2d9b8');
-    }
+    });
   }
-  lamp(-165, -130, .67);
-  lamp(166, -130, .67);
-  ctx.restore();
-  mage(151, 509, 1.21);
+  fern(683, 279);
+}
+
+function mainRoom(index, showOptions = false) {
+  if (index === 0) chillScene(showOptions);
+  else if (index === 1) partyScene(showOptions);
+  else officeScene(showOptions);
+}
+
+function cacheWalkScene() {
+  if (!backgroundContext || !mainContext) return;
+  ctx = backgroundContext;
+  mainRoom(chapterIndex);
+  ctx = mainContext;
+}
+
+function goalMarker(target, nearby) {
+  const y = target.y - 85;
+  const color = nearby ? '#efffaa' : neon;
+  const x = target.x;
+  polygon([[x, y - 13], [x + 13, y], [x, y + 13], [x - 13, y]], '#11234a');
+  polygon([[x, y - 9], [x + 9, y], [x, y + 9], [x - 9, y]], color);
+  const w = target.label.length * 9 + 24;
+  box(x - w / 2, y - 41, w, 23, '#142c52');
+  textAt(target.label, x, y - 24, 15, color, 'center');
+}
+
+function drawWalk() {
+  if (backgroundContext) ctx.drawImage(walkBackground, 0, 0);
+  else mainRoom(chapterIndex);
+  const room = rooms[chapterIndex];
+  const near = nearestSpeaker();
+  const subjects = [
+    { ...room.goal, x: room.goal.x - 39, role: room.goal.name },
+    {...room.guide, role: 'Mina'},
+    {...walker, role: 'Du'}
+  ].sort((a, b) => a.y - b.y);
+  for (const person of subjects) {
+    if (person.role === 'Du') {
+      avatar(person.x, person.y, {...crew.Du, direction: walker.direction, stride: keys.size || pointers.size || waypoints.length ? walker.stride : 0});
+      textAt('DU', person.x, person.y + 21, 14, neon, 'center');
+    } else avatar(person.x, person.y, crew[person.role]);
+  }
+  const guide = room.guide;
+  textAt('MINA', guide.x, guide.y - 76, 15, cyan, 'center');
+  goalMarker(room.goal, near === room.goal);
 }
 
 function cover() {
-  festival();
-  pine(49, 486, 148, '#152e29');
-  pine(717, 494, 126, '#16302a');
-  pine(687, 516, 77, '#213e34');
-  mage(259, 514, 1.8);
-  lamp(487, 463, 1.07);
-  lamp(351, 490, .88);
-  lamp(544, 433, .63);
-  const fireflies = [[168, 473], [204, 417], [268, 343], [316, 411], [354, 442], [453, 451], [513, 400], [633, 454], [585, 512], [325, 544], [478, 523]];
-  fireflies.forEach(([x,y], index) => {
-    glow(x, y, 13, '#ffe3965b');
-    spark(x, y, index % 3 ? 2 : 4);
-  });
+  partyScene(false);
+  box(0, 0, 760, 580, '#19214a48');
+  for (const [x, y, c] of [[104, 170, cyan], [664, 431, '#f8a5d7'], [655, 134, neon], [114, 450, neon]]) {
+    glow(x, y, 58, c + '55');
+    pixelStar(x, y, c, 20);
+  }
+  panel(158, 133, 444, 311, '#d7e5f6', '#8198c3');
+  box(164, 139, 432, 40, '#345d9b');
+  box(164, 139, 432, 8, '#5d8dcc');
+  textAt('Einladung.txt', 182, 166, 18, '#f5faff');
+  for (let i = 0; i < 3; i++) box(516 + i * 23, 149, 15, 15, '#c9dcf4');
+  box(185, 199, 390, 212, '#eff7ff');
+  box(209, 229, 103, 66, '#c8e28c');
+  polygon([[210, 228], [261, 267], [312, 228]], '#edffb3');
+  polygon([[210, 293], [263, 260], [312, 293]], '#bad978');
+  textAt('HAUSPARTY', 337, 254, 28, '#163863');
+  textAt('SAMSTAG / 19:00', 337, 284, 18, '#4b628f');
+  box(207, 321, 344, 2, '#b8cdea');
+  box(207, 351, 131, 7, '#6d91b9');
+  box(207, 371, 91, 6, '#97b5d6');
+  box(418, 351, 132, 30, '#c3e581');
+  textAt('JUGENDHAUS', 484, 373, 15, '#19345c', 'center');
+  avatar(117, 497, {...crew.Du, scale: 1.63});
+  avatar(645, 484, {...crew.Nuri, direction: -1, scale: 1.5});
+}
+
+function trialScene() {
+  partyScene(false);
+  panel(109, 177, 548, 290, '#19385b', '#abc6e8');
+  bannerFlag(125, 196, 'KOPIENPROBE');
+  const copy = trial.copy === 'saved';
+  photo(145, 251, 157, 137, trial.open);
+  panel(492, 235, 89, 164, '#294765', '#bfd6ed');
+  box(500, 247, 73, 132, '#182c50');
+  box(520, 387, 34, 4, '#a9bdde');
+  if (copy) {
+    glow(538, 311, 85, '#99dcff66');
+    photo(506, 281, 61, 64);
+  } else if (trial.copy === 'removed') {
+    polygon([[515, 312], [521, 306], [532, 318], [551, 299], [559, 304], [532, 331]], neon);
+  } else {
+    box(517, 298, 39, 23, '#55749b');
+    box(520, 301, 33, 17, '#182c50');
+  }
+  for (let x = 311; x < 483; x += 16) box(x, 311, 8, 3, trial.open ? cyan : '#5d7b9d');
+  if (trial.checked) {
+    disk(395, 311, 25, '#263b62');
+    personIcon(395, 320, 1.15, cyan);
+    box(375, 309, 40, 4, '#f2a4c0');
+  }
+  textAt('ORIGINAL', 224, 430, 17, trial.open ? cyan : '#acc4df', 'center');
+  textAt('ELIS GERÄT', 533, 430, 17, copy ? neon : cyan, 'center');
 }
 
 function transferScene() {
-  festival();
-  box(260, 302, 260, 148, '#172b29');
-  box(266, 308, 248, 136, '#386156');
-  box(275, 318, 230, 115, '#17352f');
-  for (let i = 0; i < 3; i++) {
-    const y = 342 + i * 22;
-    box(291, y, 115 - i * 19, 4, jade);
-    box(291, y + 7, 65 - i * 7, 3, '#82aa93');
-  }
+  chillScene(false);
+  panel(213, 183, 332, 212, '#d0e5f7', '#799fc2');
+  box(222, 192, 314, 35, '#2f6099');
+  textAt('KI-ENTWURF', 240, 217, 17, '#ecf6ff');
+  box(237, 247, 228, 70, '#edf8ff');
+  for (let i = 0; i < 3; i++) box(251, 263 + i * 17, 160 - i * 29, 5, '#6c98bf');
   const choice = photoChoice();
-  if (choice === 'full' || choice === 'partial') {
-    paper(457, 373, 1.65);
-    spark(481, 353, 6);
-  } else if (choice === 'neutral') {
-    spark(455, 364, 12, jade);
-    spark(479, 384, 6, jade);
-  }
-  mage(201, 485, 1.25);
+  if (choice === 'full' || choice === 'partial') paper(488, 328, true, '#f4a8cc');
+  else if (choice === 'neutral') pixelStar(485, 338, '#92b755', 17);
+}
+
+function endingScene() {
+  officeScene(false);
+  panel(154, 174, 469, 227, '#eff7ff', '#92b6d9');
+  box(160, 180, 457, 32, '#3c70a9');
+  textAt('Party abgeschlossen', 183, 202, 18, '#f7fbff');
+  textAt('DANKE FÜRS MITHELFEN!', 389, 288, 26, '#173861', 'center');
+  for (let i = 0; i < 3; i++) pixelStar(326 + i * 62, 343, '#5b965a', 13);
+  avatar(137, 483, {...crew.Du, scale: 1.6});
+  avatar(642, 471, {...crew.Nuri, direction: -1, scale: 1.6});
 }
 
 function paint(age) {
   if (!ctx) return;
-  const colors = screen === 'ending' || chapterIndex >= 2 ? 'dawn'
-    : screen === 'intro' ? 'dusk' : chapterIndex === 0 ? 'rain' : 'night';
-  landscape(colors);
-  if (screen === 'trial' && trial) trialScene();
-  else if (screen === 'game') [market, photoScene, archive, transferScene][chapterIndex]();
-  else cover();
+  if (screen === 'walk') drawWalk();
+  else if (screen === 'intro') cover();
+  else if (screen === 'ending') endingScene();
+  else if (screen === 'trial') trialScene();
+  else if (chapterIndex === 3) transferScene();
+  else {
+    mainRoom(chapterIndex, true);
+    const goal = rooms[chapterIndex].goal;
+    avatar(goal.x - 40, goal.y, crew[goal.name]);
+    avatar(walker.x, walker.y, {...crew.Du, direction: walker.direction});
+  }
   if (age >= 0) {
     ctx.save();
-    ctx.globalAlpha = Math.max(0, 1 - age / 680);
-    for (let index = 0; index < 19; index++) {
-      const angle = index * 2.4;
-      const radius = 30 + age * (.19 + index % 5 * .05);
-      spark(390 + Math.cos(angle) * radius, 362 + Math.sin(angle) * radius * .6, 3 + index % 4, index % 3 ? gold : jade);
+    ctx.globalAlpha = Math.max(0, 1 - age / 530);
+    for (let i = 0; i < 12; i++) {
+      const angle = i * 2.4;
+      const radius = 77 + age * (.14 + i % 4 * .04);
+      pixelStar(387 + Math.cos(angle) * radius, 332 + Math.sin(angle) * radius * .55, i % 3 ? neon : cyan, 3 + i % 4);
     }
     ctx.restore();
   }
@@ -1107,7 +1571,7 @@ function draw(animate = false) {
   const startTime = performance.now();
   function frame(now) {
     const elapsed = now - startTime;
-    if (elapsed < 680 && !reduced.matches) {
+    if (elapsed < 530 && !reduced.matches) {
       paint(elapsed);
       animationId = requestAnimationFrame(frame);
     } else paint(-1);
