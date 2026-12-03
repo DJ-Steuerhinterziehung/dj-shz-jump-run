@@ -3,263 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vier Entscheidungen, ein Nachbarschaftsfest. Ein kostenloses Mini-Spiel über Datenschutz, ohne Anmeldung.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#161b26">
+<meta name="description" content="Springen, ducken, Daten schützen: ein kurzes Datenschutz-Jump-'n'-Run ohne Anmeldung.">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f5f2e7">
-<title>Nur das Nötigste · Datenschutz als Mini-Spiel</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Datenflucht | Nur das Nötigste</title>
 <style>
-:root{color-scheme:light;--paper:#f5f2e7;--white:#fffdf6;--ink:#172b24;--muted:#4b5a4d;--line:#c9cdbf;--green:#204d3c;--lime:#d9ec9b;--red:#963c2b;--sand:#f5e1c8;--radius:1.6rem}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.53 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit}button,a,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #a93c19;outline-offset:4px}[tabindex="-1"]:focus{outline:none}[hidden]{display:none!important}.frame{width:min(100% - 2rem,61rem);margin-inline:auto}.top{min-height:4.7rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand,.eyebrow,.tag,.meter,.number{font-weight:800;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:.55rem}.mark{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:.37rem;background:var(--green);color:var(--lime);font-size:1rem;letter-spacing:0}.tag{color:var(--muted);text-align:right}main{padding-block:clamp(1.2rem,4vw,3rem) 2rem;min-height:62vh}.hero{display:grid;grid-template-columns:1.18fr .82fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white)}.intro{padding:clamp(1.35rem,5vw,3.8rem)}.eyebrow{color:var(--green);margin:0 0 .78rem}.hero h1{font-size:clamp(3.25rem,8vw,6.6rem);letter-spacing:-.088em;line-height:.89;margin:0 0 1.65rem;overflow-wrap:normal}.lede{max-width:37ch;font-size:clamp(1.02rem,2.4vw,1.22rem);margin:0 0 1.6rem;color:var(--muted)}.cta{cursor:pointer;min-height:3.1rem;padding:.74rem 1.18rem;background:var(--green);color:var(--white);border:2px solid var(--green);border-radius:.7rem;font-weight:800}.cta:hover{background:#163b2d}.next{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}.time{font-size:.82rem;color:var(--muted);font-weight:700}.art{background:var(--lime);display:grid;place-items:center;min-height:15rem;overflow:hidden}.art svg{width:min(100%,26rem);height:auto;padding:1rem}.side-note{margin:1rem .2rem 0;color:var(--muted);font-size:.89rem}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1.2rem}.steps span{height:.34rem;background:#d7d9ca;border-radius:1rem}.steps .done{background:#3d6c53}.steps .current{background:var(--green);outline:1px solid var(--green);outline-offset:2px}.stepbar{display:flex;justify-content:space-between;gap:.75rem;margin:.3rem 0 .55rem}.meter{color:var(--muted)}.card{padding:clamp(1.1rem,4vw,2.4rem);background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}.round h2,.end h2{font-size:clamp(1.95rem,5.7vw,3.7rem);line-height:1.04;letter-spacing:-.057em;margin:.2rem 0 .6rem}.context{color:var(--muted);margin:0 0 1.35rem;max-width:63ch}.choices{display:grid;gap:.6rem;margin-top:1rem}.choice{width:100%;text-align:left;display:grid;grid-template-columns:2rem 1fr;align-items:center;gap:.7rem;min-height:3.5rem;padding:.72rem .8rem;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:.72rem;cursor:pointer;font-weight:700}.choice:not(:disabled):hover{background:#edf4d8;border-color:var(--green)}.choice:disabled{cursor:default;opacity:1}.choice.picked{background:#edf4d8;border:2px solid var(--green);padding:calc(.72rem - 1px) calc(.8rem - 1px)}.letter{font-size:.8rem;background:#e8e9dc;display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.4rem;font-weight:850}.picked .letter{background:var(--green);color:var(--white)}.feedback{margin:1.1rem 0 0;padding:1rem 1.1rem;background:#e4eed0;border-left:.3rem solid var(--green);border-radius:.6rem}.feedback.medium{background:var(--sand);border-color:#936326}.feedback.bad{background:#f6e1d7;border-color:var(--red)}.feedback h3{margin:0 0 .22rem;font-size:1rem}.feedback p{margin:0;max-width:64ch}.after{margin-top:1rem;display:flex;justify-content:flex-end}.result-banner{margin-top:1rem;padding:.8rem 1rem;border-radius:.72rem;background:var(--lime);display:flex;gap:1rem;align-items:center}.score{font-size:2rem;line-height:1;font-weight:850;white-space:nowrap;letter-spacing:-.04em}.result-banner p{margin:0}.replay{margin-top:1rem;padding:1rem 1.15rem;border:1px dashed #65836b;border-radius:.72rem;background:#f0f3e7}.replay h3{margin:0 0 .35rem;font-size:1.04rem}.replay p{margin:.22rem 0}.replay .takeaway{font-weight:750;margin-top:.7rem}footer a{color:var(--green);text-underline-offset:.18em}.review{list-style:none;padding:0;margin:1.1rem 0}.review li{padding:.75rem 0;border-bottom:1px solid var(--line)}.review strong{display:block}.review p{margin:.16rem 0 0;color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.89rem;padding-block:1.1rem 1.8rem}summary{cursor:pointer;font-weight:800;min-height:2.6rem;align-content:center}footer p{max-width:68ch;margin:.2rem 0 .55rem}.noscript{padding:1rem;background:var(--sand);border-radius:.5rem}.question{font-weight:850;margin:0}@media(max-width:680px){.hero{grid-template-columns:1fr}.art{min-height:0}.art svg{width:min(55%,12rem);padding:.5rem}.hero h1{margin-bottom:1.1rem}.top{min-height:3.8rem}.stepbar{align-items:flex-end}.frame{width:min(100% - 1.25rem,61rem)}.brand,.tag{letter-spacing:.075em}.after .cta{width:100%}}@media(prefers-reduced-motion:no-preference){.cta,.choice{transition:background .14s,border-color .14s}}@media print{footer{display:block}.art{display:none}.hero{display:block}}
-.round-body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(14rem,1fr);align-items:start;gap:1rem}
-.round-body>.card{grid-column:1;grid-row:1}.round-body>.footprint{grid-column:2;grid-row:1}.footprint{border:1px solid var(--line);border-radius:1rem;padding:1rem;background:#edf0e3}
-.footprint h3{margin:0 0 .45rem;font-size:1.04rem}.footprint dl{margin:0}.footprint dl>div{border-top:1px solid var(--line);padding:.43rem 0}.footprint dt{font-size:.77rem;font-weight:850;color:var(--green)}.footprint dd{margin:0;color:var(--ink);font-weight:550;font-size:.88rem;line-height:1.36}.footprint .pending{color:var(--muted);font-weight:400}.footprint .flag{color:#80311d}
-.incident h2{font-size:clamp(1.95rem,5.7vw,3.55rem);line-height:1.04;letter-spacing:-.057em;margin:.2rem 0 .6rem}
-.chat{border:1px solid #acbaa8;background:#edf0e3;border-radius:.9rem;padding:.9rem;margin:0 0 1rem;max-width:37rem}
-.chat-head{display:flex;align-items:center;gap:.45rem;margin-bottom:.6rem;font-weight:800;font-size:.85rem}.chat-head::before{content:'!';display:grid;place-items:center;background:var(--green);color:white;width:1.4rem;height:1.4rem;border-radius:50%}
-.chat blockquote{margin:0 0 .55rem;padding:.66rem .8rem;background:var(--white);border-radius:.7rem;max-width:max-content;font-size:.94rem}.chat blockquote:last-child{margin-bottom:0}.chat blockquote b{display:block;color:var(--green);font-size:.75rem}
-.incident .choices{margin:.75rem 0}.incident-record{padding:.75rem .9rem;background:#edf0e3;border-radius:.65rem}.incident-record:not([hidden]){margin:.8rem 0}.incident-record p{margin:0}.incident-record p+p{margin:.45rem 0 0}.state-label{font-size:.82rem;font-weight:850;color:var(--muted);margin:0 0 .35rem;padding:0;list-style:none;display:flex;gap:.5rem;flex-wrap:wrap}.state-label li{padding:.23rem .55rem;border:1px solid var(--line);border-radius:3rem;background:var(--white)}
-@media(max-width:690px){.round-body{grid-template-columns:1fr;gap:.65rem}.footprint{order:0;padding:.65rem .8rem}.footprint h3{font-size:.93rem;margin:0 0 .32rem}.footprint dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.7rem}.footprint dl>div{padding:.27rem 0}.footprint dd{font-size:.8rem}.round-body>.card{grid-column:1;grid-row:2}.round-body>.footprint{grid-column:1;grid-row:1}}
+:root{color-scheme:dark;--bg:#141923;--panel:#202838;--ink:#f7f4e8;--muted:#c0c6d3;--line:#515d73;--lime:#d8f56e;--coral:#ffb48e;--blue:#a8e7f6;--dark:#151921}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;font-weight:800;cursor:pointer;border:2px solid transparent;border-radius:11px;min-height:48px;padding:.65rem 1rem;color:var(--dark);background:var(--lime);white-space:normal}button.secondary{color:var(--ink);border-color:var(--line);background:#263146}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(1.13)}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}a{color:var(--blue)}.wrap{width:min(980px,100% - 2rem);margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:1.05rem 0;border-bottom:1px solid var(--line);gap:.6rem}.kicker,.pill,.hint b,.status,.label{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.kicker{color:var(--lime)}.pill{border:1px solid var(--line);border-radius:100px;padding:.25rem .55rem;color:var(--muted);text-align:center}.intro{padding:1.5rem 0 1rem}.intro h1{font-size:clamp(2.5rem,9vw,5.25rem);line-height:.96;letter-spacing:-.08em;margin:.2rem 0 .45rem}.intro p{margin:0;color:var(--muted)}.shell{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}.hud{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.45rem 1rem;padding:.68rem .85rem}.label{color:var(--muted)}.meter{height:6px;border-radius:999px;background:#3a465e;grid-column:1/-1;overflow:hidden}.meter span{display:block;background:var(--lime);height:100%;width:0}.stage{position:relative;background:#1a2131;border-block:1px solid var(--line)}canvas{display:block;width:100%;height:clamp(218px,38vw,365px)}.guide{position:absolute;inset:auto 0 0;background:#141923ed;padding:.4rem .8rem;color:var(--ink);display:flex;gap:.6rem;justify-content:space-between;align-items:center;font-size:.92rem}.guide b{color:var(--coral)}.card{padding:clamp(1rem,3vw,1.55rem);border-top:1px solid var(--line);background:#202838}.card h2{margin:.14rem 0 .35rem;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.08;letter-spacing:-.035em}.card p{margin:.35rem 0 .75rem;max-width:62ch}.card .status{color:var(--lime)}.card .status[data-state=hit]{color:var(--coral)}.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:.55rem;padding:.7rem}.controls button{min-width:0}.controls small{display:block;font-size:.69rem;font-weight:600;opacity:.8}.manual-help{color:var(--muted);font-size:.88rem;margin:.5rem 0 0}.recap{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .75rem;margin:.55rem 0 1rem;max-width:650px}.recap li{border-left:3px solid var(--lime);padding:.15rem .55rem}.recap li.hit{border-color:var(--coral)}footer{font-size:.9rem;color:var(--muted);padding:1rem 0 2rem}summary{cursor:pointer;color:var(--ink)}.compact{display:none}.byte{color:var(--lime)}
+@media(max-width:620px){.wrap{width:calc(100% - 1rem)}.intro{padding:.8rem 0 .7rem}.intro h1{margin-top:0;font-size:clamp(2.4rem,11vw,3.8rem)}.intro p{font-size:.91rem}.top{padding:.6rem 0}.guide{font-size:.78rem;padding:.35rem .55rem;gap:.25rem}.hud{padding:.5rem .65rem}.label{letter-spacing:.055em}.controls{padding:.52rem}.controls button{padding:.44rem .3rem}.recap{grid-template-columns:1fr}.full{display:none}.compact{display:inline}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(max-height:650px) and (orientation:landscape){canvas{height:185px}.intro{padding:.5rem 0}.intro h1{font-size:2.5rem}}
 </style>
 </head>
 <body>
-<header class="frame top"><div class="brand"><span class="mark" aria-hidden="true">✦</span> Das Datenbüro</div><div class="tag">Mini-Spiel · Datenschutz</div></header>
-<main class="frame">
-<section id="home" aria-labelledby="title">
-<div class="hero"><div class="intro">
-<p class="eyebrow">01 / Das Nachbarschaftsfest</p>
-<h1 id="title" tabindex="-1">Nur das<br>Nötigste<span aria-hidden="true">.</span></h1>
-<p class="lede">Das Hoffest steht an. Du organisierst die Anmeldung, das Helferteam und die Fotos. Was musst du dafür wirklich über die Leute wissen?</p>
-<div class="next"><button id="start" type="button" class="cta" disabled>Fest organisieren <span aria-hidden="true">↗</span></button><span class="time">4 Entscheidungen + Finale · ca. 3 Minuten</span></div>
-</div>
-<div class="art"><svg viewBox="0 0 420 340" role="img" aria-labelledby="art-title">
-<title id="art-title">Ein Festticket, eine geschützte Liste und Konfetti</title>
-<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#69834c" stroke-opacity=".23"/></pattern></defs>
-<rect x="7" y="7" width="406" height="326" rx="26" fill="url(#grid)"/>
-<g transform="rotate(-13 180 190)"><path d="M62 105h240v38a22 22 0 0 0 0 44v38H62v-38a22 22 0 0 0 0-44z" fill="#204d3c" stroke="#172b24" stroke-width="3"/><path d="M245 117v96" stroke="#d9ec9b" stroke-dasharray="5 6" stroke-width="2"/><text x="94" y="153" fill="#e1efa8" font-size="12" font-weight="800" letter-spacing="3">EINLASS</text><text x="94" y="187" fill="#fffdf6" font-size="33" font-weight="900" letter-spacing="-2">HOFFEST</text></g>
-<g transform="rotate(12 276 209)"><rect x="218" y="132" width="132" height="145" rx="13" fill="#fffdf6" stroke="#172b24" stroke-width="3"/><path d="M239 160h88m-88 18h38m-38 18h30" fill="none" stroke="#204d3c" stroke-width="3" stroke-linecap="round"/><rect x="268" y="210" width="54" height="39" rx="8" fill="#d9ec9b" stroke="#172b24" stroke-width="3"/><path d="M279 210v-8a16 16 0 0 1 32 0v8m-16 16v8" fill="none" stroke="#172b24" stroke-width="3" stroke-linecap="round"/></g>
-<path d="M80 79l-9-13m48-5 8-14m220 36 16-8m19 107 12 4M61 253l-14 8m315 23 10 13m-255-39 9 10" fill="none" stroke="#204d3c" stroke-width="4" stroke-linecap="round"/><path d="M331 47v31m-15-16h30M92 271v28m-14-14h28" fill="none" stroke="#963c2b" stroke-width="3" stroke-linecap="round"/>
-</svg></div></div>
-<p class="side-note">Keine Anmeldung. Keine echten Daten eingeben. Deine Entscheidungen bleiben im Spiel.</p>
-<noscript><p class="noscript">Zum Spielen ist JavaScript nötig. Das Spiel funktioniert auch offline als heruntergeladene HTML-Datei.</p></noscript>
+<header class="wrap top"><span class="kicker">Das Datenbüro <span aria-hidden="true">▰</span></span><span class="pill">Datenschutz · Jump ’n’ Run</span></header>
+<main class="wrap"><div class="intro"><h1>Datenflucht<span class="byte">.</span></h1><p>Du bist ein fiktiver Arztbrief. Bring dich durch fünf Fallen zum sicheren Postfach.</p></div>
+<section class="shell" aria-label="Spiel">
+<div class="hud"><span class="label" id="round">Strecke · 0 / 5</span><strong id="score">0 ausgewichen</strong><div class="meter" aria-hidden="true"><span id="bar"></span></div></div>
+<div class="stage"><canvas id="canvas" aria-hidden="true" width="900" height="320"></canvas><div class="guide"><span id="hint">Ausgang: Praxis</span><b id="track-action">Ziel: sicheres Postfach</b></div></div>
+<section class="card" id="menu"><span class="status">Bereit zum Versand</span><h2 tabindex="-1" id="menu-title">Über Hindernisse springen, unter Scannern ducken.</h2><p>Nach jeder Falle hält das Spiel kurz an und erklärt, was im Alltag hilft.</p><div class="row"><button id="start" type="button" disabled>Losrennen</button><button id="assist" class="secondary" type="button" disabled>Ohne Zeitdruck</button></div><p class="manual-help">Tastatur: Leertaste oder ↑ zum Springen, ↓ zum Ducken. Auf dem Handy die beiden Tasten antippen.</p><noscript>Zum Spielen muss JavaScript aktiviert sein.</noscript></section>
+<section class="card" id="prompt" hidden><span class="status">Ohne Zeitdruck</span><h2 tabindex="-1" id="prompt-title"></h2><p>Das Spiel wartet auf dich. Wähle eine der beiden Tasten.</p></section>
+<div id="controls" class="controls" hidden><button id="jump" type="button">↑ Springen <small class="full">Leertaste</small></button><button id="duck" type="button" class="secondary">↓ Ducken <small class="full">Pfeil runter</small></button><button id="pause" class="secondary" type="button" aria-label="Spiel pausieren">Ⅱ <span class="full">Pause</span></button></div>
+<section class="card" id="feedback" aria-labelledby="feedback-title" hidden><span class="status" id="outcome"></span><h2 tabindex="-1" id="feedback-title"></h2><p id="lesson"></p><div class="row"><button id="next" type="button">Weiterlaufen →</button></div></section>
+<section class="card" id="paused" hidden><h2 tabindex="-1" id="paused-title">Pause</h2><button id="resume" type="button">Weiterlaufen →</button></section>
+<section class="card" id="finish" hidden><span class="status">Strecke abgeschlossen</span><h2 tabindex="-1" id="finish-title">Sicheres Postfach erreicht.</h2><p id="final-score"></p><ul class="recap" id="recap"></ul><div class="row"><button id="again" type="button">Nochmal spielen</button></div></section>
 </section>
-<section class="round" id="round" aria-labelledby="round-title" hidden>
-<div class="stepbar"><span class="number" id="step"></span><span class="meter" id="meter"></span></div>
-<div class="steps" id="steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="round-body">
-<aside class="footprint" aria-labelledby="foot-title">
-<h3 id="foot-title">Deine Datenspur</h3>
-<dl>
-<div><dt>Erfasst</dt><dd id="foot-collect"></dd></div>
-<div><dt>Am Eingang</dt><dd id="foot-share"></dd></div>
-<div><dt>Fotos</dt><dd id="foot-photo"></dd></div>
-<div><dt>Nach dem Fest</dt><dd id="foot-keep"></dd></div>
-</dl>
-</aside>
-<div class="card">
-<p class="eyebrow" id="topic"></p><h2 id="round-title" tabindex="-1"></h2><p class="context" id="context"></p>
-<p class="question" id="question"></p><div id="choices" class="choices" role="group" aria-labelledby="question"></div>
-<div id="feedback" class="feedback" role="region" hidden tabindex="-1"><h3 id="feedback-title"></h3><p id="feedback-copy"></p></div>
-<div id="after" class="after" hidden><button type="button" class="cta" id="next"></button></div>
-</div></div></section>
-<section class="incident" id="incident" aria-labelledby="incident-title" hidden><div class="card">
-<p class="eyebrow">Finale · Der falsche Chat</p>
-<h2 id="incident-title" tabindex="-1">Mist, falsche Gruppe.</h2>
-<p class="context" id="incident-origin"></p>
-<div class="chat"><div class="chat-head">Hofgruppe · nach dem Fest</div>
-<blockquote><b>Mika</b> Hier noch die Liste! … Oh, das war für die Helfergruppe.</blockquote>
-<blockquote id="chat-reply"><b>Sam</b> <span id="chat-reply-copy"></span></blockquote>
-</div>
-<ul class="state-label" aria-label="Stand der Eindämmung">
-<li id="incident-link-state"></li><li id="incident-copy-state"></li>
-</ul>
-<p class="question">Was unternimmst du?</p>
-<div class="incident-record" id="incident-record" hidden role="region" aria-label="Was deine Aktion verändert" tabindex="-1"><p id="secure-result" hidden></p><p id="copies-result" hidden></p></div>
-
-<div class="choices" role="group" aria-label="Mögliche Gegenmaßnahmen">
-<button class="choice" id="secure" type="button"><span class="letter" aria-hidden="true">01</span>Link prüfen und absichern</button>
-<button class="choice" id="copies" type="button"><span class="letter" aria-hidden="true">02</span>Kopien ansprechen</button>
-</div>
-<div class="after"><button class="cta" id="finish" type="button" hidden>Zur Auswertung →</button></div>
-</div></section>
-<section class="end" id="end" aria-labelledby="end-title" hidden><div class="card">
-<p class="eyebrow">Feierabend / Deine Auswertung</p><h2 id="end-title" tabindex="-1"></h2>
-<p id="summary" class="context"></p><div class="result-banner"><span id="score" class="score"></span><p>Datenschutzpunkte<br><small>Die Punkte sollen beim Lernen helfen, kein Rechtscheck.</small></p></div>
-<div class="replay"><p class="eyebrow">Was wäre, wenn?</p><h3 id="replay-title"></h3><p id="replay-copy"></p><p class="takeaway" id="replay-extra"></p></div><ul id="review" class="review"></ul>
-<button type="button" class="cta" id="restart">Nochmal spielen</button></div></section>
 </main>
-<footer class="frame"><details><summary>Datenschutz dieses Spiels</summary>
-<p>Das Spiel fragt keine personenbezogenen Daten ab. Antworten und Punkte liegen nur im Arbeitsspeicher dieser Seite und gehen beim Neuladen verloren. Kein Spiel-Tracking, keine Cookies, kein lokaler Speicher, keine eingebundenen Drittinhalte.</p>
-<p>Beim Aufruf über GitHub Pages speichert GitHub laut eigener Dokumentation die IP-Adresse zu Sicherheitszwecken. Eine lokal geöffnete Kopie der HTML-Datei benötigt keine Internetverbindung.</p><p>Zum Nachlesen: <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages und Zugriffsdaten</a> · <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de">DSGVO, Art. 5: Zweckbindung, Datenminimierung und Speicherbegrenzung</a>.</p>
-</details><p>Ein Lernspiel mit fiktiven Situationen. Es ersetzt keine Rechtsberatung.</p></footer>
+<footer class="wrap"><details><summary>Datenschutz und Quellen</summary><p>Das Spiel fragt keine echten Daten ab, sendet keine Spielzüge und speichert keinen Spielstand. Alle Figuren und Situationen sind fiktiv. Beim Seitenaufruf protokolliert <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages die IP-Adresse für Sicherheitszwecke</a>. Die einzelne HTML-Datei läuft auch offline.</p><p>Die Beispiele vereinfachen die Praxis. Grundlagen: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO</a>, insbesondere Art. 5 (Grundsätze), Art. 6 und 9 (Rechtsgrundlagen und Gesundheitsdaten) und Art. 32 (Sicherheit).</p></details></footer>
 <script>
 'use strict';
-const cards = [
-  {topic:'Anmeldung · Datenminimierung',title:'Nur 60 Plätze', context:'Der Hof ist klein. Ihr müsst Plätze reservieren und bei Regen absagen können. Die Tickets sind gratis und nicht personengebunden.',q:'Welche Angaben fragst du ab?',choices:[
-    ['Vorname, Nachname, Kontakt, Adresse und Geburtstag',0,'Zu viel für diesen Anlass','Für eine Platzreservierung und eine Absage braucht ihr weder Geburtsdatum noch Anschrift. Je mehr ihr sammelt, desto mehr müsst ihr schützen.'],
-    ['E-Mail oder Telefonnummer – eine Kontaktmöglichkeit reicht',2,'Passt zum Zweck','Eine Kontaktmöglichkeit reicht. Gebt kurz an, wofür ihr sie nutzt und wann ihr sie löscht. Wer online keine Daten eingeben möchte, kann sich z. B. telefonisch anmelden.'],
-    ['Nur die Anzahl Personen, gar keinen Kontakt',1,'Datensparsam, aber hier unpraktisch','Ihr könnt Plätze zählen, aber bei Regen niemanden erreichen. Wenige Daten sind sinnvoll, wenn ihr damit den tatsächlichen Zweck noch erfüllen könnt.']]},
-  {topic:'Helferteam · Zugriff begrenzen',title:'Wer sieht die Gästeliste?',context:'Am Eingang müssen zwei Helfer:innen Tickets abhaken. Eine Person im Orga-Team verschickt bei Bedarf die Regenabsage.',q:'Wie teilst du die Informationen?',choices:[
-    ['Nur die Person für die Absage hat Kontakte; der Eingang bekommt Ticketcodes',2,'Zugriff nach Aufgabe','Zum Abhaken genügt eine Liste mit zufälligen Ticketcodes. Die Kontaktliste bleibt für die Person zugänglich, die bei Bedarf die Absage verschickt.'],
-    ['Die komplette Liste geht in die geschlossene Helfergruppe',1,'Nicht öffentlich, aber unnötig breit','Auch in einer privaten Gruppe sehen mehr Menschen die Kontaktdaten als nötig. Außerdem lassen sich weitergeschickte Kopien schwer wieder einsammeln.'],
-    ['Die Tabelle ist für alle mit Link verfügbar',0,'Der Link kann weiterwandern','Ein Link ohne Zugriffsbeschränkung ist keine verlässliche Zugangskontrolle. Die Kontakte sind für den Einlass ohnehin nicht nötig.']]},
-  {topic:'Fotos · Bewusst veröffentlichen',title:'Ein Bild fürs Netz?',context:'Nach dem Fest wollt ihr öffentlich zeigen, wie es war. Ein Foto ist besonders schön, aber darauf sind mehrere Gäste gut erkennbar.',q:'Was veröffentlichst du?',choices:[
-    ['Das Original, weil beim Eingang ein Foto-Hinweis hing',0,'Hinweis ist nicht gleich Zustimmung','Der Aushang allein ist keine pauschale Zustimmung zur Veröffentlichung. Bei erkennbaren Personen müsst ihr vorher prüfen, ob und wie ihr das Bild zeigen dürft.'],
-    ['Das Original ohne Rückfrage in einer geschlossenen Gruppe teilen',1,'Kleinerer Kreis, gleiche Grundfrage','Ein kleinerer Empfängerkreis kann das Risiko senken, beseitigt es aber nicht. Auch private Gruppen können Bilder weiterleiten.'],
-    ['Ein Motiv, auf dem niemand erkennbar ist',2,'Das Fest erzählen, ohne Gäste vorzuzeigen','Lichterketten, das Buffet oder Deko zeigen die Stimmung. Prüft auch Spiegelungen und lesbare Namensschilder. Wenn Personen im Bild wichtig sind, klärt die Veröffentlichung vorher.']]},
-  {topic:'Nach dem Fest · Speicherbegrenzung',title:'Das Fest ist vorbei',context:'Die Anmeldung lief nur für dieses Fest. Alle Anfragen sind erledigt. Für die nächste Planung wollt ihr wissen, wie viele Menschen gekommen sind.',q:'Was behältst du?',choices:[
-    ['Die Kontakte fürs nächste Jahr behalten',0,'Neuer Zweck, neue Entscheidung','Die Anmeldung fürs Hoffest ist nicht automatisch ein Abo für weitere Einladungen. Für einen Verteiler braucht ihr eine getrennte Grundlage.'],
-    ['Nur die Gesamtzahl behalten; Listen und eigene Exporte löschen',2,'Die Zahl reicht','Für die Planung genügt die Besucherzahl. Löscht die nicht mehr benötigten Kontaktdaten auch aus euren eigenen Exporten. Prüft separat, ob ihr bestimmte Unterlagen aufbewahren müsst.'],
-    ['Alles ins interne Archiv verschieben, falls jemand noch fragt',1,'Wegsortiert ist nicht gelöscht','Ein Archiv schränkt den Zugriff ein, ändert aber nichts daran, dass personenbezogene Daten weiter gespeichert sind. Bei einem tatsächlich offenen Vorgang könnt ihr die dafür nötigen Daten gezielt behalten.']]}
+const TRACK=[
+  {x:425,w:38,kind:'jump',short:'Öffentlicher Link',name:'Der Link ist für alle offen',lesson:'Ein Arztbrief gehört nicht hinter eine Freigabe „Jede Person mit Link“. Wähle einen sicheren Kanal und lass nur die vorgesehenen Empfänger hinein.',ref:'LINK',color:'#ff9d80'},
+  {x:970,w:36,kind:'duck',short:'Werbe-Scanner',name:'Aus der Behandlung wird Werbung',lesson:'Weil Daten für die Behandlung vorliegen, darf man sie nicht einfach für Werbung verwenden. Ein neuer Zweck muss geprüft werden; bei Gesundheitsdaten gelten zusätzliche Voraussetzungen.',ref:'ADS',color:'#f9ba82'},
+  {x:1515,w:42,kind:'jump',short:'Sammelstation',name:'Zu viele Angaben für einen Termin',lesson:'Für eine Terminerinnerung genügt in diesem Beispiel ein Kontaktweg. Frag nur nach Angaben, die du für den konkreten Zweck wirklich brauchst.',ref:'MEHR',color:'#ff9d80'},
+  {x:2060,w:40,kind:'duck',short:'Falscher Empfänger',name:'Der Anhang landet im falschen Postfach',lesson:'Eine Autovervollständigung kann auf den falschen Namen zeigen. Prüfe Adresse und Anhang vor dem Versand. Ein sicherer Kanal hilft nur, wenn er zur richtigen Person führt.',ref:'CC?',color:'#f9ba82'},
+  {x:2605,w:38,kind:'jump',short:'Endlosarchiv',name:'Alles bleibt einfach liegen',lesson:'Behalte Daten nicht bloß „für alle Fälle“. Prüfe, wie lange du sie brauchst und ob gesetzliche Fristen gelten. Arztbriefe also nicht blind löschen, aber unnötige Kopien gezielt entfernen.',ref:'∞',color:'#ff9d80'}
 ];
+const FLOOR=243, PLAYER_W=25, BODY=36, CROUCH=17, SPEED=214, HELP_SPEED=178, JVEL=465, GRAV=1030, ACTION_HELP_DISTANCE=77;
+function newRun(assist){return {assist,x:76,y:0,vy:0,duck:0,index:0,mode:'run',answers:[],time:0,pausedFrom:'run',cue:false};}
+function playerBox(s){const h=s.duck>0&&s.y<=.01?CROUCH:BODY;return {l:s.x-PLAYER_W/2,r:s.x+PLAYER_W/2,t:FLOOR-s.y-h,b:FLOOR-s.y};}
+function trapBox(o){return o.kind==='jump'?{l:o.x,r:o.x+o.w,t:FLOOR-47,b:FLOOR}:{l:o.x,r:o.x+o.w,t:0,b:FLOOR-22};}
+function overlap(a,b){return a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;}
+function action(s,k){
+  if(s.mode==='ready')s.mode='run';
+  if(s.mode!=='run'||s.y>.01)return false;
+  if(k==='jump'){s.duck=0;s.vy=JVEL;}
+  else if(k==='duck'){s.duck=.92;}
+  return true;
+}
+function observe(s,hit){s.answers.push({hit,index:s.index});s.mode='feedback';}
+function advance(s){
+ const o=TRACK[s.index];s.x=Math.max(s.x,o.x+o.w+29);s.y=s.vy=s.duck=0;s.index++;s.cue=false;s.mode=s.index===TRACK.length?'finish':'run';
+}
+function tick(s,dt){
+ if(s.mode!=='run')return;
+ const o=TRACK[s.index];
+ if(s.assist&&!s.cue&&s.x>=o.x-ACTION_HELP_DISTANCE){s.cue=true;s.mode='ready';return;}
+ s.x+=(s.assist?HELP_SPEED:SPEED)*dt;s.time+=dt;s.duck=Math.max(0,s.duck-dt);
+ if(s.vy!==0||s.y>0){s.y+=s.vy*dt;s.vy-=GRAV*dt;if(s.y<=0){s.y=0;s.vy=0;}}
+ const p=playerBox(s);
+ if(overlap(p,trapBox(o)))observe(s,true);
+ else if(p.l>o.x+o.w+2)observe(s,false);
+}
 const $=id=>document.getElementById(id);
-let current=0, answers=[], actions={secure:false,copies:false};
-const dataFootprint=[
-  [['Name, Kontakt, Adresse, Geburtstag',true],['Eine Kontaktmöglichkeit',false],['Keine Kontaktdaten',false]],
-  [['Nur Ticketcodes',false],['Vollständige Liste in Helfergruppe',true],['Liste für alle mit Link',true]],
-  [['Erkennbare Gäste öffentlich',true],['Erkennbare Gäste im Gruppenchat',true],['Niemand erkennbar',false]],
-  [['Kontaktliste für nächstes Jahr',true],['Nur die Gesamtzahl',false],['Gästeliste im Archiv',true]]
-];
-function footprint(){
-  ['foot-collect','foot-share','foot-photo','foot-keep'].forEach((id,i)=>{
-    const choice=dataFootprint[i][answers[i]];
-    $(id).textContent=choice?choice[0]:'Noch offen';
-    $(id).className=choice?(choice[1]?'flag':''):'pending';
-  });
-  if(answers[0]===2){
-    if(answers[1]===1 || answers[1]===2){
-      $('foot-share').textContent=answers[1]===1?'Helfergruppe, keine Kontakte':'Alle mit Link, keine Kontakte';
-      $('foot-share').className='';
-    }
-    if(answers[3]===0){
-      $('foot-keep').textContent='Keine Kontakte zum Behalten';
-      $('foot-keep').className='';
-    }
-  }
-}
-function show(section){for(const id of ['home','round','incident','end']) $(id).hidden=id!==section;}
-function points(){return answers.reduce((sum,v,i)=>sum+cards[i].choices[v][1],0);}
-function focus(target){$(target).focus();}
-function render(){
-  const c=cards[current];
-  show('round');
-  footprint();
-  $('step').textContent='Entscheidung '+(current+1)+' / '+cards.length;
-  $('meter').textContent=points()+' / 8 Punkte';
-  [...$('steps').children].forEach((el,i)=>el.className=i<current?'done':i===current?'current':'');
-  $('topic').textContent=c.topic;
-  $('round-title').textContent=c.title;
-  $('context').textContent=c.context;
-  $('question').textContent=c.q;
-  $('choices').replaceChildren();
-  $('feedback').hidden=$('after').hidden=true;
-  c.choices.forEach(([label],i)=>{
-    const button=document.createElement('button');
-    const letter=document.createElement('span');
-    button.type='button';button.className='choice';letter.className='letter';letter.setAttribute('aria-hidden','true');
-    letter.textContent='ABC'[i];button.append(letter,document.createTextNode(label));
-    button.addEventListener('click',()=>select(i));$('choices').append(button);
-  });
-  focus('round-title');
-}
-function select(i){
-  if(answers.length!==current)return;
-  const [,value,title,copy]=cards[current].choices[i];
-  answers.push(i);
-  footprint();
-  $('meter').textContent=points()+' / 8 Punkte';
-  [...$('choices').children].forEach((el,k)=>{el.disabled=true;el.classList.toggle('picked',i===k)});
-  $('choices').children[i].setAttribute('aria-label','Gewählt: '+cards[current].choices[i][0]);
-  $('feedback').className='feedback'+(value===0?' bad':value===1?' medium':'');
-  $('feedback-title').textContent=title+' · '+value+'/2 Punkte';
-  $('feedback-copy').textContent=copy;
-  $('feedback').setAttribute('aria-labelledby','feedback-title');
-  $('feedback').setAttribute('aria-describedby','feedback-copy');
-  $('next').textContent=current===cards.length-1?'Zum Finale →':'Weiter →';
-  $('feedback').hidden=$('after').hidden=false;
-  focus('feedback');
-}
-function incidentCase(){
-  const [signup,sharing,photo,retention]=answers;
-  const retained=retention!==1, includesContacts=sharing!==0 && signup!==2;
-  const fields=signup===0?'Name, Kontakt, Adresse und Geburtstag':'eine E-Mail-Adresse oder Telefonnummer';
-  return {signup,sharing,photo,retention,retained,includesContacts,fields};
-}
-function openIncident(){
-  const x=incidentCase();
-  show('incident');
-  actions={secure:false,copies:false};
-  for(const id of ['secure','copies']) $(id).disabled=false;
-  for(const id of ['secure-result','copies-result','incident-record','finish']) $(id).hidden=true;
-  const listGone=!x.retained?' Du hast die Original-Liste nach dem Fest gelöscht.':'';
-  if(x.signup===2){
-    $('incident-origin').textContent='Ein Einlass-Link wurde weitergeleitet. Weil ihr keine Kontakte erhoben habt, stehen auch keine darin.'+listGone;
-  }else if(x.sharing===0){
-    $('incident-origin').textContent='Die Kontaktliste liegt separat. Der Einlass-Link führte nur zu Ticketcodes.'+listGone;
-  }else if(x.sharing===1){
-    $('incident-origin').textContent='Die Liste mit '+x.fields+' war nur in der Helfergruppe. Ein Link allein hebt private Rechte nicht auf.'+listGone;
+const canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false});
+let state=newRun(false), screen='', width=900, height=320, lastTime=0;
+state.mode='menu';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);};
+const label=(t,x,y,c,size=11,align='left')=>{ctx.fillStyle=c;ctx.font='800 '+size+'px ui-monospace,monospace';ctx.textAlign=align;ctx.fillText(t,x,y);};
+function draw(){
+ if(!ctx)return;
+ const W=width;
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/320,0,0);
+ const anchor=W*.22, cam=Math.max(0,state.x-anchor);
+ rect(0,0,W,320,'#1b2435');
+ rect(0,35,W,1,'#34445c');rect(0,110,W,1,'#34445c');rect(0,171,W,1,'#34445c');
+ for(let i=0;i<Math.ceil(W/73)+2;i++){
+  const ox=i*73-(cam*.16%73), k=Math.floor(cam*.16/73)+i;
+  const bh=33+(k*37%85);
+  rect(ox,241-bh,59,bh,'#263248');rect(ox+5,245-bh,49,1,'#3b4b66');
+  if(k%2===0){rect(ox+11,250-bh,7,5,'#45536a');rect(ox+25,250-bh,7,5,'#45536a');}
+ }
+ rect(0,FLOOR,W,80,'#111722');rect(0,FLOOR,W,3,'#a8e7f6');
+ for(let i=0;i<W/36+2;i++){let x=i*36-cam%36;rect(x,FLOOR+18,18,3,'#46546b');rect(x+13,FLOOR+40,19,1,'#354159');}
+ for(let i=0;i<TRACK.length;i++){
+  const o=TRACK[i],x=o.x-cam,y=o.kind==='jump'?FLOOR-47:FLOOR-77;
+  if(x+o.w<0||x>W)continue;
+  const cleared=i<state.index||(i===state.index&&state.mode==='feedback');
+  const paint=cleared?'#778398':o.color;
+  if(o.kind==='duck'){
+   rect(x+3,0,o.w-6,y,'#2c3d53');rect(x+o.w/2-2,0,4,y,'#65748a');rect(x-6,y-5,o.w+12,9,'#0e1420');
+   rect(x,y,o.w,55,paint);rect(x+4,y+7,o.w-8,20,'#202838');
+   rect(x+6,y+35,o.w-12,7,'#6b4038');
   }else{
-    $('incident-origin').textContent='Die Liste mit '+x.fields+' war für alle mit Link geöffnet.'+listGone;
+   rect(x-4,FLOOR-6,o.w+8,6,'#0e1420');rect(x,y,o.w,47,paint);
+   rect(x+4,y+7,o.w-8,18,'#22293a');
+   for(let j=0;j<4;j++)rect(x+5+j*8,y+32,4,9,'#71443d');
   }
-  $('chat-reply-copy').textContent=!x.retained?'Der Link geht nicht mehr. Ein Bildschirmfoto von gestern habe ich noch.':x.sharing===1?'Ich komme über den Link nicht rein. Jemand aus dem Team hat mir aber vorher ein Bildschirmfoto geschickt.':'Ich hab die Liste vorhin aufgerufen und ein Bildschirmfoto gemacht.';
-  $('incident-link-state').textContent=!x.retained?'Link: Ziel gelöscht':x.sharing===1?'Link: Helfergruppe':'Link: Freigabe prüfen';
-  $('incident-copy-state').textContent='Kopie: bereits im Umlauf';
-  focus('incident-title');
+  label(o.ref,x+o.w/2,y+20,'#faf4e5',10,'center');
+  if(!cleared)label(o.kind==='jump'?'↑':'↓',x+o.w/2,y-13,paint,23,'center');
+ }
+ const box=playerBox(state), x=state.x-cam-PLAYER_W/2, y=box.t, h=box.b-box.t;
+ const hit=state.mode==='feedback'&&state.answers.at(-1)?.hit;
+ if(!reduced.matches&&state.mode==='run'&&state.y<1&&state.duck===0){
+  const n=Math.floor(state.time*12)%2;
+  rect(x+3+n*5,FLOOR-2,6,9,'#d8f56e');rect(x+15-n*4,FLOOR-2,6,9,'#a8e7f6');
+ }
+ rect(x-3,y+3,PLAYER_W+6,h-2,'#0b1119');
+ rect(x,y,PLAYER_W,h-2,hit?'#ffb48e':'#d8f56e');
+ rect(x+2,y+2,PLAYER_W-4,2,'#f5ffd2');
+ const eye=y+Math.min(11,h/2+1);
+ rect(x+12,eye,3,3,'#182219');rect(x+19,eye,3,3,'#182219');
+ if(h>20){rect(x+5,y+21,14,2,'#46582a');rect(x+5,y+26,9,2,'#46582a');}
+ if(state.mode==='menu')label('ARZTBRIEF.FIKTIV',x-11,y-13,'#d8f56e',10);
+ if(state.mode==='finish')label('▣  POSTFACH',Math.min(W-93,x+57),FLOOR-54,'#d8f56e',12);
 }
-function contain(kind){
-  if(actions[kind]) return;
-  const x=incidentCase();
-  actions[kind]=true;
-  $(kind).disabled=true;
-  if(kind==='secure'){
-    $('incident-link-state').textContent=!x.retained?'Link: Ziel bleibt gelöscht':'Link: enger begrenzt';
-    $('secure-result').textContent=!x.retained?'Der alte Link führt ins Leere. Das Bildschirmfoto bleibt davon unberührt.':x.sharing===1?'Du entfernst unnötige Berechtigungen. Wer die Liste schon kopiert hat, behält die Kopie trotzdem.':'Du sperrst die alte Freigabe. Niemand Neues kommt jetzt über diesen Link an die Liste; Bildschirmfotos verschwinden dadurch nicht.';
-  }else{
-    $('incident-copy-state').textContent='Kopie: Löschung erbeten';
-    $('copies-result').textContent='Du bittest Sam und die Gruppe, Kopien zu löschen und nicht weiterzuschicken. Du kannst nicht prüfen, ob wirklich alle Kopien weg sind.';
-  }
-  $(kind+'-result').hidden=false;
-  $('incident-record').hidden=$('finish').hidden=false;
-  focus('incident-record');
+function size(){
+ const b=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+ width=Math.max(325,Math.min(1040,b.width));height=b.height||260;
+ canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);draw();
 }
-function replay(){
-  const x=incidentCase();
-  $('replay-title').textContent='Was bleibt vom falschen Chat?';
-  const link=actions.secure?'Den Link hast du geprüft und den Zugriff begrenzt, sofern er noch aktiv war.':'Den Link hast du im Finale nicht geprüft.';
-  const copy=actions.copies?'Du hast um Löschung gebeten, aber keine Kopie aus der Ferne gelöscht.':'An die schon entstandene Kopie bist du nicht herangekommen.';
-  $('replay-copy').textContent=link+' '+copy;
-  if(x.includesContacts&&x.signup===0&&x.photo!==2){
-    $('replay-extra').textContent='Auch einzelne Details lassen sich kombinieren: Ein sichtbares Namensschild auf einem Foto kann z. B. ein Gesicht mit einer Listenzeile verbinden.';
-  }else if(!x.includesContacts){
-    $('replay-extra').textContent='Gut für die Datenspur: Diese Kopie verrät keine Kontaktdaten. Was nie in der Einlassliste stand, kann darüber nicht weiterwandern.';
-  }else{
-    $('replay-extra').textContent='Zum Mitnehmen: Link sperren bremst neuen Zugriff. Was schon kopiert wurde, lässt sich nicht zuverlässig zurückholen.';
-  }
+function update(force=false){
+ const mode=state.mode;if(!force&&screen===mode)return;
+ screen=mode;
+ const playing=mode==='run'||mode==='ready';
+ for(const id of ['menu','prompt','feedback','paused','finish'])$(id).hidden=(mode==='ready'?'prompt':mode)!==id;
+ $('controls').hidden=!playing;$('pause').disabled=mode!=='run';
+ const count=state.answers.length;
+ $('round').textContent='Strecke · '+count+' / '+TRACK.length;
+ $('score').textContent=state.answers.filter(a=>!a.hit).length+' ausgewichen';
+ $('bar').style.width=(count/TRACK.length*100)+'%';
+ const o=TRACK[state.index];
+ $('hint').textContent=mode==='menu'?'Ausgang: Praxis':mode==='finish'?'Ziel erreicht':o.short;
+ $('track-action').textContent=mode==='menu'?'Ziel: sicheres Postfach':mode==='finish'?'Sicheres Postfach':o.kind==='jump'?'↑ Bodenfalle':'↓ Hängende Falle';
+ if(mode==='ready'){
+  $('prompt-title').textContent=o.short;$('prompt-title').focus();
+ }else if(mode==='feedback'){
+  const hit=state.answers.at(-1).hit;
+  $('outcome').textContent=hit?'Getroffen · im Spiel':'Ausgewichen';$('outcome').dataset.state=hit?'hit':'safe';
+  $('feedback-title').textContent=o.name;$('lesson').textContent=o.lesson;
+  $('next').textContent=count===TRACK.length?'Zum Postfach →':'Weiterlaufen →';
+  $('feedback-title').focus();
+ }else if(mode==='paused')$('paused-title').focus();
+ else if(mode==='finish'){
+  const safe=state.answers.filter(a=>!a.hit).length;
+  $('final-score').textContent=safe+' von '+TRACK.length+' Fallen ausgewichen. Dein Merksatz: nur nötige Daten, an die richtigen Leute, nicht länger als nötig.';
+  $('recap').replaceChildren(...state.answers.map(a=>{const el=document.createElement('li');el.textContent=TRACK[a.index].short+': '+(a.hit?'getroffen':'ausgewichen');if(a.hit)el.className='hit';return el;}));
+  $('finish-title').focus();
+ }else if(mode==='run'&&!force){$('jump').focus();}
 }
-function result(){
-  show('end');
-  const n=points();
-  $('end-title').textContent=n===8?'Das Fest läuft. Die Daten bleiben klein.':n>=5?'Gutes Fest, mit Luft nach oben.':'Das nächste Fest kann sparsamer werden.';
-  $('score').textContent=n+' / 8';
-  $('summary').textContent='Vier Entscheidungen, eine Datenspur. Hier siehst du, was du für das nächste Fest mitnehmen kannst.';
-  replay();
-  $('review').replaceChildren();
-  cards.forEach((card,i)=>{
-    const selected=card.choices[answers[i]], best=card.choices.find(choice=>choice[1]===2);
-    const row=document.createElement('li'), title=document.createElement('strong'), copy=document.createElement('p');
-    title.textContent=card.topic.split(' · ')[0]+': '+selected[1]+'/2';
-    copy.textContent=selected[1]===2?selected[3]:'Bessere Wahl: '+best[0]+'. '+best[3];
-    row.append(title,copy);$('review').append(row);
-  });
-  focus('end-title');
+function frame(t){
+ const dt=lastTime?Math.min(.035,(t-lastTime)/1000):0;lastTime=t;
+ tick(state,dt);update();draw();requestAnimationFrame(frame);
 }
-function start(){current=0;answers=[];render();}
-$('start').addEventListener('click',start);
-$('next').addEventListener('click',()=>{if(answers.length!==current+1)return;current++;if(current===cards.length)openIncident();else render();});
-$('secure').addEventListener('click',()=>contain('secure'));
-$('copies').addEventListener('click',()=>contain('copies'));
-$('finish').addEventListener('click',()=>{if(actions.secure||actions.copies)result();});
-$('restart').addEventListener('click',start);
-$('start').disabled=false;
+function begin(assist){state=newRun(assist);update();}
+function togglePause(){if(state.mode==='run'){state.mode='paused';update();}else if(state.mode==='paused'){state.mode='run';update();}}
+$('start').addEventListener('click',()=>begin(false));$('assist').addEventListener('click',()=>begin(true));
+$('jump').addEventListener('click',()=>action(state,'jump'));$('duck').addEventListener('click',()=>action(state,'duck'));
+$('pause').addEventListener('click',togglePause);$('resume').addEventListener('click',togglePause);
+$('next').addEventListener('click',()=>{if(state.mode==='feedback'){advance(state);update();}});
+$('again').addEventListener('click',()=>{state=newRun(false);state.mode='menu';update();$('menu-title').focus();});
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.key==='Escape'){togglePause();return;}
+ if(!['run','ready'].includes(state.mode))return;
+ if(e.code==='Space'&&document.activeElement?.tagName==='BUTTON')return;
+ if(e.code==='Space'||e.key==='ArrowUp'||e.key.toLowerCase()==='w'){e.preventDefault();action(state,'jump');}
+ if(e.key==='ArrowDown'||e.key.toLowerCase()==='s'){e.preventDefault();action(state,'duck');}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.mode==='run')togglePause();});
+new ResizeObserver(size).observe(canvas);
+$('start').disabled=$('assist').disabled=false;
+update(true);size();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
